@@ -10,7 +10,7 @@ const m = t.menu;
 const c = t.contact;
 const f = c.formulaire;
 
-// Bouton « Voir sur la carte » : le lien collé dans textes.yaml, sinon une recherche de l'adresse
+// Bouton « Voir sur la carte » : le lien collé dans contenu/textes/contact.yaml, sinon une recherche de l'adresse
 const carte = s(c.lien_carte) || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s(c.nom)}, ${s(c.adresse)}`)}`;
 const site = s(c.site);
 const lignes = [

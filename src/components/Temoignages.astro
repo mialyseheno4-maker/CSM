@@ -2,9 +2,9 @@
 /* « Ils l'ont dit » : témoignages de personnes qui soutiennent le Centre.
    Un témoignage à la fois, au centre, avec fondu doux toutes les 8 secondes
    (pas de défilement automatique si l'appareil demande moins d'animations).
-   Les textes se modifient dans contenu/textes.yaml (accueil > temoignages). */
+   Les textes se modifient dans contenu/textes/accueil.yaml (temoignages). */
 import Photo from './Photo.astro';
-import { t, paras, accent, photo } from '../lib/contenu.js';
+import { t, paras, accent, photo, oui } from '../lib/contenu.js';
 
 const s = (v) => String(v ?? '').trim();
 const tm = t.accueil.temoignages;
@@ -22,7 +22,7 @@ const liste = (tm?.liste || [])
       nom: nom && nom !== fonction ? nom : '',
       fonction,
       photo: p ? s(x.photo) : '',
-      logo: String(x.logo ?? '').trim().toLowerCase() === 'oui',
+      logo: oui(x.logo),
       initiales: initiales(nom || fonction),
       long: s(x.texte).length > 520,
     };

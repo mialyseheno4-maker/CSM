@@ -1,0 +1,42 @@
+# Textes : Services du nouveau centre
+# Modifiables dans l’espace d’édition (voir MODE-D-EMPLOI.md).
+
+introduction: |-
+  Le nouveau centre d’Ambohidrano accueille des enfants et des jeunes handicapés ayant une infirmité motrice cérébrale et/ou une déficience intellectuelle. Kinésithérapie et ergothérapie directement au centre, suivi médical grâce à l’infirmerie, activités artistiques, formation professionnelle, agriculture et élevage, et un accompagnement individualisé pour chacun.
+etiquette: |-
+  Ambohidrano
+bouton: |-
+  Nous contacter
+liste:
+  - titre: |-
+      Kinésithérapie
+    texte: |-
+      Directement au centre : rééducation et exercices pour développer la mobilité, la force et le confort corporel, adaptés à chaque enfant.
+  - titre: |-
+      Ergothérapie
+    texte: |-
+      Apprentissage des gestes du quotidien et adaptation de l’environnement pour gagner en autonomie à la maison, à l’école et au travail.
+  - titre: |-
+      Infirmerie et suivi médical
+    texte: |-
+      Une infirmerie au sein du centre pour un suivi de santé régulier et une réponse rapide aux besoins de chacun.
+  - titre: |-
+      Musicothérapie
+    texte: |-
+      Activités artistiques : musique, danse, chant. La musique comme outil d’expression et de confiance en soi, dans la salle de musique du centre.
+  - titre: |-
+      Accompagnement personnalisé et individuel
+    texte: |-
+      Un parcours construit pour chaque personne, avec un suivi individuel de ses besoins, de ses objectifs et de ses progrès. Un accompagnement individualisé, pour chaque enfant.
+  - titre: |-
+      Formation professionnelle
+    texte: |-
+      Développer des compétences et préparer l’accès à une activité professionnelle.
+  - titre: |-
+      Agriculture
+    texte: |-
+      Des activités agricoles pour apprendre, travailler la terre et développer des compétences concrètes.
+  - titre: |-
+      Élevage de poules
+    texte: |-
+      Un élevage de poules pour apprendre les gestes d’un métier et participer à une activité productive.

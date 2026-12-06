@@ -1,0 +1,35 @@
+# Textes : Contact
+# Modifiables dans l’espace d’édition (voir MODE-D-EMPLOI.md).
+
+nom: |-
+  Centre Sembana Mijoro
+adresse: |-
+  II FB 206 C Ambohidrano, Commune Sabotsy Namehana, Madagascar
+telephone: |-
+  +261 34 42 459 29
+email: |-
+  fela.csm@moov.mg
+site: |-
+  www.csm-mada.mg
+libelle_adresse: |-
+  Adresse
+libelle_telephone: |-
+  Téléphone
+libelle_email: |-
+  E-mail
+libelle_site: |-
+  Site internet
+bouton_carte: |-
+  Voir sur la carte
+lien_carte: ''
+formulaire:
+  titre: |-
+    Écrivez-nous
+  nom: |-
+    Nom
+  email: |-
+    E-mail
+  message: |-
+    Message
+  bouton: |-
+    Envoyer

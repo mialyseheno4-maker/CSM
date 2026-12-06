@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import BandeauPage from '../components/BandeauPage.astro';
 import Photo from '../components/Photo.astro';
-import { t, toutesLesPhotos, photo } from '../lib/contenu.js';
+import { t, toutesLesPhotos, photo, nomFichier } from '../lib/contenu.js';
 
 const s = (v) => String(v ?? '').trim();
 const titre = s(t.menu.galerie);
@@ -23,7 +23,7 @@ const photos = await Promise.all(
 const catVideos = s(g.categorie_videos);
 const videos = (await Promise.all(
   (g.videos || []).map(async (v) => {
-    const fichier = s(v.fichier);
+    const fichier = nomFichier(v.fichier);
     const apercu = photo(s(v.image));
     if (!fichier || !existsSync(`public/videos/${fichier}`) || !apercu) return null;
     const grand = await getImage({ src: apercu.src, width: Math.min(1600, apercu.src.width), format: 'webp', quality: 72 });

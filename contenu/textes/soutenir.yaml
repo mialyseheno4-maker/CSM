@@ -1,0 +1,20 @@
+# Textes : Nous soutenir
+# Modifiables dans l’espace d’édition (voir MODE-D-EMPLOI.md).
+
+titre: |-
+  Agir avec nous
+texte: |-
+  Soutenir le CSM ne se limite pas au don financier. Plusieurs formes d’engagement sont possibles : soutien financier, dons de matériel, partenariats institutionnels et d’entreprises, soutien aux formations ou mise en relation avec des personnes et des organismes.
+
+  Pour en savoir plus sur les façons de nous soutenir, écrivez-nous : nous serons heureux d’échanger avec vous.
+formulaire:
+  titre: |-
+    Proposer un partenariat
+  nom: |-
+    Nom
+  email: |-
+    E-mail
+  message: |-
+    Message
+  bouton: |-
+    Envoyer

@@ -1,0 +1,256 @@
+# Textes : Accueil
+# Modifiables dans l’espace d’édition (voir MODE-D-EMPLOI.md).
+
+bandeau:
+  titre: |-
+    Chaque personne mérite de grandir, d’apprendre et de construire son avenir.
+  texte: |-
+    Depuis 2003, le Centre Sembana Mijoro agit pour l’autonomie et l’inclusion des enfants et des jeunes handicapés, à travers l’éducation, la formation et l’accompagnement.
+  bouton_1: |-
+    Découvrir le CSM
+  bouton_2: |-
+    Nos actions
+  mention: |-
+    23 ans d’engagement à Madagascar
+devise:
+  surtitre: |-
+    Un lieu pensé pour
+  devise: |-
+    Grandir, apprendre, s’épanouir
+  texte: |-
+    23 ans d’engagement auprès des enfants et jeunes handicapés. 23 ans à croire que le handicap n’est jamais un obstacle à l’épanouissement. Aujourd’hui, ce même engagement continue, dans un nouveau centre pensé pour aller encore plus loin.
+conviction:
+  surtitre: |-
+    Notre conviction
+  citation: |-
+    Le handicap n’est pas un facteur de blocage à l’épanouissement physique, intellectuel et moral d’un individu. Il n’y a pas de vie par procuration, chacun doit agir.
+  bouton: |-
+    Découvrir nos valeurs
+quelques_mots:
+  surtitre: |-
+    Le CSM en quelques mots
+  titre: |-
+    Une association qui agit depuis 2003
+  texte: |-
+    Fondé en 2003, le Centre Sembana Mijoro est une association malgache qui œuvre pour l’insertion scolaire, sociale et professionnelle des personnes handicapées.
+
+    À travers l’éducation spécialisée, la formation professionnelle et les activités génératrices de revenus, le CSM accompagne les enfants et les jeunes dans le développement de leurs capacités et la construction de leur autonomie.
+
+    Depuis plus de deux décennies, l’association développe des initiatives concrètes pour faire évoluer le regard sur le handicap et favoriser la participation active des personnes concernées dans la société.
+domaines:
+  surtitre: |-
+    Nos domaines d’action
+  titre: |-
+    Éduquer, former, accompagner, défendre
+  lien: |-
+    En savoir plus
+  cartes:
+    - titre: |-
+        Éducation spécialisée
+      resume: |-
+        Un enseignement adapté et des programmes individualisés pour apprendre à son rythme.
+    - titre: |-
+        Formation professionnelle
+      resume: |-
+        Développer des compétences concrètes pour accéder à une activité professionnelle.
+    - titre: |-
+        Accompagnement, hébergement et suivi
+      resume: |-
+        Kinésithérapie, ergothérapie, suivi médical et accompagnement individualisé à Ambohidrano.
+    - titre: |-
+        Activités génératrices de revenus
+      resume: |-
+        Un restaurant et un atelier-boutique de couture où les jeunes valorisent leur savoir-faire.
+    - titre: |-
+        Sensibilisation et plaidoyer
+      resume: |-
+        Faire connaître et défendre les droits des personnes handicapées, à l’éducation comme à l’emploi.
+nouveau_centre:
+  surtitre: |-
+    Nouveau centre d’Ambohidrano, 2026
+  titre: |-
+    Un accompagnement plus complet, pensé pour chacun
+  texte: |-
+    Le nouveau centre d’Ambohidrano accueille des enfants et des jeunes handicapés ayant une infirmité motrice cérébrale et/ou une déficience intellectuelle. Kinésithérapie et ergothérapie directement au centre, suivi médical grâce à l’infirmerie, activités artistiques, formation professionnelle, agriculture et élevage, et un accompagnement individualisé pour chacun.
+  bouton: |-
+    Tous les services
+histoire:
+  surtitre: |-
+    Notre histoire en quelques dates
+  titre: |-
+    Plus de vingt ans de parcours
+  bouton: |-
+    Chronologie complète
+infrastructures:
+  surtitre: |-
+    Nos infrastructures
+  titre: |-
+    Un même parcours, trois étapes
+a_propos:
+  surtitre: |-
+    À propos de nous
+  titre: |-
+    Une équipe à vos côtés
+  texte_equipe: |-
+    Médecin, infirmière, kinésithérapeute, ergothérapeute et éducatrices, réunis pour accompagner les enfants et jeunes handicapés au quotidien.
+  texte: |-
+    Depuis plus de 20 ans, le Centre Sembana Mijoro accompagne les enfants et jeunes handicapés à Madagascar, à travers l’éducation et la formation.
+
+    Notre mission : permettre à chaque enfant de gagner en autonomie, dans son quotidien et dans sa vie, pour qu’il puisse s’épanouir pleinement.
+actualites:
+  surtitre: |-
+    Actualités
+  titre: |-
+    La vie du Centre
+  lien_article: |-
+    Lire l’article
+  lien_tout: |-
+    Toutes les actualités
+partenaires:
+  surtitre: |-
+    Ils nous accompagnent
+  titre: |-
+    Nos partenaires
+appel:
+  titre: |-
+    L’autonomie se construit ensemble.
+  texte: |-
+    Soutenir le Centre Sembana Mijoro, c’est contribuer à une société où chaque personne peut développer ses capacités, exercer ses droits et prendre pleinement part à la vie collective.
+  bouton_1: |-
+    Nous soutenir
+  bouton_2: |-
+    Devenir partenaire
+  bouton_3: |-
+    Nous contacter
+temoignages:
+  titre: |-
+    Ils l’ont dit
+  mot_en_italique: |-
+    dit
+  precedent: |-
+    Témoignage précédent
+  suivant: |-
+    Témoignage suivant
+  aller_a: |-
+    Afficher le témoignage
+  liste:
+    - texte: |-
+        Bravo pour ce rêve devenu réalité ! Bon anniversaire CSM et c’est une très belle étape. Un superbe cadre grâce à votre travail, à votre persévérance et à nos nombreux soutiens. Tous mes encouragements pour la suite, pour en faire un lieu de vie. Et que les étapes suivantes deviennent aussi réalité… Jusqu’au centre médical spécialisé.
+
+        Avec mes amitiés et félicitations.
+      nom: ''
+      fonction: |-
+        ASED
+      photo: |-
+        /photos/temoin-ased.jpg
+    - texte: |-
+        Une réalisation louable cette association. Visitée avec beaucoup d’émotion mais avec lucidité. Bravo à Fela Razafinjato pour son initiative. Le Syndicat des Industries de Madagascar est sensible à l’attention qui nous a été faite. Bonne continuation.
+      nom: |-
+        Fredy Rajaonera
+      fonction: |-
+        Syndicat des Industries de Madagascar
+      photo: |-
+        /photos/temoin-fredy-rajaonera.jpg
+    - texte: |-
+        Merci beaucoup pour cette belle visite de votre centre.
+
+        Vous faites tous un excellent travail qui fait plaisir à voir. Votre travail est en accord avec vos valeurs, c’est un gage de réussite. Tous mes vœux pour vos projets à venir, je suis certaine de votre réussite.
+      nom: |-
+        Emmanuèle Gerdil et Anne Beucler
+      fonction: |-
+        Fondation Tom & Dominique Alberici
+      photo: |-
+        /photos/temoin-alberici.jpg
+    - texte: |-
+        Au nom de l’Ambassade de Suisse et en mon nom propre, j’aimerais exprimer toute mon admiration pour le magnifique travail effectué par le centre et ses fondateurs, en faveur des jeunes handicapés. C’est un exemple de dévouement, à citer en exemple.
+
+        Je suis fier d’avoir pu apporter la modeste contribution de la Suisse aux réalisations du centre.
+      nom: |-
+        SEM Philippe Brandt, Ambassadeur
+      fonction: |-
+        Ambassade de Suisse
+      photo: |-
+        /photos/temoin-philippe-brandt.jpg
+    - texte: |-
+        Votre centre et ses actions sont bien connus et fort appréciés de l’Ambassade d’Allemagne.
+
+        Avec une Présidente aussi dynamique que Mme Fela Razafinjato et toute l’équipe du centre, je suis confiant en ce qui concerne l’avenir des personnes handicapées dont vous vous occupez pour qu’elles puissent jouir des mêmes droits que chacun d’entre nous, à savoir la scolarisation, la formation professionnelle, l’emploi.
+
+        (Extrait du discours du Chargé d’Affaires a.i, du 03/12/11)
+      nom: ''
+      fonction: |-
+        Ambassade d’Allemagne
+      photo: |-
+        /photos/temoin-ambassade-allemagne.jpg
+      logo: true
+    - texte: |-
+        Thank you for sharing your hopes, dreams and the reality of your inspiring center.
+
+        Your energy and commitment will stay with me as I am sure they stay with all you need. Congratulations on your work and passion.
+
+        Please remember that everyone can dance!
+      nom: |-
+        Michael Blanco, Project Director
+      fonction: |-
+        DanceMotion USA
+      photo: |-
+        /photos/temoin-dancemotion-usa.jpg
+      logo: true
+    - texte: |-
+        Ce centre est à l’image de sa fondatrice = structure, impressionnant et porteur d’espoir pour tous ces enfants.
+
+        L’engagement de son personnel semble être important, tous à la fois acteurs et bénéficiaires de l’action du centre.
+
+        Les sourires des enfants sont toujours un bel indicateur de la qualité de la prise en charge et les enfants ici n’en manquent pas.
+
+        Je souhaite avoir plus de temps la prochaine fois pour mieux découvrir les approches pédagogiques. Merci et bonne continuation.
+      nom: |-
+        Xavier Duvauchelle, Directeur de programme
+      fonction: |-
+        Handicap International
+      photo: |-
+        /photos/temoin-xavier-duvauchelle.jpg
+    - texte: |-
+        Nous savons depuis toujours qu’avec rien, on est malheureux.
+
+        Mais nous savons aussi qu’avec presque rien, on peut être heureux et aujourd’hui, en visitant le Centre Sembana Mijoro, nous savons qu’en offrant quelques petits riens, on peut être encore plus heureux.
+
+        Notre visite nous conforte donc dans notre volonté de continuer et de renforcer notre action humanitaire, en direction du Centre Sembana Mijoro qui, par sa structure remarquable, son fonctionnement transparent et ses objectifs bien ciblés sont un exemple à suivre pour Madagascar.
+
+        Bravo et merci.
+      nom: |-
+        Suzette Ramilison, Jacques Prigent, Beby Gicquel, René Talec, Marithé Prigent, Patrick Liberge
+      fonction: |-
+        Association Nosy Mena Miavana
+      photo: |-
+        /photos/temoin-nosy-mena-miavana.jpg
+    - texte: |-
+        Avec toutes nos félicitations pour tout ce qui a été déjà fait.
+
+        Et nous vous souhaitons bonne continuation pour la suite.
+
+        C’est un plaisir et un honneur de travailler avec vous.
+      nom: |-
+        Romy Voos, Sosoa Ratsifa
+      fonction: |-
+        Association Miaro Madagasikara
+      photo: |-
+        /photos/temoin-miaro-madagasikara.jpg
+    - texte: |-
+        Les personnes handicapées ont gagné en visibilité avec cette organisation qu’est le CSM.
+
+        Cette visibilité est cruciale car avant d’obtenir le soutien du grand public et l’appui des autorités, il faut d’abord faire connaître la cause pour laquelle on se bat et le groupe pour les droits duquel on milite.
+
+        Ensuite, le CSM a eu l’audace d’engager une réflexion légale et juridique sur les conditions de vie des personnes handicapées, ce qui est fort admirable.
+
+        À travers les ateliers qu’il a organisés, le CSM a pu arriver à la conclusion qu’il faut réviser le cadre légal malgache du handicap, une opinion partagée par la majorité des organisations des personnes handicapées et qui figure, aujourd’hui, comme un défi majeur pour tous, pour les prochaines années.
+
+        En plus de ces réflexions, le CSM a aussi agi sur le terrain en favorisant la scolarisation d’enfants aux besoins spéciaux, en parrainant des jeunes handicapés pleins d’avenir et en faisant de la formation professionnelle pour les personnes handicapées une réalité. De l’atelier de couture à la pâtisserie, en passant par la fabrication d’enveloppes, le CSM a créé des emplois pour un nombre considérable de personnes handicapées. Tous ces efforts ont été reconnus sur le plan national autant qu’international et c’est plus que mérité car le CSM est, pour moi, la figure de proue du handicap à Madagascar.
+
+        Je lui souhaite de belles et fructueuses années, pour que les droits de l’homme tiennent vraiment compte de tous les hommes, valides ou vivant avec un handicap.
+      nom: ''
+      fonction: |-
+        Liberty 32
+      photo: |-
+        /photos/temoin-liberty-32.jpg
+      logo: true

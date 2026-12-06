@@ -5,8 +5,19 @@ import { load as chargerYaml } from 'js-yaml';
 const racine = process.cwd();
 const lire = (f) => chargerYaml(fs.readFileSync(path.join(racine, 'contenu', f), 'utf8'));
 
-export const t = lire('textes.yaml');
-const photosListe = lire('photos.yaml').photos || [];
+/* Textes : un fichier par page dans contenu/textes (accueil.yaml -> t.accueil). */
+const dossierTextes = path.join(racine, 'contenu', 'textes');
+export const t = Object.fromEntries(
+  fs
+    .readdirSync(dossierTextes)
+    .filter((f) => /\.ya?ml$/.test(f))
+    .map((f) => [f.replace(/\.ya?ml$/, ''), chargerYaml(fs.readFileSync(path.join(dossierTextes, f), 'utf8')) ?? {}])
+);
+
+/* Nom de fichier seul : « /photos/ecole.jpg » -> « ecole.jpg ». */
+export const nomFichier = (v) => String(v ?? '').trim().split('/').pop();
+
+const photosListe = lire('photos.yaml')?.photos || [];
 
 /* Découpe un texte en paragraphes (ligne vide = nouveau paragraphe). */
 export const paras = (texte) =>
@@ -19,12 +30,13 @@ export const vide = (texte) => !String(texte ?? '').trim();
 export const oui = (v) => v === true || String(v).trim().toLowerCase() === 'oui';
 
 /* Fichiers images (optimisés automatiquement par Astro). */
-const fichiers = import.meta.glob('/src/assets/photos/*.{jpg,jpeg,png,webp}', { eager: true });
-export function photo(nom) {
+const fichiers = import.meta.glob('/src/assets/photos/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', { eager: true });
+export function photo(valeur) {
+  const nom = nomFichier(valeur);
   if (!nom) return null;
   const mod = fichiers[`/src/assets/photos/${nom}`];
   if (!mod) return null;
-  const infos = photosListe.find((p) => p.fichier === nom) || {};
+  const infos = photosListe.find((p) => nomFichier(p.fichier) === nom) || {};
   return {
     src: mod.default,
     alt: infos.description || '',
@@ -65,7 +77,7 @@ export function articles() {
         resume: String(meta.resume || '').trim(),
         photo: photo(meta.photo),
         // Photos supplémentaires (facultatif) : affichées en mosaïque dans l'article
-        galerie: (Array.isArray(meta.galerie) ? meta.galerie : []).map((n) => photo(String(n).trim())).filter(Boolean),
+        galerie: (Array.isArray(meta.galerie) ? meta.galerie : []).map((n) => photo(n)).filter(Boolean),
         paragraphes: paras(corps),
         slug: slugifier(String(meta.titre || f.replace(/\.md$/, ''))),
       };

@@ -1,0 +1,54 @@
+# Textes : Menu
+# Modifiables dans l’espace d’édition (voir MODE-D-EMPLOI.md).
+
+accueil: |-
+  Accueil
+csm: |-
+  Le CSM
+csm_sous:
+  presentation: |-
+    Présentation
+  histoire: |-
+    Notre histoire
+  mission: |-
+    Mission et objectifs
+  valeurs: |-
+    Valeurs et principes
+  chiffres: |-
+    Le CSM en chiffres
+  fondatrice: |-
+    Les mots de la fondatrice
+actions: |-
+  Nos actions
+actions_sous:
+  services: |-
+    Services du nouveau centre
+  education: |-
+    Éducation spécialisée
+  formation: |-
+    Formation professionnelle
+  accompagnement: |-
+    Accompagnement et suivi
+  agr: |-
+    Activités génératrices de revenus
+  plaidoyer: |-
+    Sensibilisation et plaidoyer
+infrastructures: |-
+  Infrastructures
+infrastructures_sous:
+  ambohibao: |-
+    Ambohibao
+  analamahitsy: |-
+    Analamahitsy
+  ambohidrano: |-
+    Ambohidrano
+partenaires: |-
+  Marraines et partenaires
+actualites: |-
+  Actualités
+galerie: |-
+  Galerie photos
+soutenir: |-
+  Nous soutenir
+contact: |-
+  Contact

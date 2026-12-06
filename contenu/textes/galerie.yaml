@@ -1,0 +1,44 @@
+# Textes : Galerie (boutons et vidéos)
+# Modifiables dans l’espace d’édition (voir MODE-D-EMPLOI.md).
+
+tout: |-
+  Tout
+filtrer: |-
+  Filtrer les photos par catégorie
+agrandir: |-
+  Agrandir la photo
+fermer: |-
+  Fermer
+precedente: |-
+  Photo précédente
+suivante: |-
+  Photo suivante
+lire: |-
+  Lire la vidéo
+categorie_videos: |-
+  Vidéos
+videos:
+  - fichier: |-
+      /videos/video-presentation.mp4
+    image: |-
+      /photos/video-presentation.jpg
+    legende: |-
+      Présentation du Centre Sembana Mijoro
+    description: |-
+      Film de présentation du centre : rééducation, apprentissage en classe, activités dans la cour et paroles de l’équipe
+  - fichier: |-
+      /videos/video-inauguration.mp4
+    image: |-
+      /photos/video-inauguration.jpg
+    legende: |-
+      Inauguration du nouveau Centre Sembana Mijoro
+    description: |-
+      Discours, invités sous les tentes et photo de groupe le jour de l’inauguration du nouveau centre d’Ambohidrano
+  - fichier: |-
+      /videos/video-journee.mp4
+    image: |-
+      /photos/video-journee.jpg
+    legende: |-
+      La vie au nouveau centre
+    description: |-
+      Classe, kinésithérapie, soins, temps de repos et activités dans les salles et la cour du nouveau centre

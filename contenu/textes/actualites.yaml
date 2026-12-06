@@ -1,0 +1,22 @@
+# Textes : Actualités (textes de la page)
+# Modifiables dans l’espace d’édition (voir MODE-D-EMPLOI.md).
+
+accroche: |-
+  Les *nouvelles* du Centre Sembana Mijoro
+fenetres:
+  - |-
+    /photos/inauguration-ruban.jpg
+  - |-
+    /photos/ceremonie-groupe.jpg
+  - |-
+    /photos/analamahitsy-batiment.jpg
+  - |-
+    /photos/remise-attestations.jpg
+  - |-
+    /photos/fete-enfants.jpg
+archives: |-
+  Archives
+a_lire_aussi: |-
+  À lire aussi
+retour: |-
+  Retour aux actualités

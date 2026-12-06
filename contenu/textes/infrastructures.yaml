@@ -1,0 +1,44 @@
+# Textes : Infrastructures
+# Modifiables dans l’espace d’édition (voir MODE-D-EMPLOI.md).
+
+introduction: |-
+  Trois sites, trois étapes d’un même parcours institutionnel.
+sites:
+  - ancre: |-
+      ambohibao
+    nom: |-
+      Ambohibao
+    sous_titre: |-
+      l’ancrage historique
+    periode: |-
+      Ancrage historique
+    role: |-
+      Le site historique des activités éducatives et de l’accompagnement.
+    texte: |-
+      Site associé au développement des activités éducatives et à l’accompagnement des enfants et des jeunes. Lieu d’apprentissage du CSM, situé Lot 142 FM-A Morondava, Ambohibao (Antananarivo).
+  - ancre: |-
+      analamahitsy
+    nom: |-
+      Analamahitsy
+    sous_titre: |-
+      l’autonomie par le travail
+    periode: |-
+      Inauguré le 14 juin 2018
+    role: |-
+      Infrastructure du 15e anniversaire du CSM.
+    texte: |-
+      Abrite les activités économiques des jeunes handicapés : restaurant et atelier-boutique de couture, ouverts officiellement le 7 septembre 2018.
+
+      Un lieu de travail où l’on met en valeur son savoir-faire en couture et en restauration. Le rez-de-chaussée accueille également des bureaux proposés à la location.
+  - ancre: |-
+      ambohidrano
+    nom: |-
+      Ambohidrano
+    sous_titre: |-
+      une nouvelle étape
+    periode: |-
+      Inauguré le 28 octobre 2026
+    role: |-
+      Un espace plus vaste et mieux adapté.
+    texte: |-
+      Le nouveau centre accueille les enfants et les jeunes handicapés. II FB 206 C Ambohidrano, commune Sabotsy Namehana. Kinésithérapie, ergothérapie, infirmerie et suivi médical, musicothérapie, accompagnement personnalisé et individuel, agriculture et élevage de poules.

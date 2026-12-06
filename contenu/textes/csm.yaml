@@ -1,0 +1,140 @@
+# Textes : Le CSM
+# Modifiables dans l’espace d’édition (voir MODE-D-EMPLOI.md).
+
+presentation: |-
+  Fondé en 2003, le Centre Sembana Mijoro est une association malgache qui œuvre pour l’insertion scolaire, sociale et professionnelle des personnes handicapées.
+
+  À travers l’éducation spécialisée, la formation professionnelle et les activités génératrices de revenus, le CSM accompagne les enfants et les jeunes dans le développement de leurs capacités et la construction de leur autonomie.
+
+  Depuis plus de deux décennies, l’association développe des initiatives concrètes pour faire évoluer le regard sur le handicap et favoriser la participation active des personnes concernées dans la société.
+chronologie:
+  - annee: |-
+      2003
+    accueil: true
+    photo: |-
+      /photos/fondatrice.jpg
+    titre: |-
+      La naissance du Centre Sembana Mijoro
+    texte: |-
+      En juin 2003, M. Lala Razafindrakoto et Mme Fela Razafinjato fondent le Centre Sembana Mijoro.
+
+      À l’origine, une conviction profonde : le handicap ne doit pas être un obstacle à l’épanouissement physique, intellectuel et moral d’un individu. Confrontée elle-même aux difficultés liées au handicap et aux préjugés, Fela en a fait une source d’engagement. Convaincue que l’éducation et la formation sont des leviers d’autonomie, elle crée avec son époux une structure offrant de véritables possibilités d’apprentissage et d’insertion.
+
+      Le CSM commence ainsi avec une ambition claire : permettre à chacun de prendre en main son avenir.
+    partenaires: ''
+  - annee: |-
+      2012
+    accueil: false
+    photo: |-
+      /photos/fela-toyp-2012.jpg
+    titre: |-
+      Le leadership de Fela reconnu
+    texte: |-
+      Fela Razafinjato est distinguée par le programme Ten Outstanding Young Persons (TOYP) de la Jeune Chambre Internationale, catégorie Leadership humanitaire.
+
+      Cette distinction récompense son engagement pour les droits des personnes handicapées et une société plus inclusive, et donne plus de visibilité au combat porté par le CSM.
+    partenaires: ''
+  - annee: |-
+      2018
+    accueil: true
+    photo: |-
+      /photos/analamahitsy-batiment.jpg
+    titre: |-
+      Une nouvelle étape vers l’autonomie économique
+    texte: |-
+      À l’occasion de son 15e anniversaire, le CSM acquiert et aménage une nouvelle infrastructure à Analamahitsy, inaugurée le 14 juin 2018. Elle accueille les activités économiques destinées à l’insertion professionnelle des jeunes handicapés.
+
+      Le restaurant et l’atelier-boutique de couture ouvrent officiellement le 7 septembre 2018 : les jeunes y mettent en pratique leurs compétences et valorisent leur savoir-faire, dans un cadre professionnel encadré.
+
+      Le site d’Analamahitsy demeure un élément essentiel de l’histoire du développement du CSM.
+    partenaires: |-
+      Fondation Suzanne Huber, ASED, Institut Dominique et Tom Alberici, Coopération allemande
+  - annee: |-
+      2020
+    accueil: false
+    photo: |-
+      /photos/fela-prix-2020.jpg
+    titre: |-
+      Le combat pour l’égalité des droits récompensé
+    texte: |-
+      Fela Razafinjato reçoit le premier Prix francophone pour l’égalité des genres, décerné par XOESE, le Fonds pour les Femmes Francophones.
+
+      Cette distinction récompense son engagement pour les droits des femmes et des personnes handicapées, l’accès à l’autonomie et l’égalité des chances.
+    partenaires: |-
+      XOESE
+  - annee: |-
+      2026
+    accueil: true
+    photo: |-
+      /photos/inauguration-ruban.jpg
+    titre: |-
+      Le CSM poursuit son développement à Ambohidrano
+    texte: |-
+      Après 23 années d’engagement, le CSM inaugure son nouveau centre à Ambohidrano (commune Sabotsy Namehana) le 28 octobre 2026.
+
+      Plus vaste et mieux adapté, il renforce l’accueil et élargit l’accompagnement : kinésithérapie, ergothérapie, infirmerie avec suivi médical, musicothérapie, accompagnement personnalisé et individuel, agriculture et élevage de poules.
+
+      Ce déménagement marque une nouvelle étape, sans remettre en question la mission fondamentale : favoriser l’autonomie par l’éducation, la formation et l’accompagnement.
+    partenaires: |-
+      ASED, ATIDI, donateurs anonymes
+etiquettes:
+  mission: |-
+    Mission
+  objectif_general: |-
+    Objectif général
+  objectifs_specifiques: |-
+    Objectifs spécifiques
+  partenaires: |-
+    Partenaires associés
+  details: |-
+    Plus de détails
+  fondatrice_bouton: |-
+    En savoir plus
+mission: |-
+  Aider les personnes handicapées à se prendre en charge par la voie de l’éducation et de la formation.
+objectif_general: |-
+  Favoriser l’intégration socio-économique des personnes handicapées.
+objectifs_specifiques:
+  - |-
+    Augmenter le nombre d’enfants handicapés scolarisés.
+  - |-
+    Sensibiliser la population aux droits à l’éducation et à l’emploi des personnes handicapées.
+  - |-
+    Réduire le nombre d’adultes handicapés sans emploi.
+valeurs:
+  - phrase: |-
+      Le handicap n’est pas un obstacle à l’épanouissement d’un individu, il faut juste l’accepter et le vivre.
+    explication: |-
+      Accepter le handicap, c’est cesser d’y voir une fatalité : chacun peut s’épanouir pleinement, à son rythme et avec les appuis adaptés.
+  - phrase: |-
+      Il n’y a pas de vie par procuration, chacun doit agir.
+    explication: |-
+      Chacun est acteur de sa propre vie. Le Centre crée les conditions de l’action ; il ne vit pas à la place de personne.
+  - phrase: |-
+      Le handicap n’est pas une maladie, c’est un état.
+    explication: |-
+      Le handicap ne se soigne pas comme une maladie : il se vit. C’est un état avec lequel on construit sa vie.
+  - phrase: |-
+      Au CSM, nous privilégions l’esprit de collaboration plutôt que l’esprit de compétition, car chaque personne est unique.
+    explication: |-
+      Ici, on avance ensemble : chaque parcours est singulier et la réussite de l’un n’enlève rien à celle des autres.
+chiffres:
+  etiquette: |-
+    Repères historiques
+  introduction: |-
+    Quelques repères issus du bilan d’une étape du parcours du CSM.
+  liste:
+    - nombre: 192
+      texte: |-
+        enfants et jeunes accompagnés par la scolarisation et la formation professionnelle
+    - nombre: 31
+      texte: |-
+        jeunes placés dans des entreprises
+    - nombre: 57
+      texte: |-
+        membres ayant bénéficié d’un appui à de petits projets
+    - nombre: 24
+      texte: |-
+        places à l’internat
+  equipements: |-
+    Au fil des années, le CSM s’est doté d’une école spécialisée, d’un internat de 24 places, de deux bâtiments (Ambohibao et Analamahitsy), d’un restaurant, d’un atelier-boutique de couture, d’un bus scolaire et d’un véhicule de fonction.

@@ -1,0 +1,45 @@
+# Textes : Nos actions
+# Modifiables dans l’espace d’édition (voir MODE-D-EMPLOI.md).
+
+- ancre: |-
+    education
+  etiquette: |-
+    Éducation
+  titre: |-
+    Éducation spécialisée
+  texte: |-
+    Éducation adaptée, programmes éducatifs individualisés, apprentissage, bibliothèque, activités récréatives, musique et danse, développement de l’autonomie.
+
+    Le Centre accueille des enfants et des jeunes ayant une infirmité motrice cérébrale et/ou une déficience intellectuelle.
+- ancre: |-
+    formation
+  etiquette: |-
+    Formation
+  titre: |-
+    Formation professionnelle
+  texte: |-
+    Développer des compétences et accéder à une activité professionnelle. Au fil des années, les formations proposées par le CSM ont notamment porté sur l’informatique, la couture, la pâtisserie et la charcuterie.
+- ancre: |-
+    accompagnement
+  etiquette: |-
+    Nouveau centre
+  titre: |-
+    Accompagnement, hébergement et suivi
+  texte: |-
+    Au nouveau centre d’Ambohidrano : kinésithérapie, ergothérapie, infirmerie et suivi médical, musicothérapie, accompagnement personnalisé et individuel, agriculture et élevage de poules.
+- ancre: |-
+    activites-generatrices-de-revenus
+  etiquette: |-
+    Analamahitsy
+  titre: |-
+    Activités génératrices de revenus
+  texte: |-
+    Le restaurant et l’atelier-boutique de couture d’Analamahitsy : un travail réalisé par les jeunes handicapés, avec un encadrement professionnel et la valorisation de leurs compétences.
+- ancre: |-
+    sensibilisation
+  etiquette: |-
+    Plaidoyer
+  titre: |-
+    Sensibilisation et plaidoyer
+  texte: |-
+    Sensibilisation aux droits des personnes handicapées, promotion du droit à l’éducation et à l’emploi, séminaires, ateliers de réflexion, débats et émissions, production de supports d’information.

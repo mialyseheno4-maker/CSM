@@ -1,0 +1,143 @@
+# Textes : Marraines et partenaires
+# Modifiables dans l’espace d’édition (voir MODE-D-EMPLOI.md).
+
+introduction: |-
+  « La principale richesse des hommes, ce sont les hommes. » Les marraines et parrains contribuent à la visibilité du CSM, favorisent les rencontres et mettent l’association en relation avec des personnes et des organismes susceptibles de soutenir ses actions.
+marraines_titre: |-
+  Nos marraines et parrains
+marraines_pastille: |-
+  Depuis 2010
+marraines:
+  - annee: |-
+      2019
+    photo: |-
+      /photos/parrain-2019-sim.jpg
+    nom: |-
+      Syndicat des Industries de Madagascar (SIM)
+    texte: |-
+      Parrain 2019, à travers son label Malagasy Ny Antsika. Convention de parrainage signée le 3 avril 2019 lors de la visite du centre.
+  - annee: |-
+      2020
+    photo: |-
+      /photos/marraine-2020-rindra.jpg
+    nom: |-
+      Mme Rabarinirinarison Rindra Hasimbelo
+    texte: |-
+      Marraine 2020, Secrétaire Générale au Ministère de l’Économie et des Finances.
+  - annee: |-
+      2021
+    photo: |-
+      /photos/marraine-2021-romy.jpg
+    nom: |-
+      Mme Romy Andrianarisoa Voos
+    texte: |-
+      Marraine 2021, Directrice Générale Associée de Tiboo’s Design, Présidente fondatrice de Miaro Madagascar.
+  - annee: |-
+      2022
+    photo: |-
+      /photos/marraine-2022-zara.jpg
+    nom: |-
+      Mme Jinah Zara Sandra
+    texte: |-
+      Marraine 2022, Senior Manager Marketing et Communication au sein du groupe Viseo, thérapeute comportementale et professeur de danse. La béquille symbolise la fonction de marraine.
+  - annee: |-
+      2018
+    photo: |-
+      /photos/marraine-2018-hasina.jpg
+    cadrage: |-
+      entier
+    nom: |-
+      Ramarson Hasina
+    fonction: |-
+      Chargée de Programme au PNUD
+  - annee: |-
+      2017
+    photo: |-
+      /photos/marraine-2017-muriella.jpg
+    nom: |-
+      Ranaivo Muriella
+    fonction: |-
+      Gérante propriétaire de la société Mediara
+  - annee: |-
+      2016
+    photo: |-
+      /photos/marraine-2016-sylvie.jpg
+    cadrage: |-
+      entier
+    nom: |-
+      Kananura Sylvie
+    fonction: |-
+      Directrice Campus France Madagascar
+  - annee: |-
+      2015
+    photo: |-
+      /photos/marraine-2015-harilala.jpg
+    cadrage: |-
+      entier
+    nom: |-
+      Ramanantsoa Harilala
+    fonction: |-
+      Directeur Général de Madavision
+  - annee: |-
+      2014
+    photo: |-
+      /photos/marraine-2014-agnes.jpg
+    cadrage: |-
+      entier
+    nom: |-
+      Muadi Mamie-Agnès
+    fonction: |-
+      Directeur des Ressources Humaines d’AIRTEL
+  - annee: |-
+      2013
+    photo: |-
+      /photos/marraine-2013-sylvia.jpg
+    cadrage: |-
+      entier
+    nom: |-
+      Rasendra Sylvia
+    fonction: |-
+      Gérante de Nyr Images
+  - annee: |-
+      2012
+    photo: |-
+      /photos/marraine-2012-delicie.jpg
+    nom: |-
+      Rasolofomanana Délicie
+    fonction: |-
+      Gérante de la société IBSC
+  - annee: |-
+      2011
+    photo: |-
+      /photos/marraine-2011-fanja.jpg
+    nom: |-
+      Razakaboana Fanja
+    fonction: |-
+      Gérante de Graphic’Arts et Restaurant City Grill
+  - annee: |-
+      2010
+    photo: |-
+      /photos/marraine-2010-evelyne.jpg
+    cadrage: |-
+      entier
+    nom: |-
+      Rakotomamonjy Evelyne
+    fonction: |-
+      Gérante de l’hôtel « Domaine de MES AS »
+categories:
+  - titre: |-
+      Partenaires financiers
+    noms:
+      - |-
+        Fondation Suzanne Huber
+      - |-
+        ASED
+      - |-
+        Institut Dominique et Tom Alberici
+      - |-
+        ATIDI
+  - titre: |-
+      Partenaires institutionnels
+    noms:
+      - |-
+        Coopération allemande
