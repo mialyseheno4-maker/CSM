@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import embleme from '../assets/photos/logo-embleme.png';
+interface Props { texte: string; class?: string; }
+const { texte, class: classe = '' } = Astro.props;
+const id = 'cercle-' + Math.random().toString(36).slice(2, 8);
+---
+<div class:list={['badge', classe]} aria-hidden="true">
+  <svg viewBox="0 0 200 200" class="badge-texte">
+    <defs><path id={id} d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+    <text><textPath href={`#${id}`} textLength="486" lengthAdjust="spacing">{texte.trim().toUpperCase()}</textPath></text>
+  </svg>
+  <div class="badge-centre"><Image src={embleme} alt="" width={90} height={62} loading="lazy" /></div>
+</div>
+
+<style>
+  .badge { position: relative; width: 9.5rem; aspect-ratio: 1; }
+  .badge-texte { width: 100%; height: 100%; animation: tourne 26s linear infinite; }
+  .badge-texte text { font-family: var(--sans); font-size: 12.5px; font-weight: 700; letter-spacing: 0.2em; fill: var(--beige-clair); }
+  .badge-centre { position: absolute; inset: 24%; border-radius: 50%; background: var(--beige-clair); display: grid; place-items: center; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4); }
+  .badge-centre img { width: 68%; height: auto; }
+  @keyframes tourne { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .badge-texte { animation: none; } }
+</style>

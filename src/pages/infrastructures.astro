@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import BandeauTrio from '../components/BandeauTrio.astro';
+import Photo from '../components/Photo.astro';
+import { t, paras } from '../lib/contenu.js';
+
+const s = (v) => String(v ?? '').trim();
+const m = t.menu;
+const inf = t.infrastructures;
+const sv = t.services;
+const nc = t.accueil.nouveau_centre;
+const numero = (i) => String(i + 1).padStart(2, '0');
+
+// Une grande photo par site, et une plus petite quand on en a une du même lieu
+const photosSites = {
+  ambohibao: ['ambohibao-panneau.jpg'],
+  analamahitsy: ['analamahitsy-batiment.jpg', 'atelier-couture.jpg'],
+  ambohidrano: ['ambohidrano-cour.jpg', 'activite-plein-air.jpg'],
+};
+const raccourcis = inf.sites.map((x) => ({ libelle: s(x.nom), href: `#${x.ancre}` }));
+---
+<Base titre={s(m.infrastructures)} description={s(inf.introduction)} enteteClair>
+  <BandeauTrio
+    titre={s(m.infrastructures)}
+    photos={['ambohibao-panneau.jpg', 'analamahitsy-batiment.jpg', 'ambohidrano-cour.jpg']}
+    coins={{ hautGauche: s(t.fondatrice.bandeau_haut_gauche), hautDroite: s(t.fondatrice.bandeau_haut_droite) }}
+    raccourcis={raccourcis}
+  />
+
+  <section class="section inf-intro">
+    <div class="conteneur">
+      <p class="inf-intro-texte" data-lignes>{s(inf.introduction)}</p>
+      <ol class="inf-etapes apparition" role="list" aria-hidden="true">
+        {inf.sites.map((x, i) => (
+          <li><span class="inf-etape-num">{numero(i)}</span><span class="inf-etape-nom">{s(x.nom)}</span></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section sites-section">
+    <div class="conteneur">
+      <ol class="sites-liste" role="list">
+        {inf.sites.map((x, i) => {
+          const [grande, petite] = photosSites[x.ancre] ?? [];
+          return (
+            <li id={x.ancre} class:list={['site', { inverse: i % 2 === 1, 'sans-petite': !petite }]}>
+              <div class="site-media">
+                {grande && <div class="site-cadre site-grande"><div class="cadre revele-image"><Photo nom={grande} parallaxe sizes="(min-width: 1024px) 46vw, 92vw" widths={[480, 800, 1200, 1600]} /></div></div>}
+                {petite && <div class="site-cadre site-petite" data-vitesse="-10"><div class="cadre revele-image"><Photo nom={petite} sizes="(min-width: 1024px) 18vw, 45vw" widths={[360, 600, 900]} /></div></div>}
+              </div>
+              <div class="site-texte">
+                <p class="site-numero apparition" aria-hidden="true">{numero(i)}</p>
+                <p class="surtitre apparition">{s(x.periode)}</p>
+                <h2 class="titre-xl site-nom" data-lignes>{s(x.nom)}</h2>
+                <p class="site-sous-titre apparition">{s(x.sous_titre)}</p>
+                <p class="site-role apparition">{s(x.role)}</p>
+                <div class="prose site-prose">
+                  {paras(x.texte).map((p) => <p class="apparition">{p}</p>)}
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section fond-vert rappel">
+    <div class="conteneur">
+      <div class="rappel-entete">
+        <div>
+          <p class="surtitre apparition">{s(sv.etiquette)}</p>
+          <h2 class="titre-xl" data-lignes>{s(m.actions_sous.services)}</h2>
+        </div>
+        <div class="apparition"><a href="/nos-actions/services-du-nouveau-centre/" class="btn btn-soleil" data-magnetique>{s(nc.bouton)}</a></div>
+      </div>
+      <ol class="rappel-liste" role="list">
+        {sv.liste.map((x, i) => (
+          <li class="apparition"><span class="rappel-num" aria-hidden="true">{numero(i)}</span><span>{s(x.titre)}</span></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .inf-intro { padding-bottom: clamp(2rem, 5vw, 4rem); }
+  .inf-intro-texte { font-family: var(--serif); font-weight: 400; font-variation-settings: 'opsz' 144; font-size: clamp(2rem, 1.1rem + 3.6vw, 4.6rem); line-height: 1.08; letter-spacing: -0.025em; color: var(--vert); max-width: 20ch; }
+  .inf-etapes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid rgba(217, 185, 122, 0.45); }
+  .inf-etapes li { position: relative; display: grid; gap: 0.3rem; padding-top: 1.4rem; }
+  .inf-etapes li::before { content: ''; position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--soleil); }
+  .inf-etape-num { font-family: var(--serif); font-weight: 300; font-variation-settings: 'opsz' 144; font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem); color: var(--or-bruni); line-height: 1; }
+  .inf-etape-nom { font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem); font-weight: 600; color: var(--vert); }
+
+  .sites-liste { list-style: none; padding: 0; display: grid; gap: clamp(6rem, 13vw, 11rem); }
+  .site { display: grid; gap: clamp(2.5rem, 5vw, 3.5rem); align-items: center; scroll-margin-top: 6rem; }
+  .site-media { position: relative; padding-bottom: 12%; }
+  .site.sans-petite .site-media { padding-bottom: 0; }
+  .site-cadre { padding: 6px; border: 8px solid var(--or-filet); border-radius: 32px; background: var(--fond-page); box-shadow: 0 12px 30px -20px rgba(20, 51, 38, 0.18); }
+  .site-cadre .cadre { border-radius: 20px; height: 100%; background: var(--beige); }
+  .site-grande { width: 88%; aspect-ratio: 4 / 3.3; }
+  .site.sans-petite .site-grande { width: 100%; }
+  .site-petite { position: absolute; right: 0; bottom: 0; width: 40%; aspect-ratio: 1; border-width: 6px; padding: 5px; border-radius: 26px; z-index: 2; }
+  .site-petite .cadre { border-radius: 16px; }
+
+  .site-numero { font-family: var(--serif); font-weight: 300; font-variation-settings: 'opsz' 144; font-size: clamp(4rem, 2.5rem + 6vw, 8rem); line-height: 0.85; color: var(--soleil); letter-spacing: -0.04em; margin-bottom: 1.25rem; }
+  .site-nom { margin-bottom: 0.4rem; }
+  .site-sous-titre { font-family: var(--serif); font-style: italic; font-variation-settings: 'opsz' 48; font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem); color: var(--vert-vif); margin-bottom: clamp(1.5rem, 3vw, 2rem); }
+  .site-role { font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem); line-height: 1.55; color: var(--vert); margin-bottom: 1.25rem; max-width: 46ch; }
+  .site-prose { max-width: 52ch; }
+
+  @media (min-width: 1024px) {
+    .site { grid-template-columns: 1.1fr 1fr; gap: clamp(4rem, 8vw, 8rem); }
+    .site.inverse .site-media { order: 2; }
+    .site.inverse .site-grande { margin-left: auto; }
+    .site.inverse .site-petite { right: auto; left: 0; }
+  }
+
+  .rappel-entete { display: grid; gap: 2rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  @media (min-width: 900px) { .rappel-entete { grid-template-columns: 1fr auto; } }
+  .rappel-liste { list-style: none; padding: 0; display: grid; border-top: 1px solid rgba(251, 248, 241, 0.13); }
+  @media (min-width: 700px) { .rappel-liste { grid-template-columns: repeat(2, 1fr); column-gap: clamp(2rem, 5vw, 4rem); } }
+  .rappel-liste li { display: flex; align-items: baseline; gap: 1.25rem; padding: 1.25rem 0; border-bottom: 1px solid rgba(251, 248, 241, 0.13); font-family: var(--serif); font-variation-settings: 'opsz' 36; font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem); line-height: 1.3; color: var(--beige-clair); }
+  .rappel-num { font-weight: 300; font-variation-settings: 'opsz' 144; font-size: 1.1em; color: var(--soleil); min-width: 2ch; }
+</style>

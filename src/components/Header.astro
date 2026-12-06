@@ -1,0 +1,259 @@
+---
+import { Image } from 'astro:assets';
+import embleme from '../assets/photos/logo-embleme.png';
+import { navigation } from '../lib/navigation.js';
+import { t } from '../lib/contenu.js';
+interface Props { clair?: boolean; pilules?: boolean; }
+const { clair = false, pilules = false } = Astro.props;
+const chemin = Astro.url.pathname;
+const actif = (href: string) => (href === '/' ? chemin === '/' : chemin.startsWith(href.split('#')[0]));
+const principaux = navigation.filter((n) => n.href !== '/' && !n.bouton);
+const bouton = navigation.find((n) => n.bouton);
+---
+<header class:list={['entete', { 'entete-clair': clair, 'entete-pilules': pilules }]} data-entete>
+  <div class="entete-barre conteneur">
+    <a href="/" class="marque" aria-label={`${t.site.nom.trim()}, retour à l’accueil`}>
+      <Image src={embleme} alt="" width={128} height={88} class="marque-embleme" loading="eager" />
+      <span class="marque-nom">{t.site.nom.trim()}</span>
+    </a>
+
+    <nav class="nav-bureau" aria-label="Navigation principale">
+      <ul>
+        {principaux.map((n) => (
+          <li class:list={[{ 'a-sous': n.sous }]}>
+            <a href={n.href} class:list={['nav-lien', { actif: actif(n.href) }]} aria-current={actif(n.href) && chemin === n.href ? 'page' : undefined}>{n.libelle}</a>
+            {n.sous && (
+              <div class="sous-menu">
+                <ul>
+                  {n.sous.map((s) => (
+                    <li><a href={s.href}>{s.libelle}</a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+      {bouton && <a href={bouton.href} class="btn btn-petit">{bouton.libelle}</a>}
+    </nav>
+
+    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu-mobile" data-ouvrir-menu>
+      <span class="bouton-menu-texte" data-texte-menu>Menu</span>
+      <span class="bouton-menu-traits" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu-mobile" id="menu-mobile" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu-mobile>
+  <div class="menu-mobile-voile" aria-hidden="true"></div>
+  <nav class="menu-mobile-contenu conteneur" aria-label="Navigation principale">
+    <ul class="menu-mobile-liste">
+      {navigation.map((n) => (
+        <li class="menu-mobile-item">
+          {n.sous ? (
+            <details>
+              <summary><span class="menu-mobile-lien">{n.libelle}</span><span class="plus" aria-hidden="true"></span></summary>
+              <ul class="menu-mobile-sous">
+                <li><a href={n.href}>{n.libelle}</a></li>
+                {n.sous.map((s) => <li><a href={s.href}>{s.libelle}</a></li>)}
+              </ul>
+            </details>
+          ) : (
+            <a href={n.href} class="menu-mobile-lien" aria-current={chemin === n.href ? 'page' : undefined}>{n.libelle}</a>
+          )}
+        </li>
+      ))}
+    </ul>
+    <div class="menu-mobile-pied">
+      <p>Téléphone : <a href={`tel:${t.contact.telephone.replace(/\s/g, '')}`}>{t.contact.telephone}</a></p>
+      <p>E-mail : <a href={`mailto:${t.contact.email}`}>{t.contact.email}</a></p>
+    </div>
+  </nav>
+</div>
+
+<style>
+  .entete {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    color: var(--vert);
+    transition: transform 0.6s var(--ease), background-color 0.5s var(--ease), color 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  }
+  .entete-clair { color: var(--beige-clair); }
+  /* Léger voile vert en haut des bandeaux sombres : le logo et le menu restent bien lisibles */
+  .entete-clair:not(.defile) { background-image: linear-gradient(180deg, rgba(20, 51, 38, 0.5) 0%, rgba(20, 51, 38, 0) 100%); }
+  .entete.defile {
+    background: rgba(243, 234, 208, 0.97);
+    color: var(--vert);
+    box-shadow: 0 1px 0 rgba(34, 48, 42, 0.08);
+  }
+  .entete.cache { transform: translateY(-100%); }
+  :global(.menu-ouvert) .entete { transform: none; background: transparent; box-shadow: none; color: var(--beige-clair); }
+
+  .entete-barre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: clamp(4.5rem, 7vw, 5.75rem);
+    transition: height 0.5s var(--ease);
+  }
+  .defile .entete-barre { height: 4.5rem; }
+
+  .marque { display: inline-flex; align-items: center; gap: 0.8rem; text-decoration: none; position: relative; z-index: 2; }
+  .marque-embleme { width: 4.6rem; height: auto; transition: width 0.5s var(--ease); }
+  .defile .marque-embleme { width: 3.6rem; }
+  .marque-nom {
+    font-family: var(--serif);
+    font-variation-settings: 'opsz' 36;
+    font-size: 1.3rem;
+    line-height: 1.1;
+    font-weight: 450;
+    letter-spacing: -0.005em;
+    max-width: 11rem;
+  }
+  @media (max-width: 480px) { .marque-embleme { width: 3.9rem; } .marque-nom { font-size: 1.15rem; } }
+
+  .nav-bureau { display: none; align-items: center; gap: 1.75rem; }
+  .nav-bureau > ul { display: flex; align-items: center; gap: clamp(1rem, 1.6vw, 1.8rem); list-style: none; padding: 0; }
+  .nav-bureau li { position: relative; }
+  .nav-lien {
+    position: relative;
+    display: inline-block;
+    padding: 0.6rem 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-lien::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.35rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease);
+  }
+  .nav-lien:hover::after, .nav-lien:focus-visible::after, .nav-lien.actif::after { transform: scaleX(1); transform-origin: left; }
+
+  .sous-menu {
+    position: absolute;
+    top: 100%;
+    left: -1.25rem;
+    padding-top: 0.6rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.35s var(--ease), transform 0.45s var(--ease), visibility 0s linear 0.35s;
+  }
+  .a-sous:hover .sous-menu, .a-sous:focus-within .sous-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .sous-menu ul {
+    list-style: none;
+    padding: 0.9rem;
+    min-width: 17rem;
+    background: var(--beige-clair);
+    color: var(--vert);
+    border-radius: var(--rayon);
+    box-shadow: 0 12px 30px -20px rgba(20, 51, 38, 0.18);
+  }
+  .sous-menu a {
+    display: block;
+    padding: 0.55rem 0.6rem;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: background-color 0.3s var(--ease), padding 0.4s var(--ease);
+  }
+  .sous-menu a:hover, .sous-menu a:focus-visible { background: var(--beige); padding-left: 0.95rem; }
+
+  :global(.btn.btn-petit) { white-space: nowrap; min-height: 2.75rem; padding: 0.7rem 1.35rem; font-size: 0.88rem; }
+  .entete-clair:not(.defile) :global(.btn-petit) { --fond: var(--sable-clair); --encre: var(--vert-nuit); --survol: var(--beige-clair); }
+
+  .bouton-menu { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 0.8rem; padding: 0.6rem 0; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.04em; }
+  .bouton-menu-traits { position: relative; width: 1.6rem; height: 0.7rem; }
+  .bouton-menu-traits span { position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; transition: transform 0.55s var(--ease), top 0.55s var(--ease); }
+  .bouton-menu-traits span:first-child { top: 0; }
+  .bouton-menu-traits span:last-child { top: calc(100% - 1.5px); }
+  :global(.menu-ouvert) .bouton-menu-traits span:first-child { top: calc(50% - 0.75px); transform: rotate(45deg); }
+  :global(.menu-ouvert) .bouton-menu-traits span:last-child { top: calc(50% - 0.75px); transform: rotate(-45deg); }
+
+  /* Variante « pilules » (page Actualités) : liens en petites capsules au filet doré tant que la page n'a pas défilé */
+  .entete-pilules:not(.defile) .nav-bureau > ul { gap: 0.5rem; }
+  .entete-pilules:not(.defile) .nav-lien { padding: 0.5rem 1rem; border: 1px solid rgba(217, 185, 122, 0.45); border-radius: 999px; transition: background-color 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease); }
+  .entete-pilules:not(.defile) .nav-lien::after { display: none; }
+  .entete-pilules:not(.defile) .nav-lien:hover, .entete-pilules:not(.defile) .nav-lien:focus-visible, .entete-pilules:not(.defile) .nav-lien.actif { background: var(--soleil); border-color: var(--soleil); color: var(--vert-nuit); }
+  .entete-pilules:not(.defile) .bouton-menu { padding: 0.55rem 1.1rem; border: 1px solid rgba(217, 185, 122, 0.45); border-radius: 999px; }
+  :global(.menu-ouvert) .entete-pilules .bouton-menu { border-color: transparent; }
+  .entete-pilules:not(.defile) .sous-menu { padding-top: 0.5rem; }
+
+  @media (min-width: 1320px) {
+    .nav-bureau { display: flex; }
+    .bouton-menu { display: none; }
+  }
+
+  /* Menu plein écran sur téléphone et tablette */
+  .menu-mobile { position: fixed; inset: 0; z-index: 90; color: var(--beige-clair); }
+  .menu-mobile[hidden] { display: none; }
+  .menu-mobile-voile {
+    position: absolute;
+    inset: 0;
+    background: var(--vert);
+    clip-path: circle(0% at calc(100% - 3rem) 2.75rem);
+    transition: clip-path 0.8s var(--ease);
+  }
+  .menu-mobile.ouvert .menu-mobile-voile { clip-path: circle(150% at calc(100% - 3rem) 2.75rem); }
+  .menu-mobile-contenu {
+    position: relative;
+    height: 100%;
+    overflow-y: auto;
+    padding-top: 6.5rem;
+    padding-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+  }
+  .menu-mobile-liste { list-style: none; padding: 0; }
+  .menu-mobile-item {
+    border-bottom: 1px solid rgba(245, 240, 230, 0.14);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s var(--ease), transform 0.8s var(--ease);
+  }
+  .menu-mobile.ouvert .menu-mobile-item { opacity: 1; transform: none; }
+  .menu-mobile-lien, .menu-mobile summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 0;
+    font-family: var(--serif);
+    font-variation-settings: 'opsz' 72;
+    font-weight: 340;
+    font-size: clamp(1.6rem, 6.5vw, 2.4rem);
+    line-height: 1.15;
+    text-decoration: none;
+    list-style: none;
+    cursor: pointer;
+  }
+  .menu-mobile summary::-webkit-details-marker { display: none; }
+  .menu-mobile summary .menu-mobile-lien { padding: 0; }
+  .plus { position: relative; width: 1rem; height: 1rem; flex: none; }
+  .plus::before, .plus::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: var(--sable-clair); transition: transform 0.45s var(--ease); }
+  .plus::after { transform: rotate(90deg); }
+  details[open] .plus::after { transform: rotate(0deg); }
+  .menu-mobile-sous { list-style: none; padding: 0 0 1.1rem; }
+  .menu-mobile-sous a { display: block; padding: 0.45rem 0; color: rgba(245, 240, 230, 0.85); text-decoration: none; font-size: 1.02rem; }
+  .menu-mobile-sous a:hover, .menu-mobile-sous a:focus-visible { color: var(--sable-clair); }
+  .menu-mobile-pied { font-size: 0.92rem; color: rgba(245, 240, 230, 0.75); opacity: 0; transition: opacity 0.6s var(--ease) 0.4s; }
+  .menu-mobile.ouvert .menu-mobile-pied { opacity: 1; }
+  .menu-mobile-pied a { color: var(--sable-clair); text-decoration: none; }
+</style>

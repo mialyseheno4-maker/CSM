@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import BandeauTrio from '../components/BandeauTrio.astro';
+import SectionFormulaire from '../components/SectionFormulaire.astro';
+import { t } from '../lib/contenu.js';
+
+const s = (v) => String(v ?? '').trim();
+const m = t.menu;
+const so = t.soutenir;
+const f = so.formulaire;
+const numero = (i) => String(i + 1).padStart(2, '0');
+
+// Le texte est découpé en paragraphes. Dans le premier, la liste qui suit
+// les deux-points (« soutien financier, dons de matériel, ... ») est
+// affichée en lignes numérotées. Si le texte change de forme, il reste
+// simplement affiché en paragraphe.
+const paragraphes = s(so.texte).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+const premier = paragraphes[0] || '';
+const autres = paragraphes.slice(1);
+const decoupe = premier.match(/^(.*?)\s*:\s*(.+)$/s);
+const chapeau = decoupe ? decoupe[1] + ' :' : premier;
+const formes = decoupe
+  ? decoupe[2]
+      .replace(/\.\s*$/, '')
+      .split(/,\s+|\s+ou\s+/)
+      .map((x) => x.trim())
+      .filter(Boolean)
+      .map((x) => x.charAt(0).toUpperCase() + x.slice(1))
+  : [];
+---
+<Base titre={s(m.soutenir)} description={premier} enteteClair>
+  <BandeauTrio
+    titre={s(m.soutenir)}
+    photos={['jeu-mains-1.jpg', 'sourire-classe.jpg', 'rassemblement-cour-1.jpg']}
+    coins={{ hautGauche: s(t.fondatrice.bandeau_haut_gauche), hautDroite: s(t.fondatrice.bandeau_haut_droite) }}
+    raccourcis={[{ libelle: s(f.titre), href: '#partenariat' }]}
+  />
+
+  <section class="section ns-agir">
+    <div class="conteneur ns-agir-grille">
+      <div class="ns-agir-texte">
+        <h2 class="titre-xxl" data-lignes>{s(so.titre)}</h2>
+        <p class="ns-chapeau apparition">{chapeau}</p>
+      </div>
+      {formes.length > 0 && (
+        <ol class="ns-formes" role="list">
+          {formes.map((x, i) => (
+            <li class="apparition">
+              <span class="ns-num" aria-hidden="true">{numero(i)}</span>
+              <span class="ns-forme">{x}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  </section>
+
+  <SectionFormulaire
+    nom="partenariat"
+    id="partenariat"
+    photo="jeu-cercle-1.jpg"
+    titre={s(f.titre)}
+    textes={autres}
+    coordonnees
+    libelles={f}
+  />
+</Base>
+
+<style>
+  /* Agir avec nous : titre et phrase à gauche, les formes d'engagement numérotées à droite */
+  .ns-agir-grille { display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); }
+  .ns-chapeau { margin-top: clamp(1.5rem, 3vw, 2.25rem); font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem); line-height: 1.6; max-width: 40ch; }
+  .ns-formes { list-style: none; padding: 0; border-top: 1px solid rgba(31, 74, 56, 0.12); counter-reset: none; }
+  .ns-formes li { display: grid; grid-template-columns: 3.25rem 1fr; align-items: baseline; gap: 1rem; padding: clamp(1.1rem, 2vw, 1.5rem) 0; border-bottom: 1px solid rgba(31, 74, 56, 0.12); transition: padding-left 0.5s var(--ease); }
+  .ns-num { font-family: var(--sans); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.15em; color: var(--or-bruni); font-variant-numeric: lining-nums; }
+  .ns-forme { font-family: var(--serif); font-variation-settings: 'opsz' 72; font-size: clamp(1.45rem, 1.15rem + 1.2vw, 2.3rem); line-height: 1.15; letter-spacing: -0.01em; color: var(--vert); }
+  @media (hover: hover) { .ns-formes li:hover { padding-left: 0.75rem; } }
+  @media (min-width: 1024px) {
+    .ns-agir-grille { grid-template-columns: 1fr 1.15fr; align-items: start; }
+    .ns-agir-texte { position: sticky; top: 7rem; }
+  }
+
+</style>

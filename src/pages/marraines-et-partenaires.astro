@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import BandeauTrio from '../components/BandeauTrio.astro';
+import MarrainesDefile from '../components/MarrainesDefile.astro';
+import { t, vide, accent } from '../lib/contenu.js';
+
+const s = (v) => String(v ?? '').trim();
+const m = t.menu;
+const p = t.partenaires;
+const appel = t.accueil.appel;
+
+// La citation d'introduction est séparée du reste du texte quand elle est entre guillemets
+const intro = s(p.introduction);
+const morceaux = intro.match(/^(«[^»]+»)\s*(.*)$/s);
+const citation = morceaux ? morceaux[1] : '';
+const suite = morceaux ? morceaux[2] : intro;
+
+const categories = (p.categories || [])
+  .map((c) => ({ titre: s(c.titre), noms: (c.noms || []).map((n) => s(n)).filter(Boolean) }))
+  .filter((c) => c.noms.length > 0);
+---
+<Base titre={s(m.partenaires)} description={suite} enteteClair>
+  <BandeauTrio
+    titre={s(m.partenaires)}
+    photos={['marraine-2020-rindra.jpg', 'marraine-2021-romy.jpg', 'marraine-2022-zara.jpg']}
+    coins={{ hautGauche: s(t.fondatrice.bandeau_haut_gauche), hautDroite: s(t.fondatrice.bandeau_haut_droite) }}
+  />
+
+  <section class="section mp-intro">
+    <div class="conteneur mp-intro-grille">
+      {citation && (
+        <blockquote class="mp-citation">
+          <p data-lignes>{citation}</p>
+        </blockquote>
+      )}
+      {suite && <p class="mp-suite apparition">{suite}</p>}
+    </div>
+  </section>
+
+  <MarrainesDefile />
+
+  {categories.length > 0 && (
+    <section class="section fond-vert mp-partenaires">
+      <span class="mp-separation conteneur" aria-hidden="true"></span>
+      <div class="conteneur mp-categories">
+        {categories.map((c) => (
+          <div class="mp-categorie">
+            <h2 class="surtitre apparition">{c.titre}</h2>
+            <ul class="mp-noms" role="list">
+              {c.noms.map((n) => <li class="apparition">{n}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="section mp-appel">
+    <div class="conteneur mp-appel-grille">
+      <h2 class="titre-xl" data-lignes set:html={accent(s(appel.titre), 'ensemble.', 'accent-vert')} />
+      <div class="apparition"><a href="/nous-soutenir/" class="btn" data-magnetique>{s(appel.bouton_2)}</a></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .mp-intro-grille { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+  .mp-citation { position: relative; padding-top: clamp(1.75rem, 3vw, 2.5rem); }
+  .mp-citation p { font-family: var(--serif); font-style: italic; font-weight: 400; font-variation-settings: 'opsz' 144; font-size: clamp(2.1rem, 1.2rem + 3.6vw, 4.8rem); line-height: 1.08; letter-spacing: -0.02em; color: var(--vert); max-width: 18ch; text-wrap: balance; }
+  .mp-suite { font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem); line-height: 1.6; max-width: 52ch; }
+  @media (min-width: 1024px) { .mp-intro-grille { grid-template-columns: 1.3fr 1fr; align-items: end; } }
+
+  .mp-partenaires { position: relative; }
+  .mp-separation { position: absolute; top: 0; left: 0; right: 0; height: 1px; }
+  .mp-separation::before { content: ''; display: block; height: 1px; background: var(--or-filet); opacity: 0.25; }
+  .mp-categories { display: grid; gap: clamp(3rem, 6vw, 5rem); }
+  @media (min-width: 900px) { .mp-categories { grid-template-columns: repeat(2, 1fr); } }
+  .mp-noms { list-style: none; padding: 0; border-top: 1px solid rgba(251, 248, 241, 0.13); }
+  .mp-noms li { padding: 1.1rem 0; border-bottom: 1px solid rgba(251, 248, 241, 0.13); font-family: var(--serif); font-variation-settings: 'opsz' 72; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.4rem); line-height: 1.15; letter-spacing: -0.01em; color: var(--beige-clair); }
+
+  .mp-appel-grille { display: grid; gap: 2rem; align-items: end; }
+  .mp-appel-grille .titre-xl { max-width: 16ch; }
+  @media (min-width: 900px) { .mp-appel-grille { grid-template-columns: 1fr auto; } }
+</style>

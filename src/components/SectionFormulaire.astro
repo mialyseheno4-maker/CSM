@@ -1,0 +1,86 @@
+---
+/* Section verte avec un formulaire (Nom, E-mail, Message, Envoyer).
+   Utilisée sur « Nous soutenir » (Proposer un partenariat) et sur « Contact »
+   (Écrivez-nous). Les messages sont reçus par le formulaire intégré de
+   l'hébergeur Netlify, qui les transmet ensuite par e-mail. */
+import Photo from './Photo.astro';
+import { t } from '../lib/contenu.js';
+interface Props {
+  nom: string; // nom interne du formulaire, visible dans l'espace Netlify
+  id?: string;
+  photo?: string;
+  titre: string;
+  textes?: string[];
+  coordonnees?: boolean;
+  libelles: { nom: string; email: string; message: string; bouton: string };
+}
+const { nom, id, photo, titre, textes = [], coordonnees = false, libelles } = Astro.props;
+const s = (v?: string) => String(v ?? '').trim();
+const c = t.contact;
+const k = `f-${nom}`;
+---
+<section class="section fond-vert sf" id={id}>
+  {photo && (
+    <div class="sf-photo" aria-hidden="true">
+      <Photo nom={photo} alt="" sizes="(min-width: 1024px) 42vw, 100vw" widths={[640, 1000, 1400]} />
+    </div>
+  )}
+  <div class="conteneur sf-grille">
+    <div class="sf-intro">
+      <h2 class="titre-xl" data-lignes>{s(titre)}</h2>
+      {textes.map((p) => <p class="sf-texte apparition">{p}</p>)}
+      {coordonnees && (
+        <ul class="sf-coord apparition" role="list">
+          <li><a href={`mailto:${s(c.email)}`}>{s(c.email)}</a></li>
+          <li><a href={`tel:${s(c.telephone).replace(/\s/g, '')}`}>{s(c.telephone)}</a></li>
+        </ul>
+      )}
+    </div>
+
+    <form class="sf-formulaire apparition" name={nom} method="POST" data-netlify="true" netlify-honeypot="champ-robot">
+      <input type="hidden" name="form-name" value={nom} />
+      <p class="sf-piege" aria-hidden="true">
+        <label>Ne pas remplir <input name="champ-robot" tabindex="-1" autocomplete="off" /></label>
+      </p>
+      <div class="sf-champ">
+        <label for={`${k}-nom`}>{s(libelles.nom)}</label>
+        <input id={`${k}-nom`} name="nom" type="text" autocomplete="name" required />
+      </div>
+      <div class="sf-champ">
+        <label for={`${k}-email`}>{s(libelles.email)}</label>
+        <input id={`${k}-email`} name="email" type="email" autocomplete="email" required />
+      </div>
+      <div class="sf-champ">
+        <label for={`${k}-message`}>{s(libelles.message)}</label>
+        <textarea id={`${k}-message`} name="message" rows="6" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-soleil" data-magnetique>{s(libelles.bouton)}</button>
+    </form>
+  </div>
+</section>
+
+<style>
+  .sf { position: relative; overflow: hidden; scroll-margin-top: 5rem; }
+  .sf-photo { display: none; }
+  .sf-grille { position: relative; display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+  .sf-texte { margin-top: 1.25rem; font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); line-height: 1.6; color: var(--beige-clair); max-width: 40ch; }
+  .sf-coord { list-style: none; padding: 0; margin-top: 2rem; display: grid; gap: 0.6rem; }
+  .sf-coord a { color: var(--soleil); text-decoration: none; font-size: 1.1rem; border-bottom: 1px solid rgba(242, 179, 61, 0.4); }
+  .sf-coord a:hover, .sf-coord a:focus-visible { border-bottom-color: var(--soleil); }
+
+  .sf-formulaire { display: grid; gap: 1.35rem; padding: clamp(1.5rem, 3.5vw, 2.75rem); border: 1px solid rgba(217, 185, 122, 0.45); border-radius: calc(var(--rayon) * 1.6); background: rgba(20, 51, 38, 0.55); }
+  .sf-champ { display: grid; gap: 0.5rem; }
+  .sf-champ label { font-family: var(--sans); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--soleil-doux); }
+  .sf-champ input, .sf-champ textarea { width: 100%; font: inherit; font-size: 1.1rem; color: var(--beige-clair); background: rgba(251, 248, 241, 0.06); border: 1px solid rgba(251, 248, 241, 0.28); border-radius: 10px; padding: 0.85rem 1rem; transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease); }
+  .sf-champ textarea { resize: vertical; min-height: 9rem; }
+  .sf-champ input:focus-visible, .sf-champ textarea:focus-visible { outline: 2px solid var(--soleil); outline-offset: 2px; border-color: var(--soleil); background: rgba(251, 248, 241, 0.1); }
+  .sf-formulaire .btn { justify-self: start; }
+  .sf-piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  @media (min-width: 1024px) {
+    .sf-photo { display: block; position: absolute; inset: 0 auto 0 0; width: 42%; }
+    .sf-photo :global(picture), .sf-photo :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .sf-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 51, 38, 0.72) 0%, rgba(31, 74, 56, 0.86) 60%, var(--vert) 100%); }
+    .sf-grille { grid-template-columns: 1fr 1.1fr; align-items: center; }
+  }
+</style>

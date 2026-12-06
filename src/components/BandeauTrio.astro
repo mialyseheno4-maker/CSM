@@ -1,0 +1,108 @@
+---
+/* Bandeau de page intérieure avec trois photos côte à côte (celle du
+   milieu plus grande) et un très grand titre posé sur le bas des photos.
+   Réutilisable : il suffit de lui donner un titre, trois photos et,
+   si on le souhaite, les petits textes des coins. */
+import Photo from './Photo.astro';
+import { t } from '../lib/contenu.js';
+interface Props {
+  titre: string;
+  photos: [string, string, string];
+  parents?: { libelle: string; href: string }[];
+  coins?: { hautGauche?: string; hautDroite?: string; basGauche?: string };
+  raccourcis?: { libelle: string; href: string }[];
+}
+const { titre, photos, parents = [], coins = {}, raccourcis = [] } = Astro.props;
+const accueil = t.menu.accueil.trim();
+const s = (v?: string) => String(v ?? '').trim();
+const positions = ['gauche', 'centre', 'droite'];
+---
+<section class="bt" data-bandeau-trio data-premier-ecran>
+
+  <div class="conteneur bt-contenu">
+    <div class="bt-haut">
+      {s(coins.hautGauche) && <p class="bt-coin">{s(coins.hautGauche)}</p>}
+      {s(coins.hautDroite) && <p class="bt-coin bt-coin-droite">{s(coins.hautDroite)}</p>}
+    </div>
+
+    <nav class="bt-ariane" aria-label="Fil d’Ariane">
+      <ol>
+        <li><a href="/">{accueil}</a></li>
+        {parents.map((p) => <li><a href={p.href}>{p.libelle}</a></li>)}
+        <li aria-current="page">{titre}</li>
+      </ol>
+    </nav>
+
+    <div class="bt-scene">
+      <div class="bt-photos" aria-hidden="true">
+        {photos.map((nom, i) => (
+          <div class:list={['bt-photo', `bt-${positions[i]}`]}>
+            <div class="bt-photo-entree">
+              <Photo nom={nom} eager alt="" sizes={i === 1 ? '(min-width: 900px) 28vw, 56vw' : '(min-width: 900px) 20vw, 40vw'} widths={i === 1 ? [480, 800, 1100] : [360, 600, 900]} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <h1 class="bt-titre" data-lignes>{titre}</h1>
+    </div>
+
+    {raccourcis.length > 0 && (
+      <ul class="bt-raccourcis apparition" role="list">
+        {raccourcis.map((r) => <li><a href={r.href}>{r.libelle}</a></li>)}
+      </ul>
+    )}
+
+    {s(coins.basGauche) && <p class="bt-coin bt-coin-bas">{s(coins.basGauche)}</p>}
+  </div>
+</section>
+
+<style>
+  .bt { position: relative; overflow: hidden; background: var(--vert-nuit); color: var(--beige); isolation: isolate; }
+  .bt-contenu { position: relative; padding-top: clamp(6.75rem, 11vw, 8.5rem); padding-bottom: clamp(2.5rem, 5vw, 3.75rem); }
+
+  .bt-haut { display: flex; justify-content: space-between; gap: 1rem; min-height: 1em; }
+  .bt-coin { font-variant-numeric: lining-nums; font-family: var(--sans); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; color: var(--beige); opacity: 0.8; }
+  .bt-coin-droite { text-align: right; }
+  .bt-coin-bas { margin-top: clamp(1.75rem, 4vw, 2.75rem); }
+
+  .bt-ariane { margin-top: clamp(1.25rem, 2.5vw, 2rem); display: flex; justify-content: center; }
+  .bt-ariane ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 0.75rem; font-size: 0.9rem; letter-spacing: 0.04em; }
+  .bt-ariane li { display: inline-flex; align-items: center; gap: 0.75rem; color: rgba(251, 248, 241, 0.82); }
+  .bt-ariane li + li::before { content: '/'; color: var(--soleil); font-weight: 400; }
+  .bt-ariane a { color: inherit; text-decoration: none; }
+  .bt-ariane a:hover, .bt-ariane a:focus-visible { color: var(--soleil); }
+  .bt-ariane [aria-current] { color: var(--beige-clair); }
+
+  .bt-scene { position: relative; margin-top: clamp(2rem, 4vw, 3rem); }
+  .bt-photos { display: flex; justify-content: center; align-items: flex-end; }
+  .bt-photo { position: relative; flex: none; }
+  .bt-photo-entree { position: relative; height: 100%; border-radius: 28px; overflow: hidden; background: var(--vert); animation: bt-monte 1.4s var(--ease) both; }
+  .bt-photo-entree::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 51, 38, 0) 45%, rgba(20, 51, 38, 0.55) 78%, rgba(20, 51, 38, 0.9) 100%); }
+  .bt-photo :global(picture), .bt-photo :global(img) { width: 100%; height: 100%; }
+  .bt-photo :global(img) { object-fit: cover; }
+  .bt-gauche, .bt-droite { width: clamp(8.5rem, 21vw, 19rem); aspect-ratio: 3 / 4; }
+  .bt-centre { width: clamp(11.5rem, 29vw, 26rem); aspect-ratio: 4 / 5.4; z-index: 2; margin: 0 clamp(-3.5rem, -5vw, -1rem); }
+  .bt-centre .bt-photo-entree { box-shadow: 0 12px 30px -20px rgba(20, 51, 38, 0.18); animation-delay: 0.05s; }
+  .bt-gauche { margin-bottom: clamp(1.5rem, 4vw, 3.5rem); }
+  .bt-gauche .bt-photo-entree { animation-delay: 0.2s; }
+  .bt-droite { margin-bottom: clamp(1.5rem, 4vw, 3.5rem); }
+  .bt-droite .bt-photo-entree { animation-delay: 0.32s; }
+  .bt-gauche :global(img) { object-position: 50% 30%; }
+  .bt-centre :global(img) { object-position: 38% 30%; }
+  .bt-droite :global(img) { object-position: 70% 25%; }
+  @keyframes bt-monte { from { opacity: 0; transform: translateY(40px) scale(0.97); } }
+
+  .bt-titre { position: relative; z-index: 3; margin: -0.62em auto 0; max-width: 15ch; text-align: center; font-family: var(--serif); font-weight: 430; font-variation-settings: 'opsz' 144; letter-spacing: -0.035em; line-height: 0.95; font-size: clamp(2.6rem, 0.9rem + 7.4vw, 8.75rem); color: var(--beige); text-shadow: 0 1px 10px rgba(10, 30, 22, 0.28); text-wrap: balance; }
+
+  .bt-raccourcis { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: clamp(1.75rem, 4vw, 2.5rem); }
+  .bt-raccourcis a { display: inline-block; padding: 0.6rem 1.1rem; border-radius: 999px; border: 1px solid rgba(235, 220, 178, 0.35); color: var(--beige); text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: background-color 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease); }
+  .bt-raccourcis a:hover, .bt-raccourcis a:focus-visible { background: var(--soleil); border-color: var(--soleil); color: var(--vert-nuit); }
+
+  @media (max-width: 599px) {
+    .bt-gauche, .bt-droite { width: 34vw; opacity: 0.92; }
+    .bt-centre { width: 54vw; margin: 0 -12vw; }
+    .bt-coin { font-size: 0.68rem; letter-spacing: 0.2em; }
+    .bt-titre { margin-top: -0.5em; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bt-photo-entree { animation: none; } }
+</style>

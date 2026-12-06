@@ -1,0 +1,104 @@
+---
+import Photo from './Photo.astro';
+import { photo } from '../lib/contenu.js';
+interface Props { titre: string; accroche?: string; fenetres?: string[]; }
+const { titre, accroche = '', fenetres = [] } = Astro.props;
+// « Les *nouvelles* du Centre » : le mot entre étoiles est mis en valeur
+const morceaux = accroche.split(/\*([^*]+)\*/);
+// Position, taille, inclinaison et profondeur de chaque fenêtre (3 à gauche, 2 à droite)
+const places = [
+  { cote: 'g', x: '3%', y: '22%', l: '17rem', r: -6, p: 0.6, d: 0 },
+  { cote: 'g', x: '13%', y: '50%', l: '13rem', r: 4, p: 1, d: 1.4 },
+  { cote: 'g', x: '1%', y: '70%', l: '11rem', r: -3, p: 0.8, d: 2.6 },
+  { cote: 'd', x: '4%', y: '18%', l: '15rem', r: 5, p: 0.9, d: 0.8 },
+  { cote: 'd', x: '9%', y: '56%', l: '16rem', r: -4, p: 0.7, d: 2 },
+];
+const liste = fenetres.map((nom) => photo(nom)).filter(Boolean).slice(0, places.length);
+---
+<section class="ba" data-ba>
+  <div class="ba-fenetres" aria-hidden="true">
+    {liste.map((p, i) => {
+      const pl = places[i];
+      return (
+        <figure class:list={['ba-fen', `ba-${pl.cote}`, `ba-n${i + 1}`]} style={`--x:${pl.x};--y:${pl.y};--l:${pl.l};--r:${pl.r}deg;--p:${pl.p};--d:${pl.d}s`} data-ba-fen>
+          <div class="ba-fen-int">
+            <div class="ba-media"><Photo nom={p.fichier} alt="" eager={i < 2} sizes="(min-width: 900px) 17rem, 9rem" widths={[300, 560]} /></div>
+          </div>
+        </figure>
+      );
+    })}
+  </div>
+  <div class="conteneur ba-centre">
+    <h1 class="ba-titre">{titre}</h1>
+    {accroche && (
+      <p class="ba-accroche">{morceaux.map((m, i) => (i % 2 ? <em>{m}</em> : m))}</p>
+    )}
+  </div>
+</section>
+
+<script>
+  // Léger effet de profondeur qui suit la souris (désactivé si l'utilisateur limite les animations)
+  const zone = document.querySelector<HTMLElement>('[data-ba]');
+  const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const souris = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (zone && !calme && souris) {
+    let cx = 0, cy = 0, x = 0, y = 0, raf = 0;
+    const boucle = () => {
+      x += (cx - x) * 0.08;
+      y += (cy - y) * 0.08;
+      zone.style.setProperty('--mx', x.toFixed(3));
+      zone.style.setProperty('--my', y.toFixed(3));
+      raf = Math.abs(cx - x) + Math.abs(cy - y) > 0.001 ? requestAnimationFrame(boucle) : 0;
+    };
+    zone.addEventListener('pointermove', (e) => {
+      const r = zone.getBoundingClientRect();
+      cx = (e.clientX - r.left) / r.width - 0.5;
+      cy = (e.clientY - r.top) / r.height - 0.5;
+      if (!raf) raf = requestAnimationFrame(boucle);
+    });
+    zone.addEventListener('pointerleave', () => { cx = 0; cy = 0; if (!raf) raf = requestAnimationFrame(boucle); });
+  }
+</script>
+
+<style>
+  .ba { --mx: 0; --my: 0; position: relative; overflow: hidden; isolation: isolate; min-height: clamp(36rem, 92svh, 56rem); display: grid; place-items: center; background: radial-gradient(120% 90% at 50% 40%, #2a5a45 0%, var(--vert) 42%, var(--vert-nuit) 100%); color: var(--beige); }
+
+  .ba-centre { position: relative; z-index: 3; text-align: center; padding-top: 7rem; padding-bottom: 4rem; pointer-events: none; }
+  .ba-titre { font-family: var(--serif); font-weight: 380; font-variation-settings: 'opsz' 144; font-size: clamp(3.4rem, 1rem + 11vw, 11.5rem); line-height: 0.9; letter-spacing: -0.045em; color: #ebdcb2; text-shadow: 0 1px 10px rgba(10, 30, 22, 0.28); animation: ba-entree 1.2s var(--ease) both; }
+  .ba-accroche { margin-top: clamp(1.1rem, 2vw, 1.75rem); font-family: var(--serif); font-variation-settings: 'opsz' 36; font-size: clamp(1.15rem, 1rem + 0.8vw, 1.7rem); line-height: 1.35; color: var(--beige-clair); animation: ba-entree 1.2s var(--ease) 0.15s both; }
+  .ba-accroche em { font-style: italic; padding: 0.02em 0.35em 0.08em; border-radius: 0.4em; background: var(--soleil); color: var(--vert-nuit); }
+  @keyframes ba-entree { from { opacity: 0; transform: translateY(24px); } }
+
+  /* Petites fenêtres photo flottantes */
+  .ba-fenetres { position: absolute; inset: 0; z-index: 2; }
+  .ba-fen { position: absolute; top: var(--y); width: var(--l); margin: 0; transform: translate(calc(var(--mx) * var(--p) * -36px), calc(var(--my) * var(--p) * -28px)); animation: ba-apparait 1s var(--ease) calc(0.3s + var(--d) * 0.15) both; }
+  .ba-g { left: var(--x); }
+  .ba-d { right: var(--x); }
+  .ba-fen-int { padding: 5px; border: 1px solid var(--or-filet); border-radius: 18px; background: rgba(235, 220, 178, 0.14); box-shadow: 0 12px 30px -20px rgba(20, 51, 38, 0.18); transform: rotate(var(--r)); animation: ba-flotte 7s ease-in-out var(--d) infinite alternate; }
+  .ba-media { aspect-ratio: 4 / 3; border-radius: 13px; overflow: hidden; background: var(--vert-nuit); }
+  .ba-n3 .ba-media, .ba-n4 .ba-media { aspect-ratio: 1; }
+  .ba-media :global(picture), .ba-media :global(img) { display: block; width: 100%; height: 100%; }
+  .ba-media :global(img) { object-fit: cover; }
+  .ba-n2 { z-index: 2; }
+  @keyframes ba-flotte { from { translate: 0 -7px; } to { translate: 0 9px; } }
+  @keyframes ba-apparait { from { opacity: 0; } }
+
+  /* Tablette : fenêtres plus petites */
+  @media (max-width: 1100px) {
+    .ba-fen { width: calc(var(--l) * 0.72); }
+  }
+  /* Téléphone : 3 petites fenêtres autour du titre, rien ne dépasse */
+  @media (max-width: 699px) {
+    .ba { min-height: 36rem; }
+    .ba-n2, .ba-n5 { display: none; }
+    .ba-n1 { --x: 4% !important; --y: 15% !important; width: 8.5rem; }
+    .ba-n4 { --x: 5% !important; --y: 19% !important; width: 7rem; }
+    .ba-n3 { --x: 30% !important; --y: auto !important; bottom: 5%; width: 7.5rem; }
+    .ba-centre { padding-top: 9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ba-titre, .ba-accroche, .ba-fen { animation: none; }
+    .ba-fen-int { animation: none; }
+    .ba-fen { transform: none; }
+  }
+</style>

@@ -1,0 +1,178 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import { t, articles } from '../../lib/contenu.js';
+
+export function getStaticPaths() {
+  const liste = articles();
+  return liste.map((article) => ({
+    params: { slug: article.slug },
+    // « À lire aussi » : jusqu'à 3 autres actualités, les plus récentes d'abord
+    props: { article, autres: liste.filter((a) => a.slug !== article.slug).slice(0, 3) },
+  }));
+}
+
+const { article, autres } = Astro.props;
+const s = (v) => String(v ?? '').trim();
+const m = t.menu;
+const ac = t.accueil.actualites;
+const pa = t.actualites;
+// Un paragraphe qui commence par « > » est une citation
+const blocs = article.paragraphes.map((p) => (p.startsWith('>') ? { citation: true, texte: p.replace(/^>\s*/, '') } : { citation: false, texte: p }));
+const premier = blocs.findIndex((b) => !b.citation);
+const fond = article.photo;
+---
+<Base titre={article.titre} description={article.resume || blocs[0]?.texte || article.titre} enteteClair>
+  <article>
+    <header class:list={['art-tete', { 'art-sans-photo': !fond }]}>
+      {fond ? (
+        <div class="art-fond" aria-hidden="true"><Photo nom={fond.fichier} eager alt="" sizes="100vw" widths={[640, 1000, 1600, 2200]} /></div>
+      ) : null}
+      <div class="art-voile" aria-hidden="true"></div>
+      <div class="conteneur art-tete-contenu" data-premier-ecran>
+        <nav class="art-ariane apparition" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="/">{s(m.accueil)}</a></li>
+            <li><a href="/actualites/">{s(m.actualites)}</a></li>
+            <li aria-current="page"><span>{article.titre}</span></li>
+          </ol>
+        </nav>
+        <p class="art-meta apparition"><time datetime={article.dateIso}>{article.dateTexte}</time>{article.categorie && <span class="art-cat">{article.categorie}</span>}</p>
+        <h1 class="art-titre" data-lignes>{article.titre}</h1>
+      </div>
+    </header>
+
+    {fond && (
+      <figure class="conteneur art-figure">
+        <div class="art-cadre revele-image">
+          <Photo nom={fond.fichier} sizes="(min-width: 1100px) 1000px, 92vw" widths={[640, 1000, 1400, 2000]} />
+        </div>
+        {fond.legende && <figcaption class="art-legende">{fond.legende}</figcaption>}
+      </figure>
+    )}
+
+    <div class:list={['conteneur art-corps', { 'sans-figure': !fond }]}>
+      {article.resume && <p class="art-chapeau apparition">{article.resume}</p>}
+      <div class="prose art-prose">
+        {blocs.map((b, i) =>
+          b.citation ? (
+            <blockquote class="art-citation apparition"><p>{b.texte}</p></blockquote>
+          ) : (
+            <p class:list={['apparition', { 'art-lettrine': i === premier }]}>{b.texte}</p>
+          ),
+        )}
+      </div>
+
+      {article.galerie.length > 0 && (
+        <ul class:list={['art-galerie', `nb-${Math.min(article.galerie.length, 5)}`]} role="list">
+          {article.galerie.map((g) => (
+            <li class="apparition">
+              <figure>
+                <div class="art-galerie-media"><Photo nom={g.fichier} sizes="(min-width: 900px) 30vw, 46vw" widths={[400, 700, 1000]} /></div>
+                {g.legende && <figcaption>{g.legende}</figcaption>}
+              </figure>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </article>
+
+  <section class="section fond-beige art-suite" aria-labelledby={autres.length ? 'titre-a-lire' : undefined}>
+    <div class="conteneur">
+      {autres.length > 0 && (
+        <>
+          <h2 id="titre-a-lire" class="surtitre apparition">{s(pa.a_lire_aussi)}</h2>
+          <ul class="art-autres" role="list">
+            {autres.map((a) => (
+              <li class="apparition">
+                <a href={`/actualites/${a.slug}/`} class="art-autre">
+                  <div class="art-autre-media">
+                    {a.photo ? <Photo nom={a.photo.fichier} alt="" sizes="(min-width: 900px) 30vw, 92vw" widths={[400, 700, 1000]} /> : <span class="art-autre-vide" aria-hidden="true"></span>}
+                  </div>
+                  <div class="art-autre-corps">
+                    <p class="art-autre-meta"><time datetime={a.dateIso}>{a.dateTexte}</time>{a.categorie && <span>{a.categorie}</span>}</p>
+                    <h3 class="art-autre-titre">{a.titre}</h3>
+                    <span class="lien">{s(ac.lien_article)}<span class="visuellement-cache"> : {a.titre}</span></span>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <div class="art-retour apparition">
+        <a href="/actualites/" class="btn" data-magnetique>{s(pa.retour)}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* En-tête : photo de l'article en fond sous un voile vert, ou vert uni avec un motif discret */
+  .art-tete { position: relative; overflow: hidden; isolation: isolate; min-height: clamp(30rem, 72svh, 44rem); display: flex; align-items: flex-end; background: linear-gradient(165deg, var(--vert-nuit) 0%, #0f2a1f 100%); color: var(--beige); }
+  .art-fond { position: absolute; inset: 0; z-index: -2; }
+  .art-fond :global(picture), .art-fond :global(img) { display: block; width: 100%; height: 100%; }
+  .art-fond :global(img) { object-fit: cover; object-position: 50% 35%; transform: scale(1.06); animation: art-zoom 2.6s var(--ease) both; }
+  @keyframes art-zoom { to { transform: scale(1); } }
+  .art-voile { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20, 51, 38, 0.35) 0%, rgba(20, 51, 38, 0) 65%), linear-gradient(180deg, rgba(20, 51, 38, 0.62) 0%, rgba(20, 51, 38, 0.6) 40%, rgba(20, 51, 38, 0.86) 75%, rgba(20, 51, 38, 0.97) 100%); }
+  .art-sans-photo .art-voile { display: none; }
+  .art-tete-contenu { position: relative; width: 100%; padding-top: 9rem; padding-bottom: clamp(9rem, 15vw, 12rem); }
+  .art-sans-photo .art-tete-contenu { padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
+  .art-ariane ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; font-size: 0.9rem; letter-spacing: 0.04em; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+  .art-ariane li { display: inline-flex; align-items: center; gap: 0.75rem; color: rgba(251, 248, 241, 0.85); }
+  .art-ariane li + li::before { content: '/'; color: var(--soleil); font-weight: 400; }
+  .art-ariane li[aria-current] { color: var(--beige-clair); min-width: 0; }
+  .art-ariane li[aria-current] span { max-width: 34ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 600px) { .art-ariane li[aria-current] { display: none; } }
+  .art-ariane a { color: inherit; text-decoration: none; }
+  .art-ariane a:hover, .art-ariane a:focus-visible { color: var(--soleil); }
+  .art-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.1rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; font-variant-numeric: lining-nums; color: var(--soleil); margin-bottom: 1.25rem; }
+  .art-cat { padding: 0.35rem 0.95rem; border: 1px solid var(--soleil); border-radius: 999px; letter-spacing: 0.18em; }
+  .art-titre { font-family: var(--serif); font-weight: 430; font-variation-settings: 'opsz' 144; font-size: clamp(2.5rem, 1.2rem + 5.2vw, 6.6rem); line-height: 0.98; letter-spacing: -0.035em; color: var(--beige); max-width: 17ch; text-wrap: balance; text-shadow: 0 1px 10px rgba(10, 30, 22, 0.28); }
+
+  /* Image principale : proportions d'origine (aucun recadrage), cadre arrondi doré qui chevauche l'en-tête */
+  .art-figure { position: relative; z-index: 2; margin-top: clamp(-8rem, -11vw, -5rem); max-width: 64rem; display: grid; justify-items: center; }
+  .art-cadre { width: 100%; padding: 6px; border: 1px solid var(--or-filet); border-radius: 30px; background: var(--fond-page); box-shadow: 0 12px 30px -20px rgba(20, 51, 38, 0.18); overflow: hidden; }
+  .art-cadre :global(picture), .art-cadre :global(img) { display: block; width: 100%; height: auto; }
+  .art-cadre :global(img) { border-radius: 24px; max-height: 78svh; object-fit: contain; background: var(--beige); }
+  .art-legende { margin-top: 1rem; font-size: 0.95rem; font-style: italic; color: var(--vert); text-align: center; }
+
+  .art-corps { max-width: 46rem; padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
+  .art-chapeau { font-family: var(--serif); font-weight: 400; font-variation-settings: 'opsz' 72; font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.2rem); line-height: 1.3; letter-spacing: -0.01em; color: var(--vert); padding-bottom: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: clamp(1.75rem, 3vw, 2.5rem); border-bottom: 1px solid var(--or-filet); }
+  .art-prose { font-size: clamp(1.1rem, 1.02rem + 0.3vw, 1.25rem); }
+  .art-lettrine::first-letter { float: left; font-family: var(--serif); font-weight: 400; font-variation-settings: 'opsz' 144; font-size: 3.3em; line-height: 0.82; margin: 0.06em 0.08em 0 0; color: var(--vert); }
+  .art-lettrine::after { content: ''; display: block; clear: both; }
+  .art-citation { position: relative; margin: clamp(2rem, 4vw, 3rem) 0; padding: 0.25rem 0 0.25rem clamp(1.5rem, 3vw, 2.25rem); border-left: 3px solid var(--soleil); }
+  .art-citation p { font-family: var(--serif); font-style: italic; font-variation-settings: 'opsz' 72; font-size: clamp(1.4rem, 1.15rem + 1vw, 2rem); line-height: 1.35; color: var(--vert); }
+
+  /* Galerie en mosaïque (si l'article a plusieurs images) */
+  .art-galerie { list-style: none; padding: 0; margin-top: clamp(2.5rem, 5vw, 3.5rem); display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 11rem; gap: 0.75rem; }
+  .art-galerie li:first-child { grid-row: span 2; }
+  .art-galerie figure, .art-galerie-media { height: 100%; }
+  .art-galerie figure { position: relative; border-radius: 20px; overflow: hidden; background: var(--beige); }
+  .art-galerie-media :global(picture), .art-galerie-media :global(img) { display: block; width: 100%; height: 100%; }
+  .art-galerie-media :global(img) { object-fit: cover; }
+  .art-galerie figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.5rem 0.9rem 0.7rem; font-size: 0.85rem; color: var(--beige-clair); background: linear-gradient(180deg, transparent, rgba(20, 51, 38, 0.85)); }
+  @media (min-width: 700px) { .art-galerie { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 12rem; } }
+
+  /* À lire aussi */
+  .art-autres { list-style: none; padding: 0; display: grid; gap: 1.5rem; margin: 1.5rem 0 clamp(3rem, 6vw, 4.5rem); }
+  @media (min-width: 800px) { .art-autres { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .art-autre { display: grid; height: 100%; grid-template-rows: auto 1fr; border-radius: 26px; overflow: hidden; background: var(--beige-clair); color: inherit; text-decoration: none; box-shadow: 0 12px 30px -20px rgba(20, 51, 38, 0.18); transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease); }
+  .art-autre:hover, .art-autre:focus-visible { transform: translateY(-5px); box-shadow: 0 12px 30px -20px rgba(20, 51, 38, 0.18); }
+  .art-autre-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--vert); }
+  .art-autre-media :global(picture), .art-autre-media :global(img) { display: block; width: 100%; height: 100%; }
+  .art-autre-media :global(img) { object-fit: cover; transition: transform 1.2s var(--ease); }
+  .art-autre:hover .art-autre-media :global(img) { transform: scale(1.05); }
+  .art-autre-vide { display: block; height: 100%; }
+  .art-autre-corps { display: grid; align-content: start; gap: 0.6rem; padding: 1.5rem 1.6rem 1.8rem; }
+  .art-autre-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--vert-vif); font-variant-numeric: lining-nums; }
+  .art-autre-titre { font-family: var(--serif); font-weight: 450; font-variation-settings: 'opsz' 48; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem); line-height: 1.2; color: var(--vert); }
+  .art-retour { display: flex; align-items: center; justify-content: center; gap: 1.5rem; }
+  @media (prefers-reduced-motion: reduce) {
+    .art-fond :global(img) { animation: none; transform: none; }
+    .art-autre:hover, .art-autre:focus-visible { transform: none; }
+    .art-autre:hover .art-autre-media :global(img) { transform: none; }
+  }
+</style>

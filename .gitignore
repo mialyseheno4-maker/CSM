@@ -1,0 +1,6 @@
+# Fichiers créés automatiquement (ne pas envoyer sur GitHub)
+node_modules/
+dist/
+.astro/
+apercus/
+.DS_Store

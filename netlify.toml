@@ -1,0 +1,19 @@
+# Réglages de l'hébergement Netlify (lus automatiquement)
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Les fichiers techniques ne changent jamais de nom sans changer de contenu :
+# le navigateur peut les garder longtemps en mémoire (site plus rapide).
+[[headers]]
+  for = "/fichiers/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/videos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

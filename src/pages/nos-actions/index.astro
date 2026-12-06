@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import BandeauTrio from '../../components/BandeauTrio.astro';
+import Photo from '../../components/Photo.astro';
+import { t, paras, accent } from '../../lib/contenu.js';
+
+const s = (v) => String(v ?? '').trim();
+const m = t.menu;
+const nc = t.accueil.nouveau_centre;
+const numero = (i) => String(i + 1).padStart(2, '0');
+
+// Deux photos par action : une grande, une plus petite en chevauchement
+const photosActions = {
+  education: ['apprentissage-individualise.jpg', 'sourire-classe.jpg'],
+  formation: ['remise-attestations.jpg', 'accompagnement-ecriture.jpg'],
+  accompagnement: ['kine-seance.jpg', 'ergotherapie.jpg'],
+  'activites-generatrices-de-revenus': ['atelier-couture.jpg', 'visite-atelier.jpg'],
+  sensibilisation: ['fela-allocution.jpg', 'sensibilisation-conference.jpg'],
+};
+
+const raccourcis = t.actions.map((a) => ({ libelle: s(a.titre), href: `#${a.ancre}` }));
+raccourcis.unshift({ libelle: s(m.actions_sous.services), href: '/nos-actions/services-du-nouveau-centre/' });
+const [premierParagraphe] = paras(t.actions[0].texte);
+---
+<Base titre={s(m.actions)} description={premierParagraphe} enteteClair>
+  <BandeauTrio
+    titre={s(m.actions)}
+    photos={['apprentissage-educatrice.jpg', 'kine-marche.jpg', 'atelier-couture.jpg']}
+    coins={{ hautGauche: s(t.fondatrice.bandeau_haut_gauche), hautDroite: s(t.fondatrice.bandeau_haut_droite) }}
+    raccourcis={raccourcis}
+  />
+
+  <section class="section actions">
+    <div class="conteneur">
+      <ol class="actions-liste" role="list">
+        {t.actions.map((a, i) => {
+          const [grande, petite] = photosActions[a.ancre] ?? [];
+          return (
+            <li id={a.ancre} class:list={['action', { inverse: i % 2 === 1 }]}>
+              <div class="action-media">
+                {grande && <div class="action-cadre action-grande"><div class="cadre revele-image"><Photo nom={grande} parallaxe class={a.ancre === 'sensibilisation' ? 'cadrage-gauche' : ''} sizes="(min-width: 1024px) 40vw, 90vw" widths={[480, 800, 1200, 1600]} /></div></div>}
+                {petite && <div class="action-cadre action-petite" data-vitesse="-10"><div class="cadre revele-image"><Photo nom={petite} sizes="(min-width: 1024px) 18vw, 45vw" widths={[360, 600, 900]} /></div></div>}
+              </div>
+              <div class="action-texte">
+                <p class="action-numero apparition" aria-hidden="true">{numero(i)}</p>
+                <p class="surtitre apparition">{s(a.etiquette)}</p>
+                <h2 class="titre-xl action-titre" data-lignes>{s(a.titre)}</h2>
+                <div class="prose action-prose">
+                  {paras(a.texte).map((p, k) => <p class:list={['apparition', { 'action-intro': k === 0 }]}>{p}</p>)}
+                </div>
+                {a.ancre === 'accompagnement' && (
+                  <div class="apparition action-lien"><a href="/nos-actions/services-du-nouveau-centre/" class="lien">{s(m.actions_sous.services)}</a></div>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section fond-vert vers-services">
+    <div class="conteneur vers-services-grille">
+      <div>
+        <p class="surtitre apparition">{s(nc.surtitre)}</p>
+        <h2 class="titre-xl" data-lignes set:html={accent(s(nc.titre), 'pensé pour chacun')} />
+      </div>
+      <div class="apparition vers-services-bouton">
+        <a href="/nos-actions/services-du-nouveau-centre/" class="btn btn-soleil" data-magnetique>{s(nc.bouton)}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .actions-liste { list-style: none; padding: 0; display: grid; gap: clamp(6rem, 13vw, 11rem); }
+  .action { display: grid; gap: clamp(2.5rem, 5vw, 3.5rem); align-items: center; scroll-margin-top: 6rem; }
+
+  .action-media { position: relative; padding-bottom: 14%; }
+  .action-cadre { padding: 6px; border: 8px solid var(--or-filet); border-radius: 32px; background: var(--fond-page); box-shadow: 0 12px 30px -20px rgba(20, 51, 38, 0.18); }
+  .action-cadre .cadre { border-radius: 20px; height: 100%; background: var(--beige); }
+  .action-grande { width: 84%; aspect-ratio: 4 / 4.6; }
+  .action-petite { position: absolute; right: 0; bottom: 0; width: 44%; aspect-ratio: 1; border-width: 6px; padding: 5px; border-radius: 26px; z-index: 2; }
+  .action-petite .cadre { border-radius: 16px; }
+
+  .action-numero { font-family: var(--serif); font-weight: 300; font-variation-settings: 'opsz' 144; font-size: clamp(4rem, 2.5rem + 6vw, 8rem); line-height: 0.85; color: var(--soleil); letter-spacing: -0.04em; margin-bottom: 1.25rem; }
+  .action-titre { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); max-width: 16ch; }
+  .action-prose { max-width: 52ch; }
+  .action-intro { font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem); line-height: 1.55; color: var(--vert); }
+  .action-lien { margin-top: 2rem; }
+  .action :global(img.cadrage-gauche) { object-position: 14% center; }
+
+  @media (min-width: 1024px) {
+    .action { grid-template-columns: 1.05fr 1fr; gap: clamp(4rem, 8vw, 8rem); }
+    .action.inverse .action-media { order: 2; }
+    .action.inverse .action-grande { margin-left: auto; }
+    .action.inverse .action-petite { right: auto; left: 0; }
+  }
+
+  .vers-services-grille { display: grid; gap: 2.5rem; align-items: end; }
+  .vers-services-grille .titre-xl { max-width: 18ch; }
+  @media (min-width: 900px) { .vers-services-grille { grid-template-columns: 1fr auto; } }
+</style>

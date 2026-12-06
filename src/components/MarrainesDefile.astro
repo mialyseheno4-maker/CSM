@@ -1,0 +1,239 @@
+---
+/* Section « Nos marraines et parrains » : la section reste fixée à l'écran
+   pendant que les cartes défilent une par une au rythme du défilement.
+   Sans JavaScript, ou si la personne a demandé moins d'animations,
+   toutes les cartes s'affichent simplement l'une sous l'autre. */
+import Photo from './Photo.astro';
+import { t, vide } from '../lib/contenu.js';
+
+const s = (v) => String(v ?? '').trim();
+const p = t.partenaires;
+const deux = (n) => String(n).padStart(2, '0');
+
+// Ordre chronologique, de la première marraine ou du premier parrain jusqu'à la plus récente
+const liste = (p.marraines || [])
+  .filter((x) => !vide(x.nom))
+  .sort((a, b) => (Number(s(a.annee)) || 99999) - (Number(s(b.annee)) || 99999));
+// Initiales affichées quand il n'y a pas de photo (sans « Mme », « M. »...)
+const initiales = (nom) => s(nom).replace(/\(.*?\)/g, '').split(/\s+/).filter((m) => m && !/^(Mme|M\.|Mlle|Dr)$/i.test(m)).slice(0, 2).map((m) => m[0].toUpperCase()).join('');
+// cadrage : « entier » (photo montrée en entier en haut) ou une position, par exemple « 50% 20% »
+const cadrage = (x) => s(x.cadrage);
+const total = liste.length;
+---
+{total > 0 && (
+  <section class="md" data-marraines style={`--n: ${total}`} aria-labelledby="md-titre">
+    <div class="md-collant">
+
+      <div class="conteneur md-grille">
+        <div class="md-tete">
+          <h2 id="md-titre" class="md-titre">{s(p.marraines_titre)}</h2>
+          {s(p.marraines_pastille) && <p class="md-pastille">{s(p.marraines_pastille)}</p>}
+          <div class="md-progression" aria-hidden="true">
+            <p class="md-compteur"><span data-md-actuel>01</span> <span class="md-sep">/</span> {deux(total)}</p>
+            <span class="md-barre"><span class="md-barre-plein" data-md-barre></span></span>
+          </div>
+        </div>
+
+        <ol class="md-scene" role="list">
+          {liste.map((x, i) => (
+            <li class:list={['md-carte', { 'sans-photo': !s(x.photo) }]} data-pos={i === 0 ? 'actif' : i === 1 ? 's1' : i === 2 ? 's2' : 'loin'}>
+              <div class="md-cadre">
+                <div class:list={['md-media', { entiere: cadrage(x) === 'entier' }]} style={cadrage(x) && cadrage(x) !== 'entier' ? `--pos: ${cadrage(x)}` : undefined}>
+                  {s(x.photo) ? (
+                    <Photo nom={s(x.photo)} alt={s(x.nom)} sizes="(min-width: 900px) 26rem, 72vw" widths={[400, 700, 1000]} />
+                  ) : (
+                    <div class="md-initiales" aria-hidden="true"><span>{initiales(x.nom)}</span></div>
+                  )}
+                </div>
+                <div class="md-legende">
+                  <p class="md-annee">{s(x.annee)}</p>
+                  <h3 class="md-nom">{s(x.nom)}</h3>
+                  {s(x.fonction) && <p class="md-fonction">{s(x.fonction)}</p>}
+                  {s(x.texte) && <p class="md-texte">{s(x.texte)}</p>}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  const section = document.querySelector<HTMLElement>('[data-marraines]');
+  const calme = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (section && !calme.matches) {
+    const cartes = [...section.querySelectorAll<HTMLElement>('.md-carte')];
+    const actuel = section.querySelector<HTMLElement>('[data-md-actuel]');
+    const barre = section.querySelector<HTMLElement>('[data-md-barre]');
+    const n = cartes.length;
+    let actif = -1;
+    let attente = false;
+    section.classList.add('anime');
+
+    const position = (k: number, i: number) => {
+      if (k < i) return 'passe';
+      if (k === i) return 'actif';
+      if (k === i + 1) return 's1';
+      if (k === i + 2) return 's2';
+      return 'loin';
+    };
+
+    const maj = () => {
+      attente = false;
+      const haut = section.getBoundingClientRect().top;
+      const parcours = Math.max(1, section.offsetHeight - window.innerHeight);
+      const avance = Math.min(1, Math.max(0, -haut / parcours));
+      const i = Math.min(n - 1, Math.floor(avance * n));
+      if (barre) barre.style.transform = `scaleX(${avance})`;
+      if (i === actif) return;
+      actif = i;
+      cartes.forEach((c, k) => { c.dataset.pos = position(k, i); });
+      if (actuel) actuel.textContent = String(i + 1).padStart(2, '0');
+    };
+    const demande = () => { if (!attente) { attente = true; requestAnimationFrame(maj); } };
+
+    // Un geste vers le bas ou vers le haut (molette, flèche de la barre de défilement,
+    // clavier, doigt) fait passer exactement à la carte suivante ou précédente.
+    let enCours = false;
+    let finAuto = 0;
+    let yPrec = window.scrollY;
+    let dernierCran = 0;
+    let dernierPas = 0;
+
+    const mesures = () => {
+      const r = section.getBoundingClientRect();
+      const haut = r.top + window.scrollY;
+      const parcours = Math.max(1, section.offsetHeight - window.innerHeight);
+      return { r, haut, parcours, epingle: r.top <= 2 && r.bottom >= window.innerHeight - 2 };
+    };
+    let finPas = 0;
+    const terminer = () => { enCours = false; yPrec = window.scrollY; finPas = performance.now(); window.clearTimeout(finAuto); };
+    const allerA = (y: number) => {
+      enCours = true;
+      window.clearTimeout(finAuto);
+      finAuto = window.setTimeout(terminer, 1000);
+      const lenis = (window as any).__lenis;
+      if (lenis) lenis.scrollTo(y, { duration: 0.8, easing: (t: number) => 1 - Math.pow(1 - t, 3), force: true, onComplete: () => window.setTimeout(terminer, 60) });
+      else window.scrollTo({ top: y, behavior: 'smooth' });
+    };
+    // Avance d'une carte dans la direction donnée, à partir de la position actuelle
+    const pas = (sens: number) => {
+      const { haut, parcours } = mesures();
+      const f = ((window.scrollY - haut) / parcours) * n - 0.5; // 0 = carte 1 bien centrée, 1 = carte 2...
+      const cible = sens > 0 ? Math.floor(f + 0.02) + 1 : Math.ceil(f - 0.02) - 1;
+      if (cible < 0) allerA(haut - window.innerHeight * 0.5);
+      else if (cible >= n) allerA(haut + parcours + window.innerHeight * 0.5);
+      else allerA(haut + ((cible + 0.5) / n) * parcours);
+    };
+
+    // Molette et pavé tactile : on empêche le défilement libre et on avance d'une carte par geste
+    const surMolette = (deltaY: number, event: Event) => {
+      if (!mesures().epingle || !deltaY) return true;
+      if (event.cancelable) event.preventDefault();
+      const maintenant = performance.now();
+      const nouveauGeste = maintenant - dernierCran > 180;
+      dernierCran = maintenant;
+      // Un seul passage par geste : tant que les petits mouvements s'enchaînent, on attend
+      if (enCours || !nouveauGeste) return false;
+      dernierPas = maintenant;
+      pas(Math.sign(deltaY));
+      return false;
+    };
+    (window as any).__molette = (d: { deltaY: number; event: Event }) => (d.event.type === 'wheel' ? surMolette(d.deltaY, d.event) : true);
+    window.addEventListener('wheel', (e) => { if (!(window as any).__lenis) surMolette(e.deltaY, e); }, { passive: false });
+
+    // Tout autre défilement (barre de défilement, clavier, doigt) : dès qu'on bouge, on va à la carte voisine
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const dy = y - yPrec;
+      if (enCours) return;
+      yPrec = y;
+      if (Math.abs(dy) < 1 || !mesures().epingle) return;
+      const maintenant = performance.now();
+      if (maintenant - dernierCran < 250 || maintenant - finPas < 120) return; // déjà géré par la molette
+      pas(Math.sign(dy));
+    }, { passive: true });
+    window.addEventListener('scroll', demande, { passive: true });
+    window.addEventListener('resize', demande);
+    maj();
+  }
+</script>
+
+<style>
+  .md { position: relative; background: var(--vert-nuit); color: var(--beige); }
+  .md-collant { position: relative; overflow: hidden; isolation: isolate; padding: clamp(5rem, 10vw, 8rem) 0; }
+
+  .md-grille { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+  .md-titre { font-family: var(--serif); font-weight: 400; font-variation-settings: 'opsz' 144; font-size: clamp(2.6rem, 1.2rem + 5.4vw, 7rem); line-height: 0.95; letter-spacing: -0.035em; color: var(--beige); max-width: 9ch; text-wrap: balance; }
+  .md-pastille { display: inline-block; margin-top: clamp(1.25rem, 2.5vw, 2rem); padding: 0.5rem 1.15rem; border: 1px solid var(--or-filet); border-radius: 999px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; font-variant-numeric: lining-nums; color: var(--beige); }
+  .md-progression { display: none; }
+
+  /* Version simple (sans animation) : les cartes l'une sous l'autre */
+  .md-scene { list-style: none; padding: 0; display: grid; gap: clamp(2rem, 4vw, 3rem); grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+  .md-cadre { position: relative; aspect-ratio: 3 / 4.1; padding: 5px; border: 1px solid var(--or-filet); border-radius: 30px; background: var(--vert-nuit); box-shadow: 0 12px 30px -20px rgba(20, 51, 38, 0.18); }
+  .md-media { position: absolute; inset: 5px; border-radius: 25px; overflow: hidden; background: var(--beige); }
+  .md-media :global(picture), .md-media :global(img) { display: block; width: 100%; height: 100%; }
+  .md-media :global(img) { object-fit: cover; object-position: var(--pos, 50% 25%); }
+  .md-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 51, 38, 0) 30%, rgba(20, 51, 38, 0.55) 48%, rgba(20, 51, 38, 0.9) 64%, rgba(20, 51, 38, 0.98) 100%); }
+  /* Photo montrée en entier, en haut de la carte, sans recadrage (photo de groupe ou petite photo) */
+  .md-media.entiere { background: var(--vert-nuit); }
+  .md-media.entiere :global(img) { object-fit: contain; object-position: 50% 10%; }
+  .md-media.entiere::after { background: linear-gradient(180deg, rgba(20, 51, 38, 0) 40%, rgba(20, 51, 38, 0.85) 52%, rgba(20, 51, 38, 0.98) 100%); }
+  /* Carte sans photo : fond vert et initiales en doré */
+  .md-initiales { position: absolute; inset: 0; display: grid; place-items: start center; padding-top: 18%; background: radial-gradient(circle at 50% 30%, var(--vert) 0%, var(--vert-nuit) 75%); }
+  .md-initiales span { display: grid; place-items: center; width: 46%; aspect-ratio: 1; border: 1px solid var(--or-filet); border-radius: 50%; font-family: var(--serif); font-weight: 300; font-variation-settings: 'opsz' 144; font-size: clamp(2.5rem, 1.8rem + 2.5vw, 4.2rem); letter-spacing: 0.02em; color: var(--soleil); }
+  .md-carte.sans-photo .md-media::after { display: none; }
+  .md-fonction { font-size: 1rem; font-weight: 600; line-height: 1.4; color: var(--beige); margin-bottom: 0.4rem; }
+  .md-legende { position: absolute; left: 5px; right: 5px; bottom: 5px; z-index: 1; padding: clamp(1.25rem, 2.5vw, 1.75rem); }
+  .md-annee { font-family: var(--serif); font-weight: 300; font-variation-settings: 'opsz' 144; font-size: clamp(2.6rem, 2rem + 2vw, 4rem); line-height: 0.9; letter-spacing: -0.03em; color: var(--soleil); font-variant-numeric: lining-nums; margin-bottom: 0.5rem; }
+  .md-nom { font-family: var(--serif); font-weight: 450; font-variation-settings: 'opsz' 48; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem); line-height: 1.15; color: var(--beige-clair); margin-bottom: 0.45rem; }
+  .md-texte { font-size: 0.98rem; line-height: 1.5; color: rgba(251, 248, 241, 0.9); }
+
+  /* Version animée : la section reste fixée et les cartes défilent */
+  .md.anime { height: calc(var(--n) * 45svh + 100svh); }
+  .md.anime .md-collant { position: sticky; top: 0; height: 100svh; padding: 0; display: flex; align-items: center; }
+  .md.anime .md-grille { width: 100%; align-items: center; }
+  .md.anime .md-progression { display: grid; gap: 0.75rem; margin-top: clamp(2rem, 5vh, 3.5rem); max-width: 16rem; }
+  .md-compteur { font-family: var(--serif); font-weight: 300; font-variation-settings: 'opsz' 72; font-size: 1.5rem; letter-spacing: 0.04em; color: var(--beige); font-variant-numeric: lining-nums tabular-nums; }
+  .md-compteur [data-md-actuel] { color: var(--soleil); }
+  .md-sep { opacity: 0.5; margin: 0 0.2em; }
+  .md-barre { position: relative; display: block; height: 1px; background: rgba(217, 185, 122, 0.3); }
+  .md-barre-plein { position: absolute; inset: -0.5px 0; background: var(--soleil); transform-origin: left; transform: scaleX(0); }
+
+  .md.anime .md-scene { display: block; position: relative; height: min(72svh, 40rem); }
+  .md.anime .md-carte { position: absolute; top: 50%; left: 0; height: 100%; aspect-ratio: 3 / 4.1; max-width: 100%;
+    transform: translate3d(var(--x, 0%), -50%, 0) scale(var(--e, 1)); transform-origin: left center; opacity: var(--o, 1); z-index: var(--z, 1);
+    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease; filter: brightness(var(--b, 1)); will-change: transform, opacity; }
+  .md.anime .md-cadre { height: 100%; aspect-ratio: auto; }
+  .md.anime .md-carte[data-pos='passe'] { --x: -45%; --e: 0.92; --o: 0; --z: 4; pointer-events: none; }
+  .md.anime .md-carte[data-pos='actif'] { --x: 0%; --e: 1; --o: 1; --z: 3; }
+  .md.anime .md-carte[data-pos='s1'] { --x: 62%; --e: 0.8; --o: 1; --z: 2; --b: 0.55; }
+  .md.anime .md-carte[data-pos='s2'] { --x: 108%; --e: 0.64; --o: 0.9; --z: 1; --b: 0.4; }
+  .md.anime .md-carte[data-pos='loin'] { --x: 140%; --e: 0.55; --o: 0; --z: 0; --b: 0.4; }
+  .md.anime .md-legende > * { transition: opacity 0.7s ease 0.25s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s; }
+  .md.anime .md-carte:not([data-pos='actif']) .md-legende > * { opacity: 0; transform: translateY(14px); transition-delay: 0s; }
+
+  @media (min-width: 900px) {
+    .md-grille { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+    .md:not(.anime) .md-grille { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 899px) {
+    .md.anime .md-collant { align-items: flex-start; padding-top: clamp(5.5rem, 14svh, 7rem); }
+    .md.anime .md-grille { gap: 1.25rem; }
+    .md.anime .md-titre { font-size: clamp(2.2rem, 1.4rem + 4vw, 3.4rem); max-width: 14ch; }
+    .md.anime .md-pastille { margin-top: 0.85rem; }
+    .md.anime .md-progression { margin-top: 1rem; max-width: 12rem; gap: 0.5rem; }
+    .md.anime .md-compteur { font-size: 1.15rem; }
+    .md.anime .md-scene { height: min(56svh, 30rem, calc(76vw * 1.366)); }
+    .md.anime .md-carte { left: 50%; transform: translate3d(calc(-50% + var(--x, 0%)), -50%, 0) scale(var(--e, 1)); transform-origin: center; max-width: 76vw; }
+    .md.anime .md-carte[data-pos='passe'] { --x: -70%; }
+    .md.anime .md-carte[data-pos='s1'] { --x: 40%; --e: 0.84; }
+    .md.anime .md-carte[data-pos='s2'] { --x: 70%; --e: 0.7; --o: 0; }
+    .md-texte { font-size: 0.9rem; line-height: 1.45; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .md-carte, .md-legende > * { transition: none !important; }
+  }
+</style>

@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro';
+import BandeauTrio from '../../components/BandeauTrio.astro';
+import Photo from '../../components/Photo.astro';
+import { t, paras, vide, photo } from '../../lib/contenu.js';
+
+const f = t.fondatrice;
+const s = (v) => String(v ?? '').trim();
+const titre = s(t.menu.csm_sous.fondatrice);
+const texte = paras(f.texte);
+const distinctions = ['fela-toyp-2012.jpg', 'fela-prix-2020.jpg'].map((n) => ({ nom: n, p: photo(n) })).filter((d) => d.p);
+---
+<Base titre={titre} description={s(f.citation)} enteteClair>
+  <BandeauTrio
+    titre={titre}
+    photos={['fondatrice-bandeau-1.jpg', 'fondatrice-bandeau-2.jpg', 'fondatrice-bandeau-3.jpg']}
+    parents={[{ libelle: s(t.menu.csm), href: '/le-csm/' }]}
+    coins={{ hautGauche: s(f.bandeau_haut_gauche), hautDroite: s(f.bandeau_haut_droite), basGauche: s(f.bandeau_bas_gauche) }}
+  />
+
+  <section class="section mot">
+    <div class="conteneur mot-grille">
+      <div class="mot-portrait-col">
+        <figure class="mot-portrait">
+          <div class="cadre revele-image"><Photo nom="fondatrice.jpg" eager sizes="(min-width: 1024px) 36vw, 90vw" widths={[480, 680, 1000, 1200]} qualite={60} /></div>
+          <figcaption><span class="mot-nom">{s(f.signature_nom)}</span><span class="mot-fonction">{s(f.signature_fonction)}</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="mot-texte">
+        <blockquote class="mot-citation">
+          <p data-lignes>{s(f.citation)}</p>
+        </blockquote>
+
+        <div class="prose mot-prose">
+          {texte.map((p, i) => <p class:list={['apparition', { lettrine: i === 0 }]}>{p}</p>)}
+        </div>
+
+        <div class="mot-signature apparition">
+          <p><span class="mot-signature-nom">{s(f.signature_nom)}</span><span class="mot-signature-fonction">{s(f.signature_fonction)}</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {(!vide(f.distinctions) || distinctions.length > 0) && (
+    <section class="section fond-vert distinctions">
+      <div class="conteneur">
+        {!vide(f.distinctions) && <p class="distinctions-texte" data-illumine>{s(f.distinctions)}</p>}
+        {distinctions.length > 0 && (
+          <div class="distinctions-photos">
+            {distinctions.map((d, i) => (
+              <figure class:list={['distinction', `distinction-${i + 1}`, 'apparition']}>
+                <div class="cadre revele-image zoom"><Photo nom={d.nom} sizes="(min-width: 900px) 40vw, 90vw" widths={[400, 700, 1000]} /></div>
+                <figcaption>{d.p.legende}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .mot-grille { display: grid; gap: clamp(3rem, 6vw, 6rem); }
+  .mot-portrait .cadre { aspect-ratio: 4 / 5; }
+  .mot-portrait figcaption { display: grid; gap: 0.15rem; margin-top: 1rem; }
+  .mot-nom { font-family: var(--serif); font-size: 1.2rem; color: var(--vert); }
+  .mot-fonction { font-size: 0.88rem; color: var(--sauge-texte); }
+  .mot-citation { position: relative; margin-bottom: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(1.75rem, 3vw, 2.5rem); }
+  .mot-citation p { font-family: var(--serif); font-style: italic; font-weight: 400; font-variation-settings: 'opsz' 144; font-size: clamp(2rem, 1.2rem + 3vw, 3.9rem); line-height: 1.12; letter-spacing: -0.02em; color: var(--vert); text-wrap: balance; }
+  .mot-prose { max-width: 64ch; }
+  .mot-prose p { font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem); line-height: 1.75; }
+  .lettrine::first-letter { float: left; font-family: var(--serif); font-variation-settings: 'opsz' 144; font-size: 4.6em; line-height: 0.82; padding: 0.08em 0.12em 0 0; color: var(--terre); }
+  .mot-signature { display: flex; align-items: center; gap: 1.25rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+  .mot-signature p { display: grid; gap: 0.2rem; }
+  .mot-signature-nom { font-family: var(--serif); font-style: italic; font-variation-settings: 'opsz' 72; font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem); color: var(--vert); line-height: 1.1; }
+  .mot-signature-fonction { font-size: 0.92rem; color: var(--sauge-texte); letter-spacing: 0.02em; }
+  @media (min-width: 1024px) {
+    .mot-grille { grid-template-columns: 0.8fr 1.2fr; align-items: start; }
+    .mot-portrait { position: sticky; top: 7rem; }
+  }
+
+  .distinctions-texte { font-family: var(--serif); font-variation-settings: 'opsz' 72; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.6rem); line-height: 1.25; max-width: 40ch; margin-bottom: clamp(3rem, 6vw, 5rem); color: var(--beige-clair); }
+  .distinctions-photos { display: grid; gap: 2rem; }
+  .distinction .cadre { aspect-ratio: 4 / 3; }
+  .distinction-2 .cadre { aspect-ratio: 4 / 5; }
+  .distinction figcaption { margin-top: 0.9rem; font-size: 0.92rem; color: rgba(251, 248, 241, 0.8); }
+  @media (min-width: 900px) {
+    .distinctions-photos { grid-template-columns: 1.3fr 1fr; align-items: end; }
+  }
+</style>

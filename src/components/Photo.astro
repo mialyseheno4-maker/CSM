@@ -1,0 +1,34 @@
+---
+import { Picture } from 'astro:assets';
+import { photo } from '../lib/contenu.js';
+interface Props {
+  nom: string;
+  sizes?: string;
+  widths?: number[];
+  eager?: boolean;
+  parallaxe?: boolean;
+  alt?: string;
+  class?: string;
+  qualite?: number;
+}
+const { nom, sizes = '(min-width: 1024px) 50vw, 100vw', widths = [480, 800, 1200, 1600, 2000], eager = false, parallaxe = false, alt, class: classe = '', qualite = 68 } = Astro.props;
+const p = photo(nom);
+const tailles = process.env.APERCU ? [900] : widths;
+const largeurs = p ? tailles.filter((w) => w <= p.src.width).concat(tailles.some((w) => w > p.src.width) ? [p.src.width] : []) : [];
+---
+{p && (
+  <Picture
+    src={p.src}
+    alt={alt ?? p.alt}
+    formats={process.env.APERCU ? ['webp'] : ['avif', 'webp']}
+    fallbackFormat={process.env.APERCU ? 'webp' : undefined}
+    quality={qualite}
+    widths={[...new Set(largeurs)]}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding={eager ? 'sync' : 'async'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    class:list={[classe, { parallaxe }]}
+    data-parallaxe={parallaxe ? '' : undefined}
+  />
+)}

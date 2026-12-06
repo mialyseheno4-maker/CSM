@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { t } from '../lib/contenu.js';
+
+interface Props {
+  titre?: string;
+  description: string;
+  enteteClair?: boolean;
+  entetePilules?: boolean;
+  image?: string;
+}
+const { titre, description, enteteClair = false, entetePilules = false, image = '/partage.jpg' } = Astro.props;
+const nom = t.site.nom.trim();
+const titreComplet = titre ? `${titre} - ${nom}` : `${nom} - ${t.accueil.bandeau.mention.trim()}`;
+const canonique = new URL(Astro.url.pathname, Astro.site);
+const imageAbs = new URL(image, Astro.site);
+const organisation = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: nom,
+  alternateName: t.site.sigle.trim(),
+  url: Astro.site?.toString(),
+  logo: new URL('/apple-touch-icon.png', Astro.site).toString(),
+  foundingDate: '2003-06',
+  founder: [{ '@type': 'Person', name: 'Lala Razafindrakoto' }, { '@type': 'Person', name: 'Fela Razafinjato' }],
+  email: t.contact.email.trim(),
+  telephone: t.contact.telephone.trim(),
+  address: { '@type': 'PostalAddress', streetAddress: 'II FB 206 C Ambohidrano', addressLocality: 'Sabotsy Namehana', addressCountry: 'MG' },
+};
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonique} />
+    <meta name="theme-color" content="#1F4A38" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={nom} />
+    <meta property="og:title" content={titreComplet} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={imageAbs} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__mvt)document.documentElement.classList.remove('js')},3500);</script>
+    <script type="application/ld+json" set:html={JSON.stringify(organisation)} />
+  </head>
+  <body>
+    <a href="#contenu" class="evitement">Aller au contenu</a>
+    <Header clair={enteteClair} pilules={entetePilules} />
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/mouvement.js';
+    </script>
+  </body>
+</html>

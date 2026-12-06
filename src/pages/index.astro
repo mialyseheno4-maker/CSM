@@ -1,0 +1,649 @@
+---
+import Base from '../layouts/Base.astro';
+import { getImage } from 'astro:assets';
+import '@fontsource/playball/latin-400.css';
+import '@fontsource/open-sans/latin-400.css';
+import Photo from '../components/Photo.astro';
+import Badge from '../components/Badge.astro';
+import Chiffres from '../components/Chiffres.astro';
+import Temoignages from '../components/Temoignages.astro';
+import { t, paras, articles, oui, accent, photo } from '../lib/contenu.js';
+
+const a = t.accueil;
+const numero = (i) => String(i + 1).padStart(2, '0');
+
+/* Bandeau : photos des ovales (1 à 3 personnes par photo, jamais de grand groupe) */
+const photosOvales = ['sourire-classe.jpg', 'kine-marche.jpg', 'atelier-couture.jpg', 'educatrice-boulier.jpg', 'ergotherapie.jpg', 'bus-scolaire.jpg', 'accompagnement-ecriture.jpg', 'apprentissage-individualise.jpg', 'kine-seance.jpg', 'accompagnement-individualise.jpg'].map(photo).filter(Boolean);
+const listeOvales = await Promise.all(photosOvales.map(async (p) => {
+  const img = await getImage({ src: p.src, width: 640, height: 1067, fit: 'cover', format: 'webp', quality: 68 });
+  const petit = await getImage({ src: p.src, width: 320, height: 533, fit: 'cover', format: 'webp', quality: 68 });
+  return { src: img.src, srcset: `${petit.src} 320w, ${img.src} 640w`, alt: p.alt };
+}));
+// Chaque arche démarre sur une photo différente (écart d'au moins deux photos)
+const ovales = [0, 2, 5, 7].map((d) => ({ depart: d, ...listeOvales[d % listeOvales.length] }));
+const tailleOvale = '(max-width: 699px) 8.5rem, (max-width: 1099px) 12.5rem, 20vw';
+const fondAccueil = photo('centre-ambohidrano.jpg') ? 'centre-ambohidrano.jpg' : '';
+// « Chaque personne mérite » en petit, puis trois lignes manuscrites
+const titreBrut = a.bandeau.titre.trim();
+const coupe = titreBrut.indexOf('mérite');
+const petit = coupe >= 0 ? titreBrut.slice(0, coupe + 6) : '';
+const suite = coupe >= 0 ? titreBrut.slice(coupe + 6).trim() : titreBrut;
+const m3 = suite.match(/^(.*?,)\s*(.*?)\s+(et .*)$/);
+const titreAccueil = { petit, lignes: m3 ? [m3[1], m3[2], m3[3]] : [suite] };
+
+/* Domaines d'action : cartes colorées qui s'empilent */
+const styleDomaines = [
+  { photo: 'apprentissage-educatrice.jpg', fond: 'vert' },
+  { photo: 'remise-attestations.jpg', fond: 'soleil' },
+  { photo: 'kine-marche.jpg', fond: 'creme' },
+  { photo: 'atelier-couture.jpg', fond: 'terre' },
+  { photo: 'sensibilisation-conference.jpg', fond: 'vif' },
+];
+const domaines = a.domaines.cartes.map((c, i) => ({ ...c, ...styleDomaines[i], href: `/nos-actions/#${t.actions[i]?.ancre ?? ''}` }));
+
+/* Services : photo quand elle existe, sinon carte colorée */
+const photosServices = ['kine-exercice.jpg', 'ergotherapie.jpg', 'infirmerie.jpg', 'chant-scene.jpg', 'accompagnement-individualise.jpg', 'atelier-couture.jpg', 'agriculture.jpg', 'elevage.jpg'];
+const fondsServices = ['', 'soleil', 'vif', '', '', '', 'soleil', 'vif'];
+
+/* Frise */
+const etapes = t.csm.chronologie.filter((e) => oui(e.accueil));
+
+const photosSites = { ambohibao: 'ambohibao-panneau.jpg', analamahitsy: 'analamahitsy-batiment.jpg', ambohidrano: 'ambohidrano-cour.jpg' };
+const sites = t.infrastructures.sites;
+
+const derniers = articles().slice(0, 3);
+const partenaires = t.partenaires.categories.flatMap((c) => c.noms || []).filter((n) => String(n).trim());
+
+/* Rubans de photos */
+const ruban1 = ['sourire-classe.jpg', 'sortie-jardin.jpg', 'kine-exercice.jpg', 'activite-groupe.jpg', 'bus-scolaire.jpg', 'echange-famille.jpg', 'accompagnement-ecriture.jpg', 'infirmerie.jpg'];
+const ruban2 = ['fete-enfants.jpg', 'educatrice-boulier.jpg', 'ergotherapie.jpg', 'activite-jeux.jpg', 'moment-echange.jpg', 'apprentissage-individualise.jpg', 'ceremonie-groupe.jpg'];
+---
+<Base description={a.bandeau.texte.trim()} enteteClair>
+
+  <!-- 1. Bandeau d'ouverture : ovales photo à gauche, texte à droite -->
+  <section class="accueil" data-bandeau data-premier-ecran aria-labelledby="titre-accueil">
+    <div class="ac-fond" aria-hidden="true">
+      {fondAccueil && <Photo nom={fondAccueil} alt="" eager sizes="100vw" widths={[480, 800, 1280]} qualite={52} />}
+    </div>
+    <div class="ac-voile" aria-hidden="true"></div>
+
+    <div class="ac-ovales" data-ovales data-liste={JSON.stringify(listeOvales)} aria-label="Photos du Centre" role="group">
+      {ovales.map((o, k) => (
+        <div class:list={['ac-ovale', `o${k + 1}`]} data-ovale data-depart={o.depart}>
+          <img src={o.src} srcset={o.srcset} sizes={tailleOvale} alt={o.alt} width="640" height="1067" loading={k < 3 ? 'eager' : 'lazy'} fetchpriority={k < 2 ? 'high' : 'auto'} decoding="async" class="visible" />
+          <img src={o.src} srcset={o.srcset} sizes={tailleOvale} alt="" width="640" height="1067" aria-hidden="true" loading="lazy" decoding="async" />
+        </div>
+      ))}
+    </div>
+
+    <div class="ac-contenu">
+      <div class="ac-texte">
+        <h1 id="titre-accueil" class="ac-titre">
+          <span class="ac-petit apparition">{titreAccueil.petit}</span>
+          {titreAccueil.lignes.map((l, i) => <span class:list={['ac-script apparition', i % 2 ? 'clair' : 'soleil']}>{l}</span>)}
+        </h1>
+        <p class="ac-para apparition">{a.bandeau.texte}</p>
+        <div class="ac-boutons apparition">
+          <a href="/le-csm/" class="ac-btn">{a.bandeau.bouton_1}</a>
+          <a href="/nos-actions/" class="ac-btn">{a.bandeau.bouton_2}</a>
+        </div>
+      </div>
+    </div>
+    <div class="ac-badge apparition"><Badge texte={`${a.bandeau.mention.trim()} - ${a.bandeau.mention.trim()} -`} class="bandeau-badge" /></div>
+  </section>
+
+  <script>
+    // Arches : chaque arche change de photo toutes les 6,5 secondes, en fondu lent, l'une après l'autre.
+    // Les arches partent de photos différentes et avancent ensemble : jamais la même photo dans deux arches.
+    const zone = document.querySelector<HTMLElement>('[data-ovales]');
+    const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (zone && !calme) {
+      const liste: { src: string; srcset: string; alt: string }[] = JSON.parse(zone.dataset.liste || '[]');
+      const ovales = [...zone.querySelectorAll<HTMLElement>('[data-ovale]')];
+      const tailleOvale = zone.querySelector('img')?.getAttribute('sizes') || '';
+      const n = liste.length;
+      let tour = 0, minuteur = 0;
+      const changer = (el: HTMLElement, i: number) => {
+        const [a, b] = el.querySelectorAll('img');
+        const vis = a.classList.contains('visible') ? a : b;
+        const cache = vis === a ? b : a;
+        const p = liste[i % n];
+        const pret = () => {
+          cache.alt = p.alt; cache.removeAttribute('aria-hidden');
+          vis.alt = ''; vis.setAttribute('aria-hidden', 'true');
+          cache.classList.add('visible'); vis.classList.remove('visible');
+        };
+        // On attend que la photo soit entièrement prête avant le fondu, pour qu'il reste fluide
+        cache.srcset = p.srcset; cache.src = p.src;
+        (cache.decode ? cache.decode() : Promise.resolve()).then(() => requestAnimationFrame(pret), pret);
+      };
+      const etape = () => {
+        tour++;
+        ovales.forEach((el, k) => {
+          const i = Number(el.dataset.depart) + tour;
+          setTimeout(() => { if (!document.hidden) changer(el, i); }, k * 1500);
+          const suivante = new Image(); suivante.sizes = tailleOvale; suivante.srcset = liste[(i + 1) % n].srcset; // préchargement de la suivante
+        });
+      };
+      const demarrer = () => { if (!minuteur && n > ovales.length) minuteur = window.setInterval(etape, 6500); };
+      const arreter = () => { clearInterval(minuteur); minuteur = 0; };
+      document.addEventListener('visibilitychange', () => (document.hidden ? arreter() : demarrer()));
+      demarrer();
+    }
+  </script>
+
+  <!-- 2. Devise -->
+  <section id="devise" class="section fond-vert devise">
+    <div class="conteneur devise-grille">
+      <div class="devise-texte">
+        <p class="surtitre apparition">{a.devise.surtitre}</p>
+        <h2 class="devise-titre" data-lignes set:html={accent(a.devise.devise, 's’épanouir')} />
+        <p class="texte-grand apparition devise-para">{a.devise.texte}</p>
+      </div>
+      <div class="devise-photos" aria-hidden="true">
+        <div class="cadre devise-photo-1" data-vitesse="-14"><Photo nom="sourire-classe.jpg" sizes="(min-width: 900px) 24vw, 60vw" widths={[400, 700, 1000]} alt="" /></div>
+        <div class="cadre devise-photo-2" data-vitesse="10"><Photo nom="sortie-jardin.jpg" sizes="(min-width: 900px) 20vw, 50vw" widths={[400, 700, 1000]} alt="" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Notre conviction -->
+  <section class="section conviction">
+    <div class="conteneur conviction-interieur">
+      <p class="surtitre apparition">{a.conviction.surtitre}</p>
+      <blockquote class="citation conviction-citation" data-illumine>{a.conviction.citation}</blockquote>
+      <div class="apparition"><a href="/le-csm/#valeurs" class="btn" data-magnetique>{a.conviction.bouton}</a></div>
+    </div>
+  </section>
+
+  <!-- Rubans de photos -->
+  <div class="rubans-cadre" aria-hidden="true"><div class="rubans ruban-zone">
+    <div class="ruban" style="--decalage: 0">
+      {[0, 1].map(() => ruban1.map((n) => <div class="ruban-item"><Photo nom={n} sizes="22rem" widths={[360, 600]} alt="" /></div>))}
+    </div>
+    <div class="ruban inverse">
+      {[0, 1].map(() => ruban2.map((n) => <div class="ruban-item"><Photo nom={n} sizes="22rem" widths={[360, 600]} alt="" /></div>))}
+    </div>
+  </div></div>
+
+  <!-- 4. Le CSM en quelques mots -->
+  <section class="section quelques-mots">
+    <div class="conteneur qm-grille">
+      <div class="qm-texte">
+        <p class="surtitre apparition">{a.quelques_mots.surtitre}</p>
+        <h2 class="titre-xl" data-lignes set:html={accent(a.quelques_mots.titre, 'depuis 2003', 'accent-vert')} />
+        <div class="prose texte-grand qm-prose">
+          {paras(a.quelques_mots.texte).map((p) => <p class="apparition">{p}</p>)}
+        </div>
+      </div>
+      <div class="qm-compo">
+        <div class="qm-cadre qm-c1"><div class="cadre revele-image"><Photo nom="educatrice-boulier.jpg" sizes="(min-width: 900px) 30vw, 90vw" widths={[480, 800, 1200]} /></div></div>
+        <div class="qm-cadre qm-c2" data-vitesse="10"><div class="cadre revele-image"><Photo nom="atelier-couture.jpg" sizes="(min-width: 900px) 20vw, 45vw" widths={[400, 700, 1000]} /></div></div>
+        <div class="qm-cadre qm-c3" data-vitesse="-10"><div class="cadre revele-image"><Photo nom="bus-scolaire.jpg" sizes="(min-width: 900px) 15vw, 45vw" widths={[400, 700]} /></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Nos domaines d'action : cartes qui s'empilent -->
+  <section class="section domaines">
+    <div class="conteneur">
+      <div class="entete-section">
+        <p class="surtitre apparition">{a.domaines.surtitre}</p>
+        <h2 class="titre-xl" data-lignes set:html={accent(a.domaines.titre, 'défendre', 'accent-vert')} />
+      </div>
+      <ul class="pile" role="list" data-pile>
+        {domaines.map((d, i) => (
+          <li class:list={['pile-carte', `fond-${d.fond}`]} style={`--i: ${i}`} data-pile-carte>
+            <span class="pile-ombre" aria-hidden="true" data-pile-ombre></span>
+            <a href={d.href} class="pile-lien">
+              <div class="pile-media zoom"><div class="cadre"><Photo nom={d.photo} sizes="(min-width: 900px) 45vw, 100vw" widths={[480, 800, 1200, 1600]} /></div></div>
+              <div class="pile-corps">
+                <span class="pile-numero" aria-hidden="true">{numero(i)}</span>
+                <div>
+                  <h3 class="pile-titre">{d.titre}</h3>
+                  <p class="pile-resume">{d.resume}</p>
+                  <span class="pile-bouton">{a.domaines.lien}<span class="visuellement-cache"> : {d.titre}</span></span>
+                </div>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Le nouveau centre d'Ambohidrano -->
+  <section class="section fond-vert nouveau-centre" data-horizontal>
+    <div class="conteneur nc-entete">
+      <div>
+        <p class="surtitre apparition">{a.nouveau_centre.surtitre}</p>
+        <h2 class="titre-xl" data-lignes set:html={accent(a.nouveau_centre.titre, 'pensé pour chacun')} />
+      </div>
+      <div class="nc-intro">
+        <p class="apparition">{a.nouveau_centre.texte}</p>
+        <div class="apparition"><a href="/nos-actions/services-du-nouveau-centre/" class="btn btn-soleil" data-magnetique>{a.nouveau_centre.bouton}</a></div>
+      </div>
+    </div>
+    <div class="nc-defilement">
+      <ul class="nc-piste" data-piste role="list">
+        {t.services.liste.map((s, i) => (
+          <li data-tilt class:list={['nc-carte', { 'avec-photo': photosServices[i] }, fondsServices[i] && `nc-${fondsServices[i]}`]}>
+            {photosServices[i] && <div class="nc-media"><Photo nom={photosServices[i]} sizes="24rem" widths={[400, 700]} /></div>}
+            <span class="nc-numero" aria-hidden="true">{numero(i)}</span>
+            <div class="nc-corps">
+              <p class="nc-etiquette">{t.services.etiquette}</p>
+              <h3 class="nc-titre">{s.titre}</h3>
+              <p class="nc-texte">{s.texte}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Notre histoire en quelques dates -->
+  <section class="section histoire">
+    <div class="conteneur">
+      <div class="entete-section entete-ligne">
+        <div>
+          <p class="surtitre apparition">{a.histoire.surtitre}</p>
+          <h2 class="titre-xl" data-lignes set:html={accent(a.histoire.titre, 'vingt ans', 'accent-vert')} />
+        </div>
+        <div class="apparition"><a href="/le-csm/#histoire" class="btn btn-contour" data-magnetique>{a.histoire.bouton}</a></div>
+      </div>
+      <div class="frise" data-frise>
+        <span class="frise-rail" aria-hidden="true"><span class="frise-ligne" data-frise-ligne></span></span>
+        <ol class="frise-liste">
+          {etapes.map((e) => (
+            <li class="frise-etape" data-etape>
+              <span class="frise-point" aria-hidden="true"></span>
+              <p class="frise-annee">{e.annee}</p>
+              {e.photo && (
+                <div class="cadre frise-photo revele-image zoom"><Photo nom={e.photo} sizes="(min-width: 900px) 28vw, 90vw" widths={[400, 700, 1000]} /></div>
+              )}
+              <h3 class="frise-titre">{e.titre}</h3>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Nos infrastructures -->
+  <section class="section fond-beige infrastructures">
+    <div class="conteneur">
+      <div class="entete-section">
+        <p class="surtitre apparition">{a.infrastructures.surtitre}</p>
+        <h2 class="titre-xl" data-lignes set:html={accent(a.infrastructures.titre, 'trois étapes', 'accent-vert')} />
+      </div>
+      <div class="sites">
+        {sites.map((s, i) => (
+          <article class:list={['site', { inverse: i % 2 === 1 }]}>
+            <div class="site-media">
+              <div class="cadre rideau zoom" data-rideau><Photo nom={photosSites[s.ancre]} parallaxe sizes="(min-width: 900px) 55vw, 100vw" /></div>
+              <span class="site-numero" aria-hidden="true">{numero(i)}</span>
+            </div>
+            <div class="site-texte">
+              <p class="surtitre apparition">{s.periode}</p>
+              <h3 class="titre-l apparition">{s.nom}</h3>
+              <p class="site-sous-titre apparition">{s.sous_titre}</p>
+              <p class="texte-grand apparition">{s.role}</p>
+              <div class="apparition"><a href={`/infrastructures/#${s.ancre}`} class="lien">{a.domaines.lien}<span class="visuellement-cache"> : {s.nom}</span></a></div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Les chiffres -->
+  <Chiffres />
+
+  <!-- 10. À propos de nous -->
+  <section class="section a-propos">
+    <div class="conteneur ap-grille">
+      <div class="ap-media">
+        <div class="cadre ap-photo-1 revele-image"><Photo nom="kine-seance.jpg" parallaxe sizes="(min-width: 900px) 40vw, 90vw" /></div>
+        <div class="cadre ap-photo-2 revele-image" data-vitesse="-14"><Photo nom="apprentissage-educatrice.jpg" sizes="(min-width: 900px) 22vw, 50vw" widths={[400, 700, 1000]} /></div>
+      </div>
+      <div class="ap-texte">
+        <p class="surtitre apparition">{a.a_propos.surtitre}</p>
+        <h2 class="titre-xl" data-lignes set:html={accent(a.a_propos.titre, 'à vos côtés', 'accent-vert')} />
+        <p class="ap-equipe apparition">{a.a_propos.texte_equipe}</p>
+        <div class="prose">
+          {paras(a.a_propos.texte).map((p) => <p class="apparition">{p}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Actualités -->
+  {derniers.length > 0 && (
+    <section class="section fond-beige actualites">
+      <div class="conteneur">
+        <div class="entete-section entete-ligne">
+          <div>
+            <p class="surtitre apparition">{a.actualites.surtitre}</p>
+            <h2 class="titre-xl" data-lignes set:html={accent(a.actualites.titre, 'du Centre', 'accent-vert')} />
+          </div>
+          <div class="apparition"><a href="/actualites/" class="btn btn-contour" data-magnetique>{a.actualites.lien_tout}</a></div>
+        </div>
+        <ul class="articles" role="list">
+          {derniers.map((art) => (
+            <li class="article apparition">
+              <a href={`/actualites/${art.slug}/`} class="article-lien">
+                {art.photo && <div class="cadre article-media zoom"><Photo nom={art.photo.fichier} sizes="(min-width: 900px) 45vw, 100vw" widths={[400, 700, 1000]} /></div>}
+                <div class="article-corps">
+                  <p class="article-meta"><time datetime={art.dateIso}>{art.dateTexte}</time>{art.categorie && <span class="article-cat">{art.categorie}</span>}</p>
+                  <h3 class="titre-m">{art.titre}</h3>
+                  <p>{art.resume}</p>
+                  <span class="lien">{a.actualites.lien_article}<span class="visuellement-cache"> : {art.titre}</span></span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- 12. Nos partenaires -->
+  {partenaires.length > 0 && (
+    <section class="section partenaires" aria-labelledby="titre-partenaires">
+      <div class="conteneur entete-section partenaires-entete">
+        <p class="surtitre apparition">{a.partenaires.surtitre}</p>
+        <h2 id="titre-partenaires" class="titre-xl" data-lignes>{a.partenaires.titre}</h2>
+      </div>
+      <ul class="visuellement-cache">{partenaires.map((n) => <li>{n}</li>)}</ul>
+      <div class="defilant" aria-hidden="true">
+        <div class="defilant-piste">
+          {[0, 1].map(() => (
+            <div class="defilant-groupe">
+              {[...partenaires, ...partenaires].map((n) => <span class="defilant-nom">{n}</span>)}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 13. Appel à l'action -->
+  <section class="appel sur-photo">
+    <div class="appel-media" aria-hidden="true"><Photo nom="fete-enfants.jpg" parallaxe sizes="100vw" widths={[640, 1000, 1600]} alt="" /></div>
+    <div class="appel-voile" aria-hidden="true"></div>
+    <div class="conteneur appel-interieur">
+      <h2 class="titre-xxl" data-lignes set:html={accent(a.appel.titre, 'ensemble.')} />
+      <p class="texte-grand apparition">{a.appel.texte}</p>
+      <div class="groupe-boutons apparition">
+        <a href="/nous-soutenir/" class="btn btn-soleil" data-magnetique>{a.appel.bouton_1}</a>
+        <a href="/nous-soutenir/#partenariat" class="btn btn-contour-clair" data-magnetique>{a.appel.bouton_2}</a>
+        <a href="/contact/" class="btn btn-contour-clair" data-magnetique>{a.appel.bouton_3}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Ils l'ont dit : témoignages, juste avant le pied de page -->
+  <Temoignages />
+</Base>
+
+<style>
+  /* 1. Bandeau d'ouverture */
+  .accueil { position: relative; min-height: 100svh; overflow: hidden; isolation: isolate; display: flex; align-items: center; background: var(--vert-nuit); color: #fbf8f1; }
+  .ac-fond { position: absolute; inset: -30px; z-index: -2; }
+  .ac-fond :global(picture), .ac-fond :global(img) { display: block; width: 100%; height: 100%; }
+  .ac-fond :global(img) { object-fit: cover; filter: blur(2px) brightness(0.7) saturate(0.85); }
+  .ac-voile { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20, 51, 38, 0.8) 0%, rgba(20, 51, 38, 0.74) 40%, rgba(15, 42, 31, 0.88) 100%); }
+
+  .ac-ovale { position: absolute; aspect-ratio: 5 / 8; border-radius: 999px; overflow: hidden; border: 1.5px solid rgba(235, 220, 178, 0.75); box-shadow: 0 12px 30px -20px rgba(20, 51, 38, 0.18); background: var(--vert-nuit); }
+  /* Fondu lent et doux, puis léger zoom arrière pendant que la photo reste affichée */
+  /* Entrée des arches en CSS : elles apparaissent dès l'affichage de la page */
+  .ac-ovale { animation: ac-arche 1.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .ac-ovale.o2 { animation-delay: 0.12s; }
+  .ac-ovale.o3 { animation-delay: 0.24s; }
+  .ac-ovale.o4 { animation-delay: 0.36s; }
+  @keyframes ac-arche { from { opacity: 0; translate: 0 40px; } }
+  /* Sur téléphone, les arches montent sans fondu : la photo s'affiche dès le début */
+  @media (max-width: 767px) { .ac-ovale { animation-name: ac-arche-tel; } }
+  @keyframes ac-arche-tel { from { translate: 0 40px; } }
+  @media (prefers-reduced-motion: reduce) { .ac-ovale { animation: none; } }
+  .ac-ovale img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity 2.2s cubic-bezier(0.45, 0, 0.25, 1), transform 0s linear 2.2s; }
+  .ac-ovale img.visible { opacity: 1; transform: scale(1); transition: opacity 2.2s cubic-bezier(0.45, 0, 0.25, 1), transform 9s cubic-bezier(0.25, 0.1, 0.25, 1); }
+  .o1 { left: -1.5vw; top: 23%; width: 12vw; }
+  .o2 { left: 20vw; top: 12%; width: 14vw; }
+  .o3 { left: 11vw; top: 57%; width: 19.5vw; }
+  .o4 { left: -3vw; top: 83%; width: 8.5vw; }
+
+  .ac-contenu { position: relative; z-index: 2; width: 100%; padding: 7rem 5vw 7rem 44vw; }
+  .ac-texte { max-width: 44rem; }
+  .ac-titre { margin: 0 0 clamp(1.4rem, 2.5vw, 2rem); font-weight: 400; }
+  .ac-titre > span { display: block; }
+  .ac-petit { font-family: 'Open Sans', system-ui, sans-serif; font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem); letter-spacing: 0.06em; color: #fbf8f1; margin-bottom: 0.6rem; }
+  .ac-script { font-family: 'Playball', cursive; font-size: clamp(2.4rem, 1.2rem + 3.3vw, 4.7rem); line-height: 1.12; text-shadow: 0 1px 10px rgba(10, 30, 22, 0.28); }
+  .ac-script.soleil { color: var(--soleil); }
+  .ac-script.clair { color: #fbf8f1; }
+  .ac-para { font-family: var(--serif); font-variation-settings: 'opsz' 24; font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.22rem); line-height: 1.6; color: rgba(251, 248, 241, 0.92); max-width: 42ch; margin-bottom: clamp(2.5rem, 7vh, 4.5rem); }
+
+  .ac-boutons { display: flex; flex-wrap: wrap; gap: clamp(1rem, 2.5vw, 2.25rem); }
+  .ac-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.2rem; min-width: 13rem; padding: 0.85rem 1.8rem; border: 1px solid rgba(235, 220, 178, 0.6); border-radius: 999px; background: rgba(251, 248, 241, 0.1); color: #fbf8f1; font-weight: 600; font-size: 0.98rem; text-decoration: none; transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease); }
+  .ac-btn:hover { background: var(--soleil); border-color: var(--soleil); color: var(--vert-nuit); }
+  .ac-btn:focus-visible { outline: 3px solid var(--soleil); outline-offset: 4px; background: var(--soleil); border-color: var(--soleil); color: var(--vert-nuit); }
+
+  .ac-badge { position: absolute; right: clamp(1.25rem, 4vw, 4rem); bottom: clamp(1.5rem, 5vh, 3rem); z-index: 3; }
+  .ac-badge :global(.bandeau-badge) { width: 6.5rem; }
+
+  /* Tablette et téléphone : bande d'ovales en haut, texte centré dessous */
+  @media (max-width: 1099px) {
+    .accueil { display: block; min-height: 0; }
+    .ac-ovales { position: relative; display: flex; justify-content: center; align-items: flex-start; gap: clamp(1rem, 3vw, 2rem); padding-top: 6.5rem; overflow: hidden; height: calc(6.5rem + 24rem); }
+    .ac-ovale { position: relative; left: auto; top: auto; flex: none; }
+    .o4 { width: 9rem; order: 1; margin-top: 4.5rem; }
+    .o1 { width: 11rem; order: 2; margin-top: 1rem; }
+    .o3 { width: 12.5rem; order: 3; margin-top: 2.5rem; }
+    .o2 { width: 10rem; order: 4; margin-top: 0; }
+    .ac-contenu { padding: 1rem 1.5rem 9rem; }
+    .ac-texte { margin: 0 auto; text-align: center; }
+    .ac-para { margin-left: auto; margin-right: auto; }
+    .ac-boutons { justify-content: center; }
+    .ac-badge { position: static; display: flex; justify-content: center; margin-top: -6rem; padding-bottom: 2.5rem; }
+  }
+  @media (max-width: 699px) {
+    .ac-ovales { padding-top: 6rem; height: calc(6rem + 15.75rem); gap: 0.9rem; }
+    .ac-script { font-size: clamp(1.9rem, 1.1rem + 3.4vw, 2.4rem); }
+    .o4 { display: none; }
+    .o1 { width: 6rem; margin-top: 3rem; }
+    .o3 { width: 8.25rem; margin-top: 0.75rem; }
+    .o2 { width: 6rem; margin-top: 3.5rem; }
+    .ac-btn { min-width: 0; }
+    .ac-contenu { padding-bottom: 8rem; }
+    .ac-boutons { flex-direction: column; }
+    .ac-btn { width: 100%; }
+    .ac-badge :global(.bandeau-badge) { width: 5.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ac-ovale img, .ac-ovale img.visible { transition: none; transform: none; } }
+
+  /* 2. Devise */
+  .devise { position: relative; overflow: hidden; padding-block: clamp(6rem, 13vw, 11rem); }
+  .devise-grille { display: grid; gap: 3.5rem; align-items: center; }
+  .devise-titre { font-family: var(--serif); font-weight: 430; font-variation-settings: 'opsz' 144; letter-spacing: -0.03em; font-size: clamp(3.2rem, 1.2rem + 7.5vw, 8.5rem); line-height: 0.98; color: var(--beige-clair); margin-bottom: 2.5rem; }
+  .devise-para { max-width: 46ch; }
+  .devise-photos { position: relative; min-height: 26rem; }
+  .devise-photo-1 { position: absolute; width: 64%; aspect-ratio: 4 / 5; right: 0; top: 0; }
+  .devise-photo-2 { position: absolute; width: 50%; aspect-ratio: 1; left: 0; bottom: 0; border: 6px solid var(--vert); }
+  @media (min-width: 900px) {
+    .devise-grille { grid-template-columns: 1.25fr 1fr; gap: 5rem; }
+    .devise-photos { min-height: 36rem; }
+  }
+
+  /* 3. Conviction */
+  .conviction { padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .conviction-interieur { max-width: 70rem; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .conviction-citation { margin-bottom: clamp(2.5rem, 4vw, 3.5rem); font-size: clamp(1.9rem, 1.1rem + 3vw, 4rem); line-height: 1.18; }
+
+  /* Rubans */
+  .rubans-cadre { overflow: hidden; padding-block: clamp(2rem, 5vw, 4rem); }
+  .rubans { display: grid; gap: clamp(0.75rem, 1.4vw, 1.25rem); transform: rotate(-2deg) scale(1.06); }
+  .rubans .ruban-item :global(img) { transition: transform 1.2s var(--ease); }
+  .rubans .ruban-item:hover :global(img) { transform: scale(1.06); }
+
+  /* 4. Quelques mots */
+  .qm-grille { display: grid; gap: 4rem; align-items: center; }
+  .qm-prose { margin-top: 2.25rem; }
+  /* Composition : éducation (grande), formation (couture), mobilité (minibus) */
+  .qm-compo { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; padding: 1rem 0; }
+  .qm-cadre { padding: 6px; border: 8px solid var(--or-filet); border-radius: 32px; background: var(--fond-page); box-shadow: 0 12px 30px -20px rgba(20, 51, 38, 0.18); }
+  .qm-cadre .cadre { border-radius: 20px; height: 100%; background: var(--beige); }
+  .qm-c1 { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+  .qm-c1 :global(img) { object-position: 58% center; }
+  .qm-c2, .qm-c3 { aspect-ratio: 1; }
+  .qm-cadre.qm-c2, .qm-cadre.qm-c3 { border-width: 6px; padding: 5px; border-radius: 26px; }
+  .qm-c2 .cadre, .qm-c3 .cadre { border-radius: 16px; }
+  @media (min-width: 900px) {
+    .qm-grille { grid-template-columns: 1fr 1fr; gap: 6rem; }
+    .qm-compo { display: block; padding: 2.5rem 0 7rem; }
+    .qm-c1 { width: 60%; margin-left: 24%; }
+    .qm-c2 { position: absolute; left: 0; bottom: 3.5rem; width: 40%; aspect-ratio: 4 / 3.2; z-index: 2; }
+    .qm-c3 { position: absolute; right: 0; bottom: 0; width: 30%; aspect-ratio: 1; z-index: 2; }
+  }
+  /* Entêtes */
+  .entete-section { margin-bottom: clamp(3rem, 6vw, 5rem); max-width: 54rem; }
+  .entete-ligne { max-width: none; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; }
+  .entete-ligne > div:first-child { max-width: 48rem; }
+
+  /* 5. Pile de cartes */
+  .domaines { padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .pile { list-style: none; padding: 0; display: grid; gap: 1.5rem; }
+  .pile-carte { position: sticky; top: calc(5.5rem + var(--i) * 0.9rem); border-radius: calc(var(--rayon) + 8px); overflow: hidden; transform-origin: center top; will-change: transform; box-shadow: 0 -10px 40px -20px rgba(20, 51, 38, 0.35); }
+  .pile-ombre { position: absolute; inset: 0; z-index: 3; background: #0d2219; opacity: 0; pointer-events: none; }
+  .pile-lien { display: grid; text-decoration: none; color: inherit; min-height: 100%; }
+  .pile-media { padding: 0.75rem 0.75rem 0; }
+  .pile-media .cadre { aspect-ratio: 16 / 11; border-radius: var(--rayon); }
+  .pile-corps { padding: 1.75rem 1.75rem 2rem; display: grid; gap: 1.5rem; align-content: space-between; }
+  .pile-numero { font-family: var(--serif); font-weight: 300; font-variation-settings: 'opsz' 144; font-size: clamp(3rem, 2rem + 3vw, 5.5rem); line-height: 1; opacity: 0.9; }
+  .pile-titre { font-family: var(--serif); font-weight: 450; font-variation-settings: 'opsz' 96; letter-spacing: -0.02em; font-size: clamp(1.8rem, 1.2rem + 2.2vw, 3.4rem); line-height: 1.05; margin-bottom: 1rem; }
+  .pile-resume { font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.2rem); max-width: 38ch; margin-bottom: 1.75rem; opacity: 0.92; }
+  .pile-bouton { display: inline-flex; align-items: center; font-weight: 700; font-size: 0.95rem; padding-bottom: 0.25rem; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-image 0.4s var(--ease); }
+  .pile-lien:hover .pile-bouton, .pile-lien:focus-visible .pile-bouton { background-image: linear-gradient(var(--soleil), var(--soleil)); background-size: 100% 2px; }
+  .fond-soleil .pile-lien:hover .pile-bouton, .fond-soleil .pile-lien:focus-visible .pile-bouton { background-image: linear-gradient(var(--vert-nuit), var(--vert-nuit)); }
+  .fond-vert.pile-carte { background: var(--vert); color: var(--beige-clair); }
+  .fond-vert .pile-numero { color: var(--soleil); }
+  .fond-soleil.pile-carte { background: var(--soleil); color: var(--vert-nuit); }
+  .fond-creme.pile-carte { background: var(--beige); color: var(--vert); }
+  .fond-creme .pile-numero { color: var(--terre); }
+  .fond-terre.pile-carte { background: var(--terre); color: #fff; }
+  .fond-terre .pile-numero { color: var(--soleil-doux); }
+  .fond-vif.pile-carte { background: var(--vert-vif); color: #fff; }
+  .fond-vif .pile-numero { color: var(--beige-clair); opacity: 1; }
+  .fond-terre .pile-resume, .fond-vif .pile-resume { opacity: 1; }
+  @media (min-width: 900px) {
+    .pile-lien { grid-template-columns: 1.1fr 1fr; min-height: min(72vh, 40rem); }
+    .pile-media { padding: 1rem 0 1rem 1rem; }
+    .pile-media .cadre { aspect-ratio: auto; height: 100%; }
+    .pile-corps { padding: clamp(2.5rem, 4vw, 4rem); }
+  }
+
+  /* 6. Nouveau centre */
+  .nouveau-centre { overflow: hidden; }
+  .nc-entete { display: grid; gap: 2rem; margin-bottom: clamp(3rem, 6vw, 4.5rem); }
+  .nc-intro { display: grid; gap: 2rem; justify-items: start; max-width: 40rem; }
+  .nc-intro p { color: rgba(251, 248, 241, 0.88); }
+  @media (min-width: 1024px) { .nc-entete { grid-template-columns: 1.1fr 1fr; gap: 5rem; align-items: end; } }
+  .nc-defilement { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .nc-defilement::-webkit-scrollbar { display: none; }
+  .nc-piste { list-style: none; display: flex; gap: 1.1rem; padding: 0 var(--marge) 0.5rem; width: max-content; align-items: stretch; }
+  .nc-piste { perspective: 1400px; }
+  .nc-carte { position: relative; scroll-snap-align: start; scroll-margin-left: var(--marge); width: min(80vw, 21rem); min-height: 27rem; padding: 1.75rem; border-radius: var(--rayon); display: flex; flex-direction: column; justify-content: flex-start; background: rgba(251, 248, 241, 0.06); border: 1px solid rgba(251, 248, 241, 0.12); overflow: hidden; transform-style: preserve-3d; will-change: transform; box-shadow: 0 12px 30px -20px rgba(20, 51, 38, 0.18); transition: box-shadow 0.6s var(--ease); }
+  .nc-carte.avec-photo { padding-top: 0; }
+  .nc-media { margin: 0 -1.75rem 1.6rem; height: 12rem; flex: none; overflow: hidden; }
+  .nc-media :global(picture) { height: 100%; }
+  .nc-media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+  .nc-carte:hover .nc-media :global(img) { transform: scale(1.07); }
+  .nc-carte.avec-photo .nc-numero { position: absolute; top: 1rem; right: 1.2rem; font-size: 2.4rem; color: #fff; text-shadow: 0 1px 10px rgba(10, 30, 22, 0.28); }
+  .nc-numero { font-family: var(--serif); font-weight: 300; font-variation-settings: 'opsz' 144; font-size: 4rem; line-height: 1; color: var(--soleil); }
+  .nc-etiquette { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; color: var(--soleil); }
+  .nc-titre { font-family: var(--serif); font-weight: 450; font-variation-settings: 'opsz' 48; font-size: 1.6rem; line-height: 1.15; min-height: 2.3em; margin: 0.5rem 0 0.8rem; }
+  .nc-texte { color: rgba(251, 248, 241, 0.85); font-size: 0.97rem; }
+  .nc-soleil { background: var(--soleil); color: var(--vert-nuit); border-color: transparent; }
+  .nc-soleil .nc-numero, .nc-soleil .nc-etiquette { color: var(--vert-nuit); }
+  .nc-soleil .nc-texte { color: var(--vert-nuit); }
+  .nc-vif { background: var(--vert-vif); border-color: transparent; }
+  .nc-vif .nc-texte { color: #fff; }
+  @media (min-width: 1024px) {
+    .nouveau-centre:global(.horizontal-actif) .nc-defilement { overflow: visible; }
+    .nc-carte { width: 23rem; min-height: 31rem; }
+  }
+
+  /* 7. Frise */
+  .frise { position: relative; padding-left: 2.25rem; }
+  .frise-liste { list-style: none; padding: 0; display: grid; gap: 3.5rem; }
+  .frise-rail { position: absolute; left: 0.45rem; top: 0.5rem; bottom: 0.5rem; width: 2px; background: rgba(31, 74, 56, 0.12); border-radius: 2px; }
+  .frise-ligne { position: absolute; inset: 0; background: var(--soleil); transform-origin: top; border-radius: 2px; }
+  .frise-etape { position: relative; }
+  .frise-point { position: absolute; left: -2.25rem; top: 1.2rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--beige-clair); border: 2px solid var(--soleil); transition: background-color 0.6s var(--ease), transform 0.6s var(--ease); }
+  .frise-etape.atteinte .frise-point, :global(html:not(.js)) .frise-point { background: var(--soleil); transform: scale(1.3); }
+  .frise-annee { font-family: var(--serif); font-weight: 400; font-variation-settings: 'opsz' 144; font-size: clamp(3.6rem, 2rem + 4.5vw, 6.5rem); line-height: 1; color: var(--vert); letter-spacing: -0.03em; margin-bottom: 1.25rem; }
+  .frise-photo { aspect-ratio: 4 / 3; margin-bottom: 1.25rem; }
+  .frise-titre { font-family: var(--serif); font-weight: 420; font-variation-settings: 'opsz' 36; font-size: clamp(1.25rem, 1rem + 0.6vw, 1.55rem); line-height: 1.3; color: var(--vert); max-width: 24ch; }
+  @media (min-width: 900px) {
+    .frise { padding-left: 0; padding-top: 3rem; }
+    .frise-liste { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 3vw, 3rem); }
+    .frise-rail { left: 0; right: 0; top: 0.45rem; bottom: auto; width: auto; height: 2px; }
+    .frise-ligne { transform-origin: left; }
+    .frise-point { left: 0; top: -3.05rem; }
+  }
+
+  /* 8. Infrastructures */
+  .sites { display: grid; gap: clamp(4.5rem, 9vw, 8rem); }
+  .site { display: grid; gap: 2rem; align-items: center; }
+  .site-media { position: relative; }
+  .site-media .cadre { aspect-ratio: 4 / 3; }
+  .site-numero { position: absolute; top: -1.6rem; right: 1.25rem; font-family: var(--serif); font-weight: 400; font-variation-settings: 'opsz' 144; font-size: clamp(3.5rem, 6vw, 6rem); line-height: 1; color: var(--soleil); z-index: 2; }
+  .site-sous-titre { font-family: var(--serif); font-style: italic; font-size: 1.4rem; color: var(--vert-vif); margin: 0.3rem 0 1.25rem; }
+  .site-texte .texte-grand { max-width: 40ch; margin-bottom: 1.5rem; }
+  @media (min-width: 900px) {
+    .site { grid-template-columns: 7fr 5fr; gap: clamp(3rem, 6vw, 6rem); }
+    .site.inverse { grid-template-columns: 5fr 7fr; }
+    .site.inverse .site-media { order: 2; }
+  }
+
+  /* 10. À propos */
+  .ap-grille { display: grid; gap: 4rem; align-items: center; }
+  .ap-media { position: relative; padding-bottom: 18%; padding-right: 14%; }
+  .ap-photo-1 { aspect-ratio: 4 / 5; }
+  .ap-photo-2 { position: absolute; right: 0; bottom: 0; width: 48%; aspect-ratio: 1; border: 8px solid var(--beige-clair); }
+  .ap-equipe { font-family: var(--serif); font-variation-settings: 'opsz' 36; font-size: clamp(1.25rem, 1rem + 0.7vw, 1.6rem); line-height: 1.4; color: var(--vert); border-left: 3px solid var(--soleil); padding-left: 1.5rem; margin: 2rem 0 2.25rem; max-width: 34ch; }
+  @media (min-width: 900px) { .ap-grille { grid-template-columns: 1fr 1fr; gap: 6rem; } }
+
+  /* 11. Actualités */
+  .articles { list-style: none; padding: 0; display: grid; gap: 2rem; }
+  .article-lien { display: grid; height: 100%; text-decoration: none; color: inherit; background: var(--beige-clair); border-radius: calc(var(--rayon) + 4px); overflow: hidden; transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease); }
+  .article-lien:hover { transform: translateY(-6px); box-shadow: 0 12px 30px -20px rgba(20, 51, 38, 0.18); }
+  .article-media { aspect-ratio: 16 / 9; border-radius: 0; }
+  .article-corps { padding: 1.75rem 1.75rem 2rem; }
+  .article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--terre); margin-bottom: 0.9rem; }
+  .article-cat { background: var(--soleil-doux); color: var(--vert-nuit); padding: 0.3rem 0.7rem; border-radius: 999px; letter-spacing: 0.08em; }
+  .article .titre-m { margin-bottom: 0.75rem; }
+  .article-corps > p:not(.article-meta) { margin-bottom: 1rem; max-width: 46ch; }
+  @media (min-width: 900px) { .articles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* 12. Partenaires */
+  .partenaires-entete { text-align: center; margin-inline: auto; display: flex; flex-direction: column; align-items: center; }
+  .defilant { overflow: hidden; padding-block: clamp(1.5rem, 3vw, 2.5rem); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .defilant-piste { display: flex; width: max-content; animation: defile 50s linear infinite; }
+  .defilant:hover .defilant-piste { animation-play-state: paused; }
+  .defilant-groupe { display: flex; flex: none; align-items: center; }
+  .defilant-nom { font-family: var(--serif); font-weight: 430; font-variation-settings: 'opsz' 96; font-size: clamp(2rem, 1.4rem + 2.6vw, 4rem); color: var(--vert); white-space: nowrap; padding-inline: clamp(1.5rem, 3vw, 3rem); line-height: 1.2; display: inline-flex; align-items: center; gap: clamp(1.5rem, 3vw, 3rem); }
+  .defilant-nom::after { content: ''; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--soleil); flex: none; transform: translateX(clamp(1.5rem, 3vw, 3rem)); }
+  .defilant-nom:nth-child(even) { font-style: italic; color: var(--vert-vif); }
+  @keyframes defile { to { transform: translateX(-50%); } }
+
+  /* 13. Appel */
+  .appel { position: relative; overflow: hidden; color: var(--beige-clair); padding-block: clamp(8rem, 16vw, 14rem); }
+  .appel-media { position: absolute; inset: 0; }
+  .appel-media :global(picture) { height: 100%; }
+  .appel-media :global(img) { width: 100%; height: 116%; margin-top: -8%; object-fit: cover; }
+  .appel-voile { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(20, 51, 38, 0.72) 0%, rgba(20, 51, 38, 0.88) 70%); }
+  .appel-interieur { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .appel .titre-xxl { max-width: 13ch; margin-bottom: 2rem; }
+  .appel .texte-grand { max-width: 52ch; margin-bottom: 2.75rem; color: rgba(251, 248, 241, 0.92); }
+  .appel .groupe-boutons { justify-content: center; }
+</style>

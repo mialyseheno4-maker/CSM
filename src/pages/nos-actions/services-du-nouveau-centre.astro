@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import BandeauPage from '../../components/BandeauPage.astro';
+import Photo from '../../components/Photo.astro';
+import { t } from '../../lib/contenu.js';
+
+const s = (v) => String(v ?? '').trim();
+const m = t.menu;
+const sv = t.services;
+const titre = s(m.actions_sous.services);
+const numero = (i) => String(i + 1).padStart(2, '0');
+const photosServices = ['kine-exercice.jpg', 'ergotherapie.jpg', 'infirmerie.jpg', 'chant-scene.jpg', 'accompagnement-individualise.jpg', 'atelier-couture.jpg', 'agriculture.jpg', 'elevage.jpg'];
+---
+<Base titre={titre} description={s(sv.introduction)} enteteClair>
+  <BandeauPage titre={titre} photo="ambohidrano-cour.jpg" parents={[{ libelle: s(m.actions), href: '/nos-actions/' }]} />
+
+  <section class="section sv-intro">
+    <div class="conteneur sv-intro-grille">
+      <div>
+        <p class="surtitre apparition">{s(sv.etiquette)}</p>
+        <p class="sv-intro-texte" data-illumine>{s(sv.introduction)}</p>
+      </div>
+      <div class="sv-intro-media">
+        <div class="sv-cadre"><div class="cadre revele-image"><Photo nom="activite-plein-air.jpg" parallaxe sizes="(min-width: 1024px) 34vw, 90vw" widths={[480, 800, 1200]} /></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fond-beige sv-services">
+    <div class="conteneur">
+      <ul class="sv-grille" role="list">
+        {sv.liste.map((x, i) => (
+          <li class="sv-carte" data-tilt>
+            {photosServices[i] && (
+              <div class="sv-media"><Photo nom={photosServices[i]} sizes="(min-width: 1200px) 22vw, (min-width: 640px) 45vw, 90vw" widths={[400, 700, 1000]} /></div>
+            )}
+            <span class="sv-numero" aria-hidden="true">{numero(i)}</span>
+            <div class="sv-corps">
+              <h2 class="sv-titre">{s(x.titre)}</h2>
+              <p class="sv-texte">{s(x.texte)}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="sv-contact apparition">
+        <a href="/contact/" class="btn" data-magnetique>{s(sv.bouton)}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sv-intro-grille { display: grid; gap: clamp(3rem, 6vw, 6rem); align-items: center; }
+  .sv-intro-texte { font-family: var(--serif); font-weight: 400; font-variation-settings: 'opsz' 72; font-size: clamp(1.6rem, 1.15rem + 1.7vw, 2.75rem); line-height: 1.25; letter-spacing: -0.015em; color: var(--vert); max-width: 32ch; }
+  .sv-intro-media { position: relative; }
+  .sv-cadre { aspect-ratio: 4 / 4.8; padding: 6px; border: 8px solid var(--or-filet); border-radius: 32px; background: var(--fond-page); box-shadow: 0 12px 30px -20px rgba(20, 51, 38, 0.18); }
+  .sv-cadre .cadre { height: 100%; border-radius: 20px; }
+  @media (min-width: 1024px) { .sv-intro-grille { grid-template-columns: 1.35fr 1fr; } }
+
+  .sv-grille { list-style: none; padding: 0; display: grid; gap: 1.5rem; perspective: 1400px; }
+  @media (min-width: 640px) { .sv-grille { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1200px) { .sv-grille { grid-template-columns: repeat(4, 1fr); } }
+  .sv-carte { position: relative; display: flex; flex-direction: column; background: var(--beige-clair); border-radius: calc(var(--rayon) + 6px); overflow: hidden; transform-style: preserve-3d; will-change: transform; box-shadow: 0 12px 30px -20px rgba(20, 51, 38, 0.18); transition: box-shadow 0.6s var(--ease); }
+  .sv-media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--beige); }
+  .sv-media :global(picture) { height: 100%; }
+  .sv-media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+  .sv-carte:hover .sv-media :global(img) { transform: scale(1.07); }
+  .sv-numero { position: absolute; top: 0.9rem; right: 1.1rem; font-family: var(--serif); font-weight: 300; font-variation-settings: 'opsz' 144; font-size: 2.4rem; line-height: 1; color: #fff; text-shadow: 0 1px 10px rgba(10, 30, 22, 0.28); }
+  .sv-corps { padding: 1.5rem 1.6rem 1.9rem; }
+  .sv-titre { font-family: var(--serif); font-weight: 450; font-variation-settings: 'opsz' 48; font-size: 1.45rem; line-height: 1.15; color: var(--vert); min-height: 2.3em; margin-bottom: 0.75rem; }
+  .sv-texte { font-size: 1rem; line-height: 1.6; }
+
+  .sv-contact { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: clamp(3.5rem, 7vw, 5rem); }
+  @media (prefers-reduced-motion: reduce) { .sv-carte:hover .sv-media :global(img) { transform: none; } }
+</style>

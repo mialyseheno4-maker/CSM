@@ -1,0 +1,256 @@
+---
+import Base from '../../layouts/Base.astro';
+import BandeauPage from '../../components/BandeauPage.astro';
+import Photo from '../../components/Photo.astro';
+import Chiffres from '../../components/Chiffres.astro';
+import { t, paras, vide, accent } from '../../lib/contenu.js';
+
+const c = t.csm;
+const m = t.menu.csm_sous;
+const e = c.etiquettes;
+const s = (v) => String(v ?? '').trim();
+const numero = (i) => String(i + 1).padStart(2, '0');
+
+const raccourcis = [
+  { libelle: s(m.presentation), href: '#presentation' },
+  { libelle: s(m.histoire), href: '#histoire' },
+  { libelle: s(m.mission), href: '#mission' },
+  { libelle: s(m.valeurs), href: '#valeurs' },
+  { libelle: s(m.chiffres), href: '#chiffres' },
+  { libelle: s(m.fondatrice), href: '/le-csm/les-mots-de-la-fondatrice/' },
+];
+
+const [presentationIntro, ...presentationSuite] = paras(c.presentation);
+const fondsValeurs = ['vert', 'soleil', 'terre', 'vif'];
+---
+<Base titre={s(t.menu.csm)} description={presentationIntro} enteteClair>
+  <BandeauPage titre={s(t.menu.csm)} photo="ceremonie-groupe.jpg" raccourcis={raccourcis} />
+
+  <!-- Présentation -->
+  <section id="presentation" class="section presentation">
+    <div class="conteneur pres-grille">
+      <div class="pres-texte">
+        <p class="index losange apparition" aria-hidden="true">01</p>
+        <h2 class="titre-xl" data-lignes>{s(m.presentation)}</h2>
+        <p class="pres-intro apparition">{presentationIntro}</p>
+        <div class="prose">
+          {presentationSuite.map((p) => <p class="apparition">{p}</p>)}
+        </div>
+      </div>
+      <div class="pres-media">
+        <div class="cadre pres-photo-1 revele-image"><Photo nom="activite-plein-air.jpg" parallaxe sizes="(min-width: 1024px) 42vw, 92vw" /></div>
+        <div class="cadre pres-photo-2 revele-image" data-vitesse="-12"><Photo nom="apprentissage-individualise.jpg" sizes="(min-width: 1024px) 22vw, 55vw" widths={[400, 700, 1000]} /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notre histoire -->
+  <section id="histoire" class="section fond-beige histoire">
+    <div class="conteneur">
+      <div class="entete">
+        <p class="index losange apparition" aria-hidden="true">02</p>
+        <h2 class="titre-xl" data-lignes set:html={accent(s(m.histoire), 'histoire', 'accent-vert')} />
+      </div>
+      <div class="frise" data-frise="verticale">
+        <span class="frise-rail" aria-hidden="true"><span class="frise-ligne" data-frise-ligne></span></span>
+        <ol class="frise-liste">
+          {c.chronologie.map((etape) => (
+            <li class="etape" data-etape>
+              <span class="etape-point" aria-hidden="true"></span>
+              <div class="etape-annee-col">
+                <p class="etape-annee">{s(etape.annee)}</p>
+              </div>
+              <div class="etape-corps">
+                {etape.photo && (
+                  <div class="cadre etape-photo revele-image zoom"><Photo nom={etape.photo} sizes="(min-width: 1024px) 40vw, 90vw" widths={[480, 800, 1200]} /></div>
+                )}
+                <h3 class="etape-titre apparition">{s(etape.titre)}</h3>
+                <div class="prose etape-texte">
+                  {paras(etape.texte).map((p) => <p class="apparition">{p}</p>)}
+                </div>
+                {!vide(etape.partenaires) && (
+                  <details class="etape-details apparition">
+                    <summary><span>{s(e.details)}</span><span class="plus" aria-hidden="true"></span></summary>
+                    <div class="etape-partenaires">
+                      <p class="etape-partenaires-titre">{s(e.partenaires)}</p>
+                      <ul role="list">
+                        {s(etape.partenaires).split(',').map((n) => n.trim()).filter(Boolean).map((n) => <li>{n}</li>)}
+                      </ul>
+                    </div>
+                  </details>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission et objectifs -->
+  <section id="mission" class="section fond-vert mission">
+    <div class="mission-fond" aria-hidden="true">
+      <Photo nom="accompagnement-ecriture.jpg" alt="" sizes="100vw" widths={[800, 1400, 2000]} />
+    </div>
+    <div class="conteneur">
+      <div class="entete">
+        <p class="index losange apparition" aria-hidden="true">03</p>
+        <h2 class="titre-xl" data-lignes>{s(m.mission)}</h2>
+      </div>
+      <div class="mission-bloc">
+        <p class="surtitre apparition">{s(e.mission)}</p>
+        <p class="mission-texte" data-illumine>{s(c.mission)}</p>
+      </div>
+      <div class="objectifs">
+        <div class="objectif-general apparition">
+          <p class="surtitre">{s(e.objectif_general)}</p>
+          <p class="objectif-general-texte">{s(c.objectif_general)}</p>
+        </div>
+        <div class="objectifs-specifiques">
+          <p class="surtitre apparition">{s(e.objectifs_specifiques)}</p>
+          <ol class="objectifs-liste" role="list">
+            {c.objectifs_specifiques.map((o, i) => (
+              <li class="apparition">
+                <span class="objectif-numero" aria-hidden="true">{numero(i)}</span>
+                <p>{s(o)}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Valeurs et principes -->
+  <section id="valeurs" class="section valeurs">
+    <div class="conteneur">
+      <div class="entete">
+        <p class="index losange apparition" aria-hidden="true">04</p>
+        <h2 class="titre-xl" data-lignes set:html={accent(s(m.valeurs), 'principes', 'accent-vert')} />
+      </div>
+      <ol class="valeurs-grille" role="list">
+        {c.valeurs.map((v, i) => (
+          <li class:list={['valeur', `valeur-${fondsValeurs[i % fondsValeurs.length]}`, 'apparition']} data-tilt>
+            <span class="valeur-numero" aria-hidden="true">{numero(i)}</span>
+            <p class="valeur-phrase">{s(v.phrase)}</p>
+            <p class="valeur-explication">{s(v.explication)}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Le CSM en chiffres -->
+  <Chiffres id="chiffres" titre={s(m.chiffres)} equipements />
+
+  <!-- Les mots de la fondatrice -->
+  <section class="section fondatrice">
+    <div class="conteneur fond-grille">
+      <div class="cadre fond-portrait revele-image"><Photo nom="fondatrice.jpg" parallaxe sizes="(min-width: 1024px) 38vw, 90vw" widths={[480, 800, 1200]} /></div>
+      <div class="fond-texte">
+        <p class="index losange apparition" aria-hidden="true">05</p>
+        <h2 class="titre-l" data-lignes>{s(m.fondatrice)}</h2>
+        <blockquote class="fond-citation apparition"><p>{s(t.fondatrice.citation)}</p></blockquote>
+        <p class="fond-signature apparition"><span class="fond-nom">{s(t.fondatrice.signature_nom)}</span><span class="fond-fonction">{s(t.fondatrice.signature_fonction)}</span></p>
+        <div class="apparition"><a href="/le-csm/les-mots-de-la-fondatrice/" class="btn btn-soleil" data-magnetique>{s(e.fondatrice_bouton)}</a></div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .index { font-family: var(--serif); font-weight: 300; font-variation-settings: 'opsz' 144; font-size: 1.1rem; letter-spacing: 0.12em; color: #9a4526; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.6rem; }
+  .fond-vert .index { color: var(--soleil); }
+  .entete { margin-bottom: clamp(3rem, 7vw, 5.5rem); }
+
+  /* Présentation */
+  .pres-grille { display: grid; gap: clamp(3rem, 6vw, 6rem); align-items: center; }
+  .pres-intro { font-family: var(--serif); font-weight: 400; font-variation-settings: 'opsz' 48; font-size: clamp(1.35rem, 1.05rem + 1.1vw, 2rem); line-height: 1.35; color: var(--vert); margin: clamp(1.75rem, 3vw, 2.5rem) 0 1.75rem; max-width: 34ch; }
+  .pres-media { position: relative; padding-bottom: 18%; }
+  .pres-photo-1 { aspect-ratio: 4 / 3.4; width: 88%; }
+  .pres-photo-2 { position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 1; border: 6px solid var(--beige-clair); }
+  @media (min-width: 1024px) { .pres-grille { grid-template-columns: 1fr 1.05fr; } }
+
+  /* Histoire */
+  .frise { position: relative; }
+  .frise-rail { position: absolute; left: 0.45rem; top: 0.6rem; bottom: 0; width: 2px; background: rgba(31, 74, 56, 0.14); border-radius: 2px; }
+  .frise-ligne { position: absolute; inset: 0; background: var(--soleil); transform-origin: top; border-radius: 2px; }
+  .frise-liste { list-style: none; padding: 0; display: grid; gap: clamp(4rem, 9vw, 7.5rem); }
+  .etape { position: relative; display: grid; gap: 1.25rem; padding-left: 2.5rem; }
+  .etape-point { position: absolute; left: 0; top: 1.15rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--beige); border: 2px solid var(--soleil); transition: background-color 0.6s var(--ease), transform 0.6s var(--ease), box-shadow 0.6s var(--ease); }
+  .etape:global(.atteinte) .etape-point, :global(html:not(.js)) .etape-point { background: var(--soleil); transform: scale(1.3); }
+  .etape-annee { font-family: var(--serif); font-weight: 400; font-variation-settings: 'opsz' 144; font-size: clamp(3.8rem, 2rem + 6vw, 8rem); line-height: 0.9; letter-spacing: -0.04em; color: var(--vert); }
+  .etape-photo { aspect-ratio: 16 / 10; margin-bottom: 1.75rem; max-width: 46rem; }
+  .etape-titre { font-family: var(--serif); font-weight: 450; font-variation-settings: 'opsz' 48; font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.2rem); line-height: 1.18; color: var(--vert); margin-bottom: 1.1rem; max-width: 26ch; }
+  .etape-texte { max-width: 62ch; }
+  .etape-details { margin-top: 1.5rem; border-top: 1px solid rgba(31, 74, 56, 0.12); max-width: 46rem; }
+  .etape-details summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; font-weight: 600; color: var(--vert); }
+  .etape-details summary::-webkit-details-marker { display: none; }
+  .etape-details summary:focus-visible { outline: 2px solid var(--vert); outline-offset: 4px; border-radius: 4px; }
+  .plus { position: relative; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--soleil); flex: none; transition: transform 0.5s var(--ease); }
+  .plus::before, .plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 0.8rem; height: 2px; background: var(--vert-nuit); transform: translate(-50%, -50%); }
+  .plus::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform 0.5s var(--ease); }
+  .etape-details[open] .plus { transform: rotate(180deg); }
+  .etape-details[open] .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .etape-details summary:hover .plus { transform: scale(1.08); }
+  .etape-partenaires { padding: 0.25rem 0 1.25rem; animation: deplie 0.6s var(--ease); }
+  @keyframes deplie { from { opacity: 0; transform: translateY(-8px); } }
+  .etape-partenaires-titre { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; color: #9a4526; margin-bottom: 0.8rem; }
+  .etape-partenaires ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .etape-partenaires li { padding: 0.45rem 0.95rem; border-radius: 999px; background: var(--beige-clair); color: var(--vert); font-size: 0.92rem; font-weight: 500; }
+  @media (min-width: 1024px) {
+    .frise-rail { left: calc(30% - 1px); }
+    .etape { grid-template-columns: 30% 1fr; gap: 0; padding-left: 0; }
+    .etape-point { left: calc(30% - 0.5rem); top: 2rem; }
+    .etape-annee-col { padding-right: 3.5rem; text-align: right; }
+    .etape-annee { position: sticky; top: 7rem; }
+    .etape-corps { padding-left: 3.5rem; }
+  }
+
+  /* Mission */
+  .mission { position: relative; isolation: isolate; overflow: hidden; }
+  .mission-fond { position: absolute; inset: 0; z-index: -1; background: var(--vert); }
+  .mission-fond :global(picture), .mission-fond :global(img) { width: 100%; height: 100%; }
+  .mission-fond :global(img) { object-fit: cover; object-position: center; filter: grayscale(0.35) contrast(1.05); }
+  .mission-fond::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(31, 74, 56, 0.95) 0%, rgba(31, 74, 56, 0.91) 45%, rgba(31, 74, 56, 0.85) 100%); }
+  @media (max-width: 1023px) { .mission-fond::after { background: linear-gradient(180deg, rgba(31, 74, 56, 0.92) 0%, rgba(31, 74, 56, 0.88) 60%, rgba(31, 74, 56, 0.92) 100%); } }
+  .mission-bloc { max-width: 60rem; margin-bottom: clamp(4rem, 8vw, 6.5rem); }
+  .mission-texte { font-family: var(--serif); font-weight: 400; font-variation-settings: 'opsz' 144; font-size: clamp(2rem, 1.2rem + 3.4vw, 4.4rem); line-height: 1.1; letter-spacing: -0.02em; margin-top: 1.25rem; color: var(--beige-clair); }
+  .objectifs { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+  .objectif-general { background: var(--soleil); color: var(--vert-nuit); border-radius: var(--rayon); padding: clamp(2rem, 4vw, 3rem); align-self: start; }
+  .objectif-general .surtitre { color: var(--vert-nuit); }
+  .objectif-general .surtitre::before { background: var(--vert-nuit); }
+  .fond-vert .objectif-general-texte, .objectif-general-texte { font-family: var(--serif); font-variation-settings: 'opsz' 48; font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.3rem); line-height: 1.2; margin-top: 1.25rem; color: var(--vert-nuit); }
+  .objectifs-liste { list-style: none; padding: 0; margin-top: 1.5rem; display: grid; }
+  .objectifs-liste li { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: baseline; padding: 1.6rem 0; border-top: 1px solid rgba(251, 248, 241, 0.13); }
+  .objectifs-liste li:last-child { border-bottom: 1px solid rgba(251, 248, 241, 0.13); }
+  .objectif-numero { font-family: var(--serif); font-weight: 300; font-variation-settings: 'opsz' 144; font-size: clamp(2rem, 1.5rem + 1.5vw, 3rem); line-height: 1; color: var(--soleil); }
+  .objectifs-liste p { font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem); line-height: 1.5; }
+  @media (min-width: 1024px) { .objectifs { grid-template-columns: 0.9fr 1.1fr; } }
+
+  /* Valeurs */
+  .valeurs-grille { list-style: none; padding: 0; display: grid; gap: 1.25rem; perspective: 1400px; }
+  .valeur { position: relative; overflow: hidden; border-radius: calc(var(--rayon) + 4px); padding: clamp(2rem, 4vw, 3rem); min-height: 22rem; display: flex; flex-direction: column; transform-style: preserve-3d; will-change: transform; box-shadow: 0 12px 30px -20px rgba(20, 51, 38, 0.18); transition: box-shadow 0.6s var(--ease); }
+  .valeur-numero { font-family: var(--serif); font-weight: 300; font-variation-settings: 'opsz' 144; font-size: clamp(3.5rem, 2.5rem + 3vw, 5.5rem); line-height: 0.9; margin-bottom: auto; padding-bottom: 2.5rem; }
+  .valeur-phrase { font-family: var(--serif); font-weight: 430; font-variation-settings: 'opsz' 48; font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 1.25rem; }
+  .valeur-explication { padding-top: 1.1rem; border-top: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 20%, transparent); font-size: 1rem; line-height: 1.6; }
+  .valeur-vert { background: var(--vert); color: var(--beige-clair); }
+  .valeur-vert .valeur-numero { color: var(--soleil); }
+  .valeur-soleil { background: var(--soleil); color: var(--vert-nuit); }
+  .valeur-terre { background: var(--terre); color: #fff; }
+  .valeur-terre .valeur-numero { color: var(--soleil-doux); }
+  .valeur-vif { background: var(--vert-vif); color: #fff; }
+  .valeur-vif .valeur-numero { color: var(--soleil); }
+  @media (min-width: 800px) { .valeurs-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } .valeur:nth-child(even) { margin-top: 3rem; margin-bottom: -3rem; } .valeurs-grille { padding-bottom: 3rem; } }
+
+  /* Fondatrice */
+  .fondatrice { background: var(--beige); }
+  .fond-grille { display: grid; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+  .fond-portrait { aspect-ratio: 4 / 5; max-width: 34rem; }
+  .fond-citation { margin: 1.75rem 0 1.75rem; padding-left: 1.5rem; border-left: 3px solid var(--soleil); }
+  .fond-citation p { font-family: var(--serif); font-style: italic; font-weight: 400; font-variation-settings: 'opsz' 72; font-size: clamp(1.45rem, 1.1rem + 1.3vw, 2.25rem); line-height: 1.3; color: var(--vert); }
+  .fond-signature { display: grid; gap: 0.2rem; margin-bottom: 2rem; }
+  .fond-nom { font-family: var(--serif); font-size: 1.35rem; color: var(--vert); }
+  .fond-fonction { font-size: 0.9rem; color: var(--sauge-texte); }
+  @media (min-width: 1024px) { .fond-grille { grid-template-columns: 0.85fr 1fr; } }
+</style>

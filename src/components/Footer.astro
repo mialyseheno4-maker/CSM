@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/photos/logo.png';
+import { navigation } from '../lib/navigation.js';
+import { t } from '../lib/contenu.js';
+const c = t.contact;
+const groupes = navigation.filter((n) => n.sous);
+const simples = navigation.filter((n) => !n.sous && n.href !== '/');
+const tel = c.telephone.replace(/\s/g, '');
+---
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied-haut">
+      <div class="pied-identite">
+        <a href="/" class="pied-logo" aria-label={`${t.pied_de_page.nom.trim()}, retour à l’accueil`}>
+          <Image src={logo} alt="" width={180} height={135} loading="lazy" />
+        </a>
+        <p class="pied-nom">{t.pied_de_page.nom}</p>
+        <p class="pied-texte">{t.pied_de_page.presentation}</p>
+      </div>
+
+      <nav class="pied-nav" aria-label="Plan du site">
+        {groupes.map((g) => (
+          <div>
+            <p class="pied-titre"><a href={g.href} class="lien-texte">{g.libelle}</a></p>
+            <ul>
+              {g.sous!.map((s) => <li><a href={s.href} class="lien-texte">{s.libelle}</a></li>)}
+            </ul>
+          </div>
+        ))}
+        <div>
+          <p class="pied-titre">{t.site.nom.trim()}</p>
+          <ul>
+            {simples.map((s) => <li><a href={s.href} class="lien-texte">{s.libelle}</a></li>)}
+          </ul>
+        </div>
+      </nav>
+
+      <address class="pied-contact">
+        <p class="pied-titre">{t.menu.contact}</p>
+        <p>{c.adresse}</p>
+        <p>Téléphone : <a href={`tel:${tel}`} class="lien-texte">{c.telephone}</a></p>
+        <p>E-mail : <a href={`mailto:${c.email}`} class="lien-texte">{c.email}</a></p>
+      </address>
+    </div>
+
+    <div class="pied-bas">
+      <p>{t.pied_de_page.mention}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pied { background: var(--vert-nuit); color: rgba(245, 240, 230, 0.78); padding-top: clamp(4rem, 8vw, 6.5rem); font-size: 0.93rem; }
+  .pied a { text-decoration: none; }
+  .pied-haut { display: grid; gap: 3rem; padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .pied-logo { display: inline-block; background: var(--beige-clair); padding: 0.9rem 1.1rem; border-radius: var(--rayon); margin-bottom: 1.5rem; }
+  .pied-logo img { width: 9rem; }
+  .pied-nom { font-family: var(--serif); font-variation-settings: 'opsz' 48; font-size: 1.5rem; color: var(--beige-clair); line-height: 1.2; margin-bottom: 0.6rem; }
+  .pied-texte { max-width: 30ch; }
+  .pied-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1.5rem; }
+  .pied-nav ul { list-style: none; padding: 0; display: grid; gap: 0.45rem; }
+  .pied-titre { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sable-clair); font-weight: 600; margin-bottom: 1rem; }
+  .pied-contact { font-style: normal; display: grid; gap: 0.5rem; align-content: start; }
+  .pied-contact a, .pied-nav a { color: var(--beige-clair); }
+  .pied-bas { border-top: 1px solid rgba(245, 240, 230, 0.12); padding-block: 1.6rem 2rem; font-size: 0.82rem; color: rgba(245, 240, 230, 0.7); }
+  @media (min-width: 760px) {
+    .pied-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1100px) {
+    .pied-haut { grid-template-columns: 1.1fr 2.6fr 1fr; gap: 4rem; }
+  }
+</style>

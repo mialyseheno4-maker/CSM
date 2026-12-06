@@ -1,0 +1,918 @@
+# =====================================================================
+#  TEXTES DU SITE DU CENTRE SEMBANA MIJORO
+# =====================================================================
+#  Mode d'emploi rapide (voir aussi MODE-D-EMPLOI.md) :
+#  - Modifiez uniquement le texte situé SOUS une ligne qui se termine
+#    par « |- ».
+#  - Gardez le même décalage vers la droite (les espaces au début des
+#    lignes) : c'est ce qui indique que le texte appartient à la rubrique.
+#  - Une ligne vide entre deux paragraphes = un nouveau paragraphe.
+#  - Ne modifiez pas les mots placés avant les deux-points (ex. « titre: »).
+# =====================================================================
+
+site:
+  nom: |-
+    Centre Sembana Mijoro
+  sigle: |-
+    CSM
+
+# ---------------------------------------------------------------------
+#  MENU
+# ---------------------------------------------------------------------
+menu:
+  accueil: |-
+    Accueil
+  csm: |-
+    Le CSM
+  csm_sous:
+    presentation: |-
+      Présentation
+    histoire: |-
+      Notre histoire
+    mission: |-
+      Mission et objectifs
+    valeurs: |-
+      Valeurs et principes
+    chiffres: |-
+      Le CSM en chiffres
+    fondatrice: |-
+      Les mots de la fondatrice
+  actions: |-
+    Nos actions
+  actions_sous:
+    services: |-
+      Services du nouveau centre
+    education: |-
+      Éducation spécialisée
+    formation: |-
+      Formation professionnelle
+    accompagnement: |-
+      Accompagnement et suivi
+    agr: |-
+      Activités génératrices de revenus
+    plaidoyer: |-
+      Sensibilisation et plaidoyer
+  infrastructures: |-
+    Infrastructures
+  infrastructures_sous:
+    ambohibao: |-
+      Ambohibao
+    analamahitsy: |-
+      Analamahitsy
+    ambohidrano: |-
+      Ambohidrano
+  partenaires: |-
+    Marraines et partenaires
+  actualites: |-
+    Actualités
+  galerie: |-
+    Galerie photos
+  soutenir: |-
+    Nous soutenir
+  contact: |-
+    Contact
+
+# ---------------------------------------------------------------------
+#  ACCUEIL
+# ---------------------------------------------------------------------
+accueil:
+  bandeau:
+    titre: |-
+      Chaque personne mérite de grandir, d’apprendre et de construire son avenir.
+    texte: |-
+      Depuis 2003, le Centre Sembana Mijoro agit pour l’autonomie et l’inclusion des enfants et des jeunes handicapés, à travers l’éducation, la formation et l’accompagnement.
+    bouton_1: |-
+      Découvrir le CSM
+    bouton_2: |-
+      Nos actions
+    mention: |-
+      23 ans d’engagement à Madagascar
+
+  devise:
+    surtitre: |-
+      Un lieu pensé pour
+    devise: |-
+      Grandir, apprendre, s’épanouir
+    texte: |-
+      23 ans d’engagement auprès des enfants et jeunes handicapés. 23 ans à croire que le handicap n’est jamais un obstacle à l’épanouissement. Aujourd’hui, ce même engagement continue, dans un nouveau centre pensé pour aller encore plus loin.
+
+  conviction:
+    surtitre: |-
+      Notre conviction
+    citation: |-
+      Le handicap n’est pas un facteur de blocage à l’épanouissement physique, intellectuel et moral d’un individu. Il n’y a pas de vie par procuration, chacun doit agir.
+    bouton: |-
+      Découvrir nos valeurs
+
+  quelques_mots:
+    surtitre: |-
+      Le CSM en quelques mots
+    titre: |-
+      Une association qui agit depuis 2003
+    texte: |-
+      Fondé en 2003, le Centre Sembana Mijoro est une association malgache qui œuvre pour l’insertion scolaire, sociale et professionnelle des personnes handicapées.
+
+      À travers l’éducation spécialisée, la formation professionnelle et les activités génératrices de revenus, le CSM accompagne les enfants et les jeunes dans le développement de leurs capacités et la construction de leur autonomie.
+
+      Depuis plus de deux décennies, l’association développe des initiatives concrètes pour faire évoluer le regard sur le handicap et favoriser la participation active des personnes concernées dans la société.
+
+  domaines:
+    surtitre: |-
+      Nos domaines d’action
+    titre: |-
+      Éduquer, former, accompagner, défendre
+    lien: |-
+      En savoir plus
+    cartes:
+      - titre: |-
+          Éducation spécialisée
+        resume: |-
+          Un enseignement adapté et des programmes individualisés pour apprendre à son rythme.
+      - titre: |-
+          Formation professionnelle
+        resume: |-
+          Développer des compétences concrètes pour accéder à une activité professionnelle.
+      - titre: |-
+          Accompagnement, hébergement et suivi
+        resume: |-
+          Kinésithérapie, ergothérapie, suivi médical et accompagnement individualisé à Ambohidrano.
+      - titre: |-
+          Activités génératrices de revenus
+        resume: |-
+          Un restaurant et un atelier-boutique de couture où les jeunes valorisent leur savoir-faire.
+      - titre: |-
+          Sensibilisation et plaidoyer
+        resume: |-
+          Faire connaître et défendre les droits des personnes handicapées, à l’éducation comme à l’emploi.
+
+  nouveau_centre:
+    surtitre: |-
+      Nouveau centre d’Ambohidrano, 2026
+    titre: |-
+      Un accompagnement plus complet, pensé pour chacun
+    texte: |-
+      Le nouveau centre d’Ambohidrano accueille des enfants et des jeunes handicapés ayant une infirmité motrice cérébrale et/ou une déficience intellectuelle. Kinésithérapie et ergothérapie directement au centre, suivi médical grâce à l’infirmerie, activités artistiques, formation professionnelle, agriculture et élevage, et un accompagnement individualisé pour chacun.
+    bouton: |-
+      Tous les services
+
+  histoire:
+    surtitre: |-
+      Notre histoire en quelques dates
+    titre: |-
+      Plus de vingt ans de parcours
+    bouton: |-
+      Chronologie complète
+
+  infrastructures:
+    surtitre: |-
+      Nos infrastructures
+    titre: |-
+      Un même parcours, trois étapes
+
+  a_propos:
+    surtitre: |-
+      À propos de nous
+    titre: |-
+      Une équipe à vos côtés
+    texte_equipe: |-
+      Médecin, infirmière, kinésithérapeute, ergothérapeute et éducatrices, réunis pour accompagner les enfants et jeunes handicapés au quotidien.
+    texte: |-
+      Depuis plus de 20 ans, le Centre Sembana Mijoro accompagne les enfants et jeunes handicapés à Madagascar, à travers l’éducation et la formation.
+
+      Notre mission : permettre à chaque enfant de gagner en autonomie, dans son quotidien et dans sa vie, pour qu’il puisse s’épanouir pleinement.
+
+  actualites:
+    surtitre: |-
+      Actualités
+    titre: |-
+      La vie du Centre
+    lien_article: |-
+      Lire l’article
+    lien_tout: |-
+      Toutes les actualités
+
+  partenaires:
+    surtitre: |-
+      Ils nous accompagnent
+    titre: |-
+      Nos partenaires
+
+  appel:
+    titre: |-
+      L’autonomie se construit ensemble.
+    texte: |-
+      Soutenir le Centre Sembana Mijoro, c’est contribuer à une société où chaque personne peut développer ses capacités, exercer ses droits et prendre pleinement part à la vie collective.
+    bouton_1: |-
+      Nous soutenir
+    bouton_2: |-
+      Devenir partenaire
+    bouton_3: |-
+      Nous contacter
+
+  # Témoignages « Ils l’ont dit » (en bas de l’accueil, avant le pied de page).
+  # Pour chaque témoignage : le texte (une ligne vide = nouveau paragraphe),
+  # le nom (peut rester vide), la fonction ou l’organisation, et la photo
+  # ou le logo (nom d’un fichier du dossier src/assets/photos, peut rester vide :
+  # les initiales s’affichent alors en doré dans un rond vert).
+  # « logo: oui » = l’image est un logo, montré en entier sur fond clair.
+  temoignages:
+    titre: |-
+      Ils l’ont dit
+    mot_en_italique: |-
+      dit
+    precedent: |-
+      Témoignage précédent
+    suivant: |-
+      Témoignage suivant
+    aller_a: |-
+      Afficher le témoignage
+    liste:
+      - texte: |-
+          Bravo pour ce rêve devenu réalité ! Bon anniversaire CSM et c’est une très belle étape. Un superbe cadre grâce à votre travail, à votre persévérance et à nos nombreux soutiens. Tous mes encouragements pour la suite, pour en faire un lieu de vie. Et que les étapes suivantes deviennent aussi réalité… Jusqu’au centre médical spécialisé.
+
+          Avec mes amitiés et félicitations.
+        nom: |-
+        fonction: |-
+          ASED
+        photo: temoin-ased.jpg
+      - texte: |-
+          Une réalisation louable cette association. Visitée avec beaucoup d’émotion mais avec lucidité. Bravo à Fela Razafinjato pour son initiative. Le Syndicat des Industries de Madagascar est sensible à l’attention qui nous a été faite. Bonne continuation.
+        nom: |-
+          Fredy Rajaonera
+        fonction: |-
+          Syndicat des Industries de Madagascar
+        photo: temoin-fredy-rajaonera.jpg
+      - texte: |-
+          Merci beaucoup pour cette belle visite de votre centre.
+
+          Vous faites tous un excellent travail qui fait plaisir à voir. Votre travail est en accord avec vos valeurs, c’est un gage de réussite. Tous mes vœux pour vos projets à venir, je suis certaine de votre réussite.
+        nom: |-
+          Emmanuèle Gerdil et Anne Beucler
+        fonction: |-
+          Fondation Tom & Dominique Alberici
+        photo: temoin-alberici.jpg
+      - texte: |-
+          Au nom de l’Ambassade de Suisse et en mon nom propre, j’aimerais exprimer toute mon admiration pour le magnifique travail effectué par le centre et ses fondateurs, en faveur des jeunes handicapés. C’est un exemple de dévouement, à citer en exemple.
+
+          Je suis fier d’avoir pu apporter la modeste contribution de la Suisse aux réalisations du centre.
+        nom: |-
+          SEM Philippe Brandt, Ambassadeur
+        fonction: |-
+          Ambassade de Suisse
+        photo: temoin-philippe-brandt.jpg
+      - texte: |-
+          Votre centre et ses actions sont bien connus et fort appréciés de l’Ambassade d’Allemagne.
+
+          Avec une Présidente aussi dynamique que Mme Fela Razafinjato et toute l’équipe du centre, je suis confiant en ce qui concerne l’avenir des personnes handicapées dont vous vous occupez pour qu’elles puissent jouir des mêmes droits que chacun d’entre nous, à savoir la scolarisation, la formation professionnelle, l’emploi.
+
+          (Extrait du discours du Chargé d’Affaires a.i, du 03/12/11)
+        nom: |-
+        fonction: |-
+          Ambassade d’Allemagne
+        photo: temoin-ambassade-allemagne.jpg
+        logo: oui
+      - texte: |-
+          Thank you for sharing your hopes, dreams and the reality of your inspiring center.
+
+          Your energy and commitment will stay with me as I am sure they stay with all you need. Congratulations on your work and passion.
+
+          Please remember that everyone can dance!
+        nom: |-
+          Michael Blanco, Project Director
+        fonction: |-
+          DanceMotion USA
+        photo: temoin-dancemotion-usa.jpg
+        logo: oui
+      - texte: |-
+          Ce centre est à l’image de sa fondatrice = structure, impressionnant et porteur d’espoir pour tous ces enfants.
+
+          L’engagement de son personnel semble être important, tous à la fois acteurs et bénéficiaires de l’action du centre.
+
+          Les sourires des enfants sont toujours un bel indicateur de la qualité de la prise en charge et les enfants ici n’en manquent pas.
+
+          Je souhaite avoir plus de temps la prochaine fois pour mieux découvrir les approches pédagogiques. Merci et bonne continuation.
+        nom: |-
+          Xavier Duvauchelle, Directeur de programme
+        fonction: |-
+          Handicap International
+        photo: temoin-xavier-duvauchelle.jpg
+      - texte: |-
+          Nous savons depuis toujours qu’avec rien, on est malheureux.
+
+          Mais nous savons aussi qu’avec presque rien, on peut être heureux et aujourd’hui, en visitant le Centre Sembana Mijoro, nous savons qu’en offrant quelques petits riens, on peut être encore plus heureux.
+
+          Notre visite nous conforte donc dans notre volonté de continuer et de renforcer notre action humanitaire, en direction du Centre Sembana Mijoro qui, par sa structure remarquable, son fonctionnement transparent et ses objectifs bien ciblés sont un exemple à suivre pour Madagascar.
+
+          Bravo et merci.
+        nom: |-
+          Suzette Ramilison, Jacques Prigent, Beby Gicquel, René Talec, Marithé Prigent, Patrick Liberge
+        fonction: |-
+          Association Nosy Mena Miavana
+        photo: temoin-nosy-mena-miavana.jpg
+      - texte: |-
+          Avec toutes nos félicitations pour tout ce qui a été déjà fait.
+
+          Et nous vous souhaitons bonne continuation pour la suite.
+
+          C’est un plaisir et un honneur de travailler avec vous.
+        nom: |-
+          Romy Voos, Sosoa Ratsifa
+        fonction: |-
+          Association Miaro Madagasikara
+        photo: temoin-miaro-madagasikara.jpg
+      - texte: |-
+          Les personnes handicapées ont gagné en visibilité avec cette organisation qu’est le CSM.
+
+          Cette visibilité est cruciale car avant d’obtenir le soutien du grand public et l’appui des autorités, il faut d’abord faire connaître la cause pour laquelle on se bat et le groupe pour les droits duquel on milite.
+
+          Ensuite, le CSM a eu l’audace d’engager une réflexion légale et juridique sur les conditions de vie des personnes handicapées, ce qui est fort admirable.
+
+          À travers les ateliers qu’il a organisés, le CSM a pu arriver à la conclusion qu’il faut réviser le cadre légal malgache du handicap, une opinion partagée par la majorité des organisations des personnes handicapées et qui figure, aujourd’hui, comme un défi majeur pour tous, pour les prochaines années.
+
+          En plus de ces réflexions, le CSM a aussi agi sur le terrain en favorisant la scolarisation d’enfants aux besoins spéciaux, en parrainant des jeunes handicapés pleins d’avenir et en faisant de la formation professionnelle pour les personnes handicapées une réalité. De l’atelier de couture à la pâtisserie, en passant par la fabrication d’enveloppes, le CSM a créé des emplois pour un nombre considérable de personnes handicapées. Tous ces efforts ont été reconnus sur le plan national autant qu’international et c’est plus que mérité car le CSM est, pour moi, la figure de proue du handicap à Madagascar.
+
+          Je lui souhaite de belles et fructueuses années, pour que les droits de l’homme tiennent vraiment compte de tous les hommes, valides ou vivant avec un handicap.
+        nom: |-
+        fonction: |-
+          Liberty 32
+        photo: temoin-liberty-32.jpg
+        logo: oui
+
+# ---------------------------------------------------------------------
+#  LE CSM
+# ---------------------------------------------------------------------
+csm:
+  presentation: |-
+    Fondé en 2003, le Centre Sembana Mijoro est une association malgache qui œuvre pour l’insertion scolaire, sociale et professionnelle des personnes handicapées.
+
+    À travers l’éducation spécialisée, la formation professionnelle et les activités génératrices de revenus, le CSM accompagne les enfants et les jeunes dans le développement de leurs capacités et la construction de leur autonomie.
+
+    Depuis plus de deux décennies, l’association développe des initiatives concrètes pour faire évoluer le regard sur le handicap et favoriser la participation active des personnes concernées dans la société.
+
+  # Frise chronologique. « accueil: oui » = l'étape apparaît aussi sur l'accueil.
+  # « partenaires » peut rester vide : le bouton « Plus de détails » n'apparaît alors pas.
+  # « photo » : nom d'un fichier du dossier src/assets/photos (peut rester vide).
+  chronologie:
+    - annee: |-
+        2003
+      accueil: oui
+      photo: fondatrice.jpg
+      titre: |-
+        La naissance du Centre Sembana Mijoro
+      texte: |-
+        En juin 2003, M. Lala Razafindrakoto et Mme Fela Razafinjato fondent le Centre Sembana Mijoro.
+
+        À l’origine, une conviction profonde : le handicap ne doit pas être un obstacle à l’épanouissement physique, intellectuel et moral d’un individu. Confrontée elle-même aux difficultés liées au handicap et aux préjugés, Fela en a fait une source d’engagement. Convaincue que l’éducation et la formation sont des leviers d’autonomie, elle crée avec son époux une structure offrant de véritables possibilités d’apprentissage et d’insertion.
+
+        Le CSM commence ainsi avec une ambition claire : permettre à chacun de prendre en main son avenir.
+      partenaires: |-
+
+    - annee: |-
+        2012
+      accueil: non
+      photo: fela-toyp-2012.jpg
+      titre: |-
+        Le leadership de Fela reconnu
+      texte: |-
+        Fela Razafinjato est distinguée par le programme Ten Outstanding Young Persons (TOYP) de la Jeune Chambre Internationale, catégorie Leadership humanitaire.
+
+        Cette distinction récompense son engagement pour les droits des personnes handicapées et une société plus inclusive, et donne plus de visibilité au combat porté par le CSM.
+      partenaires: |-
+
+    - annee: |-
+        2018
+      accueil: oui
+      photo: analamahitsy-batiment.jpg
+      titre: |-
+        Une nouvelle étape vers l’autonomie économique
+      texte: |-
+        À l’occasion de son 15e anniversaire, le CSM acquiert et aménage une nouvelle infrastructure à Analamahitsy, inaugurée le 14 juin 2018. Elle accueille les activités économiques destinées à l’insertion professionnelle des jeunes handicapés.
+
+        Le restaurant et l’atelier-boutique de couture ouvrent officiellement le 7 septembre 2018 : les jeunes y mettent en pratique leurs compétences et valorisent leur savoir-faire, dans un cadre professionnel encadré.
+
+        Le site d’Analamahitsy demeure un élément essentiel de l’histoire du développement du CSM.
+      partenaires: |-
+        Fondation Suzanne Huber, ASED, Institut Dominique et Tom Alberici, Coopération allemande
+
+    - annee: |-
+        2020
+      accueil: non
+      photo: fela-prix-2020.jpg
+      titre: |-
+        Le combat pour l’égalité des droits récompensé
+      texte: |-
+        Fela Razafinjato reçoit le premier Prix francophone pour l’égalité des genres, décerné par XOESE, le Fonds pour les Femmes Francophones.
+
+        Cette distinction récompense son engagement pour les droits des femmes et des personnes handicapées, l’accès à l’autonomie et l’égalité des chances.
+      partenaires: |-
+        XOESE
+
+    - annee: |-
+        2026
+      accueil: oui
+      photo: inauguration-ruban.jpg
+      titre: |-
+        Le CSM poursuit son développement à Ambohidrano
+      texte: |-
+        Après 23 années d’engagement, le CSM inaugure son nouveau centre à Ambohidrano (commune Sabotsy Namehana) le 28 octobre 2026.
+
+        Plus vaste et mieux adapté, il renforce l’accueil et élargit l’accompagnement : kinésithérapie, ergothérapie, infirmerie avec suivi médical, musicothérapie, accompagnement personnalisé et individuel, agriculture et élevage de poules.
+
+        Ce déménagement marque une nouvelle étape, sans remettre en question la mission fondamentale : favoriser l’autonomie par l’éducation, la formation et l’accompagnement.
+      partenaires: |-
+        ASED, ATIDI, donateurs anonymes
+
+  # Petits titres affichés sur la page « Le CSM »
+  etiquettes:
+    mission: |-
+      Mission
+    objectif_general: |-
+      Objectif général
+    objectifs_specifiques: |-
+      Objectifs spécifiques
+    partenaires: |-
+      Partenaires associés
+    details: |-
+      Plus de détails
+    fondatrice_bouton: |-
+      En savoir plus
+
+  mission: |-
+    Aider les personnes handicapées à se prendre en charge par la voie de l’éducation et de la formation.
+  objectif_general: |-
+    Favoriser l’intégration socio-économique des personnes handicapées.
+  objectifs_specifiques:
+    - |-
+      Augmenter le nombre d’enfants handicapés scolarisés.
+    - |-
+      Sensibiliser la population aux droits à l’éducation et à l’emploi des personnes handicapées.
+    - |-
+      Réduire le nombre d’adultes handicapés sans emploi.
+
+  valeurs:
+    - phrase: |-
+        Le handicap n’est pas un obstacle à l’épanouissement d’un individu, il faut juste l’accepter et le vivre.
+      explication: |-
+        Accepter le handicap, c’est cesser d’y voir une fatalité : chacun peut s’épanouir pleinement, à son rythme et avec les appuis adaptés.
+    - phrase: |-
+        Il n’y a pas de vie par procuration, chacun doit agir.
+      explication: |-
+        Chacun est acteur de sa propre vie. Le Centre crée les conditions de l’action ; il ne vit pas à la place de personne.
+    - phrase: |-
+        Le handicap n’est pas une maladie, c’est un état.
+      explication: |-
+        Le handicap ne se soigne pas comme une maladie : il se vit. C’est un état avec lequel on construit sa vie.
+    - phrase: |-
+        Au CSM, nous privilégions l’esprit de collaboration plutôt que l’esprit de compétition, car chaque personne est unique.
+      explication: |-
+        Ici, on avance ensemble : chaque parcours est singulier et la réussite de l’un n’enlève rien à celle des autres.
+
+  chiffres:
+    etiquette: |-
+      Repères historiques
+    introduction: |-
+      Quelques repères issus du bilan d’une étape du parcours du CSM.
+    liste:
+      - nombre: 192
+        texte: |-
+          enfants et jeunes accompagnés par la scolarisation et la formation professionnelle
+      - nombre: 31
+        texte: |-
+          jeunes placés dans des entreprises
+      - nombre: 57
+        texte: |-
+          membres ayant bénéficié d’un appui à de petits projets
+      - nombre: 24
+        texte: |-
+          places à l’internat
+    equipements: |-
+      Au fil des années, le CSM s’est doté d’une école spécialisée, d’un internat de 24 places, de deux bâtiments (Ambohibao et Analamahitsy), d’un restaurant, d’un atelier-boutique de couture, d’un bus scolaire et d’un véhicule de fonction.
+
+# ---------------------------------------------------------------------
+#  LES MOTS DE LA FONDATRICE
+# ---------------------------------------------------------------------
+fondatrice:
+  citation: |-
+    Le handicap n’est pas un obstacle à l’épanouissement d’un individu, il faut juste l’accepter et le vivre.
+  texte: |-
+    En tant que femme handicapée physiquement et fondatrice de ce centre, je suis la preuve vivante que nous ne sommes pas des sujets passifs de la charité. Nous sommes à la fois des acteurs de notre propre action. Nous ne tendons pas seulement la main pour recevoir, nous tendons les bras pour bâtir. C’est avec cette conviction que mon mari et moi avons fondé le Centre Sembana Mijoro afin d’offrir aux enfants et aux jeunes handicapés un espace où ils peuvent être accueillis, accompagnés, apprendre et grandir dans la dignité.
+
+    Nous accompagnons notamment des enfants et des jeunes vivant avec une infirmité motrice cérébrale (IMC) et/ou une déficience intellectuelle. Chacun possède ses propres capacités, son rythme et son potentiel. Aider ces enfants, ce n’est pas seulement leur apporter une assistance, c’est leur offrir une chance de grandir, d’apprendre, de développer leurs capacités, de gagner en autonomie et de construire leur avenir. Chaque progrès, même le plus petit, est une victoire qui mérite d’être encouragée.
+
+    Depuis plus de deux décennies, le Centre Sembana Mijoro poursuit cet engagement à travers ses infrastructures d’Ambohibao, d’Analamahitsy et aujourd’hui d’Ambohidrano. Notre ambition reste la même : créer des possibilités, accompagner les familles et faire évoluer le regard de la société sur le handicap. Car aucun enfant ne devrait être privé d’apprendre, de s’épanouir ou de rêver simplement à cause de son handicap.
+
+    Je crois profondément que chaque enfant mérite une chance, chaque capacité mérite d’être développée et chaque vie mérite d’être pleinement vécue. Ensemble, continuons à bâtir une société plus inclusive, où les personnes handicapées ne sont pas seulement aidées, mais reconnues, respectées et encouragées à devenir actrices de leur propre avenir.
+  signature_nom: |-
+    Fela Razafinjato
+  signature_fonction: |-
+    La Directrice fondatrice
+  # Petits textes discrets dans les coins du bandeau de la page
+  bandeau_haut_gauche: |-
+    Centre Sembana Mijoro
+  bandeau_haut_droite: |-
+    Depuis 2003
+  bandeau_bas_gauche: |-
+    Le CSM
+  distinctions: |-
+    Distinctions : TOYP - Jeune Chambre Internationale (2012) ; Prix francophone pour l’égalité des genres, XOESE (2020).
+
+# ---------------------------------------------------------------------
+#  NOS ACTIONS
+# ---------------------------------------------------------------------
+actions:
+  - ancre: education
+    etiquette: |-
+      Éducation
+    titre: |-
+      Éducation spécialisée
+    texte: |-
+      Éducation adaptée, programmes éducatifs individualisés, apprentissage, bibliothèque, activités récréatives, musique et danse, développement de l’autonomie.
+
+      Le Centre accueille des enfants et des jeunes ayant une infirmité motrice cérébrale et/ou une déficience intellectuelle.
+  - ancre: formation
+    etiquette: |-
+      Formation
+    titre: |-
+      Formation professionnelle
+    texte: |-
+      Développer des compétences et accéder à une activité professionnelle. Au fil des années, les formations proposées par le CSM ont notamment porté sur l’informatique, la couture, la pâtisserie et la charcuterie.
+  - ancre: accompagnement
+    etiquette: |-
+      Nouveau centre
+    titre: |-
+      Accompagnement, hébergement et suivi
+    texte: |-
+      Au nouveau centre d’Ambohidrano : kinésithérapie, ergothérapie, infirmerie et suivi médical, musicothérapie, accompagnement personnalisé et individuel, agriculture et élevage de poules.
+  - ancre: activites-generatrices-de-revenus
+    etiquette: |-
+      Analamahitsy
+    titre: |-
+      Activités génératrices de revenus
+    texte: |-
+      Le restaurant et l’atelier-boutique de couture d’Analamahitsy : un travail réalisé par les jeunes handicapés, avec un encadrement professionnel et la valorisation de leurs compétences.
+  - ancre: sensibilisation
+    etiquette: |-
+      Plaidoyer
+    titre: |-
+      Sensibilisation et plaidoyer
+    texte: |-
+      Sensibilisation aux droits des personnes handicapées, promotion du droit à l’éducation et à l’emploi, séminaires, ateliers de réflexion, débats et émissions, production de supports d’information.
+
+# ---------------------------------------------------------------------
+#  SERVICES DU NOUVEAU CENTRE
+# ---------------------------------------------------------------------
+services:
+  introduction: |-
+    Le nouveau centre d’Ambohidrano accueille des enfants et des jeunes handicapés ayant une infirmité motrice cérébrale et/ou une déficience intellectuelle. Kinésithérapie et ergothérapie directement au centre, suivi médical grâce à l’infirmerie, activités artistiques, formation professionnelle, agriculture et élevage, et un accompagnement individualisé pour chacun.
+  etiquette: |-
+    Ambohidrano
+  bouton: |-
+    Nous contacter
+  liste:
+    - titre: |-
+        Kinésithérapie
+      texte: |-
+        Directement au centre : rééducation et exercices pour développer la mobilité, la force et le confort corporel, adaptés à chaque enfant.
+    - titre: |-
+        Ergothérapie
+      texte: |-
+        Apprentissage des gestes du quotidien et adaptation de l’environnement pour gagner en autonomie à la maison, à l’école et au travail.
+    - titre: |-
+        Infirmerie et suivi médical
+      texte: |-
+        Une infirmerie au sein du centre pour un suivi de santé régulier et une réponse rapide aux besoins de chacun.
+    - titre: |-
+        Musicothérapie
+      texte: |-
+        Activités artistiques : musique, danse, chant. La musique comme outil d’expression et de confiance en soi, dans la salle de musique du centre.
+    - titre: |-
+        Accompagnement personnalisé et individuel
+      texte: |-
+        Un parcours construit pour chaque personne, avec un suivi individuel de ses besoins, de ses objectifs et de ses progrès. Un accompagnement individualisé, pour chaque enfant.
+    - titre: |-
+        Formation professionnelle
+      texte: |-
+        Développer des compétences et préparer l’accès à une activité professionnelle.
+    - titre: |-
+        Agriculture
+      texte: |-
+        Des activités agricoles pour apprendre, travailler la terre et développer des compétences concrètes.
+    - titre: |-
+        Élevage de poules
+      texte: |-
+        Un élevage de poules pour apprendre les gestes d’un métier et participer à une activité productive.
+
+# ---------------------------------------------------------------------
+#  INFRASTRUCTURES
+# ---------------------------------------------------------------------
+infrastructures:
+  introduction: |-
+    Trois sites, trois étapes d’un même parcours institutionnel.
+  sites:
+    - ancre: ambohibao
+      nom: |-
+        Ambohibao
+      sous_titre: |-
+        l’ancrage historique
+      periode: |-
+        Ancrage historique
+      role: |-
+        Le site historique des activités éducatives et de l’accompagnement.
+      texte: |-
+        Site associé au développement des activités éducatives et à l’accompagnement des enfants et des jeunes. Lieu d’apprentissage du CSM, situé Lot 142 FM-A Morondava, Ambohibao (Antananarivo).
+    - ancre: analamahitsy
+      nom: |-
+        Analamahitsy
+      sous_titre: |-
+        l’autonomie par le travail
+      periode: |-
+        Inauguré le 14 juin 2018
+      role: |-
+        Infrastructure du 15e anniversaire du CSM.
+      texte: |-
+        Abrite les activités économiques des jeunes handicapés : restaurant et atelier-boutique de couture, ouverts officiellement le 7 septembre 2018.
+
+        Un lieu de travail où l’on met en valeur son savoir-faire en couture et en restauration. Le rez-de-chaussée accueille également des bureaux proposés à la location.
+    - ancre: ambohidrano
+      nom: |-
+        Ambohidrano
+      sous_titre: |-
+        une nouvelle étape
+      periode: |-
+        Inauguré le 28 octobre 2026
+      role: |-
+        Un espace plus vaste et mieux adapté.
+      texte: |-
+        Le nouveau centre accueille les enfants et les jeunes handicapés. II FB 206 C Ambohidrano, commune Sabotsy Namehana. Kinésithérapie, ergothérapie, infirmerie et suivi médical, musicothérapie, accompagnement personnalisé et individuel, agriculture et élevage de poules.
+
+# ---------------------------------------------------------------------
+#  MARRAINES ET PARTENAIRES
+# ---------------------------------------------------------------------
+partenaires:
+  introduction: |-
+    « La principale richesse des hommes, ce sont les hommes. » Les marraines et parrains contribuent à la visibilité du CSM, favorisent les rencontres et mettent l’association en relation avec des personnes et des organismes susceptibles de soutenir ses actions.
+  # Titre et pastille de la section des marraines et parrains
+  marraines_titre: |-
+    Nos marraines et parrains
+  marraines_pastille: |-
+    Depuis 2010
+  # photo : le nom du fichier dans src/assets/photos (laisser vide si aucune :
+  # les initiales s'affichent alors en doré sur fond vert).
+  # L'ordre d'affichage est chronologique, quel que soit l'ordre ici.
+  # cadrage: entier = photo montrée en entier en haut de la carte (photo de groupe ou petite photo).
+  # fonction : la fonction de la personne ; texte : 2 à 3 lignes sur son engagement.
+  # Si la photo, la fonction ou le texte manque, laisser vide : rien ne s'affiche à la place.
+  marraines:
+    - annee: |-
+        2019
+      photo: parrain-2019-sim.jpg
+      nom: |-
+        Syndicat des Industries de Madagascar (SIM)
+      texte: |-
+        Parrain 2019, à travers son label Malagasy Ny Antsika. Convention de parrainage signée le 3 avril 2019 lors de la visite du centre.
+    - annee: |-
+        2020
+      photo: marraine-2020-rindra.jpg
+      nom: |-
+        Mme Rabarinirinarison Rindra Hasimbelo
+      texte: |-
+        Marraine 2020, Secrétaire Générale au Ministère de l’Économie et des Finances.
+    - annee: |-
+        2021
+      photo: marraine-2021-romy.jpg
+      nom: |-
+        Mme Romy Andrianarisoa Voos
+      texte: |-
+        Marraine 2021, Directrice Générale Associée de Tiboo’s Design, Présidente fondatrice de Miaro Madagascar.
+    - annee: |-
+        2022
+      photo: marraine-2022-zara.jpg
+      nom: |-
+        Mme Jinah Zara Sandra
+      texte: |-
+        Marraine 2022, Senior Manager Marketing et Communication au sein du groupe Viseo, thérapeute comportementale et professeur de danse. La béquille symbolise la fonction de marraine.
+    - annee: |-
+        2018
+      photo: marraine-2018-hasina.jpg
+      cadrage: entier
+      nom: |-
+        Ramarson Hasina
+      fonction: |-
+        Chargée de Programme au PNUD
+    - annee: |-
+        2017
+      photo: marraine-2017-muriella.jpg
+      nom: |-
+        Ranaivo Muriella
+      fonction: |-
+        Gérante propriétaire de la société Mediara
+    - annee: |-
+        2016
+      photo: marraine-2016-sylvie.jpg
+      cadrage: entier
+      nom: |-
+        Kananura Sylvie
+      fonction: |-
+        Directrice Campus France Madagascar
+    - annee: |-
+        2015
+      photo: marraine-2015-harilala.jpg
+      cadrage: entier
+      nom: |-
+        Ramanantsoa Harilala
+      fonction: |-
+        Directeur Général de Madavision
+    - annee: |-
+        2014
+      photo: marraine-2014-agnes.jpg
+      cadrage: entier
+      nom: |-
+        Muadi Mamie-Agnès
+      fonction: |-
+        Directeur des Ressources Humaines d’AIRTEL
+    - annee: |-
+        2013
+      photo: marraine-2013-sylvia.jpg
+      cadrage: entier
+      nom: |-
+        Rasendra Sylvia
+      fonction: |-
+        Gérante de Nyr Images
+    - annee: |-
+        2012
+      photo: marraine-2012-delicie.jpg
+      nom: |-
+        Rasolofomanana Délicie
+      fonction: |-
+        Gérante de la société IBSC
+    - annee: |-
+        2011
+      photo: marraine-2011-fanja.jpg
+      nom: |-
+        Razakaboana Fanja
+      fonction: |-
+        Gérante de Graphic’Arts et Restaurant City Grill
+    - annee: |-
+        2010
+      photo: marraine-2010-evelyne.jpg
+      cadrage: entier
+      nom: |-
+        Rakotomamonjy Evelyne
+      fonction: |-
+        Gérante de l’hôtel « Domaine de MES AS »
+  # Une catégorie sans aucun nom n'est pas affichée.
+  categories:
+    - titre: |-
+        Partenaires financiers
+      noms:
+        - Fondation Suzanne Huber
+        - ASED
+        - Institut Dominique et Tom Alberici
+        - ATIDI
+    - titre: |-
+        Partenaires institutionnels
+      noms:
+        - Coopération allemande
+
+# ---------------------------------------------------------------------
+#  ACTUALITÉS (les articles eux-mêmes sont dans le dossier contenu/actualites :
+#  un fichier par article, le plus récent s'affiche en premier)
+# ---------------------------------------------------------------------
+actualites:
+  # Phrase sous le grand titre. Le mot entre étoiles est mis en valeur (italique sur fond jaune).
+  accroche: |-
+    Les *nouvelles* du Centre Sembana Mijoro
+  # Photos des petites fenêtres autour du titre (3 à gauche, puis 2 à droite), dans cet ordre.
+  # Mettre le nom d'un fichier du dossier src/assets/photos.
+  fenetres:
+    - inauguration-ruban.jpg
+    - ceremonie-groupe.jpg
+    - analamahitsy-batiment.jpg
+    - remise-attestations.jpg
+    - fete-enfants.jpg
+  archives: |-
+    Archives
+  a_lire_aussi: |-
+    À lire aussi
+  retour: |-
+    Retour aux actualités
+
+galerie:
+  # Textes des boutons de la galerie photos
+  tout: |-
+    Tout
+  filtrer: |-
+    Filtrer les photos par catégorie
+  agrandir: |-
+    Agrandir la photo
+  fermer: |-
+    Fermer
+  precedente: |-
+    Photo précédente
+  suivante: |-
+    Photo suivante
+  lire: |-
+    Lire la vidéo
+  categorie_videos: |-
+    Vidéos
+  # Vidéos de la galerie : le fichier vidéo va dans le dossier public/videos,
+  # l'image d'aperçu dans src/assets/photos. Les titres peuvent être modifiés librement.
+  videos:
+    - fichier: video-presentation.mp4
+      image: video-presentation.jpg
+      legende: |-
+        Présentation du Centre Sembana Mijoro
+      description: |-
+        Film de présentation du centre : rééducation, apprentissage en classe, activités dans la cour et paroles de l’équipe
+    - fichier: video-inauguration.mp4
+      image: video-inauguration.jpg
+      legende: |-
+        Inauguration du nouveau Centre Sembana Mijoro
+      description: |-
+        Discours, invités sous les tentes et photo de groupe le jour de l’inauguration du nouveau centre d’Ambohidrano
+    - fichier: video-journee.mp4
+      image: video-journee.jpg
+      legende: |-
+        La vie au nouveau centre
+      description: |-
+        Classe, kinésithérapie, soins, temps de repos et activités dans les salles et la cour du nouveau centre
+
+# ---------------------------------------------------------------------
+#  NOUS SOUTENIR
+# ---------------------------------------------------------------------
+soutenir:
+  titre: |-
+    Agir avec nous
+  texte: |-
+    Soutenir le CSM ne se limite pas au don financier. Plusieurs formes d’engagement sont possibles : soutien financier, dons de matériel, partenariats institutionnels et d’entreprises, soutien aux formations ou mise en relation avec des personnes et des organismes.
+
+    Pour en savoir plus sur les façons de nous soutenir, écrivez-nous : nous serons heureux d’échanger avec vous.
+  formulaire:
+    titre: |-
+      Proposer un partenariat
+    nom: |-
+      Nom
+    email: |-
+      E-mail
+    message: |-
+      Message
+    bouton: |-
+      Envoyer
+
+# ---------------------------------------------------------------------
+#  CONTACT ET PIED DE PAGE
+# ---------------------------------------------------------------------
+contact:
+  nom: |-
+    Centre Sembana Mijoro
+  adresse: |-
+    II FB 206 C Ambohidrano, Commune Sabotsy Namehana, Madagascar
+  telephone: |-
+    +261 34 42 459 29
+  email: |-
+    fela.csm@moov.mg
+  site: |-
+    www.csm-mada.mg
+  # Petits intitulés au-dessus de chaque coordonnée
+  libelle_adresse: |-
+    Adresse
+  libelle_telephone: |-
+    Téléphone
+  libelle_email: |-
+    E-mail
+  libelle_site: |-
+    Site internet
+  bouton_carte: |-
+    Voir sur la carte
+  # Lien Google Maps du Centre. Pour le changer : ouvrir Google Maps, chercher le Centre,
+  # cliquer sur « Partager », copier le lien et le coller ici.
+  # Laissé vide, le bouton cherche l'adresse ci-dessus dans Google Maps.
+  lien_carte: ''
+  formulaire:
+    titre: |-
+      Écrivez-nous
+    nom: |-
+      Nom
+    email: |-
+      E-mail
+    message: |-
+      Message
+    bouton: |-
+      Envoyer
+
+pied_de_page:
+  nom: |-
+    Centre Sembana Mijoro
+  presentation: |-
+    Association malgache fondée en juin 2003 par Lala Razafindrakoto et Fela Razafinjato.
+  mention: |-
+    © Centre Sembana Mijoro - Tous droits réservés
+
+# ---------------------------------------------------------------------
+#  PAGE INTROUVABLE (affichée si quelqu'un tape une mauvaise adresse)
+# ---------------------------------------------------------------------
+introuvable:
+  titre: |-
+    Page introuvable
+  bouton: |-
+    Retour à l’accueil

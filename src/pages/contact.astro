@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import BandeauTrio from '../components/BandeauTrio.astro';
+import Photo from '../components/Photo.astro';
+import SectionFormulaire from '../components/SectionFormulaire.astro';
+import { t } from '../lib/contenu.js';
+
+const s = (v) => String(v ?? '').trim();
+const m = t.menu;
+const c = t.contact;
+const f = c.formulaire;
+
+// Bouton « Voir sur la carte » : le lien collé dans textes.yaml, sinon une recherche de l'adresse
+const carte = s(c.lien_carte) || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s(c.nom)}, ${s(c.adresse)}`)}`;
+const site = s(c.site);
+const lignes = [
+  { libelle: s(c.libelle_adresse), valeur: s(c.adresse) },
+  { libelle: s(c.libelle_telephone), valeur: s(c.telephone), href: `tel:${s(c.telephone).replace(/\s/g, '')}` },
+  { libelle: s(c.libelle_email), valeur: s(c.email), href: `mailto:${s(c.email)}` },
+  { libelle: s(c.libelle_site), valeur: site, href: site ? `https://${site.replace(/^https?:\/\//, '')}` : '' },
+].filter((l) => l.valeur);
+---
+<Base titre={s(m.contact)} description={`${s(c.nom)} - ${s(c.adresse)}`} enteteClair>
+  <BandeauTrio
+    titre={s(m.contact)}
+    photos={['accueil-famille.jpg', 'ambohidrano-cour.jpg', 'moment-echange.jpg']}
+    coins={{ hautGauche: s(t.fondatrice.bandeau_haut_gauche), hautDroite: s(t.fondatrice.bandeau_haut_droite) }}
+    raccourcis={[{ libelle: s(f.titre), href: '#ecrivez-nous' }]}
+  />
+
+  <section class="section ct">
+    <div class="conteneur ct-grille">
+      <div class="ct-infos">
+        <h2 class="titre-xl" data-lignes>{s(c.nom)}</h2>
+        <dl class="ct-liste">
+          {lignes.map((l) => (
+            <div class="ct-ligne apparition">
+              <dt>{l.libelle}</dt>
+              <dd>{l.href ? <a href={l.href}>{l.valeur}</a> : l.valeur}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="apparition">
+          <a href={carte} class="btn ct-carte" target="_blank" rel="noopener" data-magnetique>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.6" /><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+            {s(c.bouton_carte)}
+          </a>
+        </div>
+      </div>
+
+      <figure class="ct-photo apparition">
+        <div class="ct-cadre">
+          <Photo nom="sous-la-galerie.jpg" sizes="(min-width: 1024px) 40vw, 100vw" widths={[640, 1000, 1400]} />
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <SectionFormulaire
+    nom="contact"
+    id="ecrivez-nous"
+    photo="rires-classe-1.jpg"
+    titre={s(f.titre)}
+    libelles={f}
+  />
+</Base>
+
+<style>
+  .ct-grille { display: grid; gap: clamp(3rem, 6vw, 5rem); }
+  .ct-liste { margin: clamp(2rem, 4vw, 3rem) 0 clamp(2rem, 4vw, 2.75rem); border-top: 1px solid rgba(31, 74, 56, 0.12); }
+  .ct-ligne { display: grid; gap: 0.35rem; padding: clamp(1rem, 2vw, 1.4rem) 0; border-bottom: 1px solid rgba(31, 74, 56, 0.12); }
+  .ct-ligne dt { font-family: var(--sans); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--or-bruni); }
+  .ct-ligne dd { margin: 0; font-family: var(--serif); font-variation-settings: 'opsz' 48; font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem); line-height: 1.3; color: var(--vert); overflow-wrap: anywhere; }
+  .ct-ligne a { color: inherit; text-decoration: none; background: linear-gradient(var(--soleil), var(--soleil)) 0 100% / 0 2px no-repeat; transition: background-size 0.5s var(--ease); }
+  .ct-ligne a:hover, .ct-ligne a:focus-visible { background-size: 100% 2px; }
+  .ct-carte { display: inline-flex; align-items: center; gap: 0.6rem; }
+  .ct-carte svg { width: 1.2rem; height: 1.2rem; }
+
+  .ct-photo { margin: 0; }
+  .ct-cadre { position: relative; aspect-ratio: 4 / 5; border-radius: 999px 999px var(--rayon) var(--rayon); overflow: hidden; border: 1px solid var(--or-filet); padding: 8px; background: var(--beige); }
+  .ct-cadre :global(picture), .ct-cadre :global(img) { display: block; width: 100%; height: 100%; }
+  .ct-cadre :global(img) { object-fit: cover; border-radius: 999px 999px calc(var(--rayon) - 4px) calc(var(--rayon) - 4px); }
+
+  @media (min-width: 1024px) {
+    .ct-grille { grid-template-columns: 1.2fr 1fr; align-items: center; }
+    .ct-photo { max-width: 30rem; justify-self: end; width: 100%; }
+  }
+  @media (max-width: 1023px) {
+    .ct-photo { max-width: 24rem; }
+  }
+</style>

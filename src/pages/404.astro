@@ -1,0 +1,16 @@
+---
+/* Page affichée quand une adresse n'existe pas sur le site. */
+import Base from '../layouts/Base.astro';
+import BandeauPage from '../components/BandeauPage.astro';
+import { t } from '../lib/contenu.js';
+const s = (v) => String(v ?? '').trim();
+const i = t.introuvable;
+---
+<Base titre={s(i.titre)} description={s(i.titre)} enteteClair>
+  <BandeauPage titre={s(i.titre)} photo="jeu-cercle-1.jpg" />
+  <section class="section">
+    <div class="conteneur">
+      <a href="/" class="btn btn-soleil" data-magnetique>{s(i.bouton)}</a>
+    </div>
+  </section>
+</Base>
