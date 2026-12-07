@@ -5,3 +5,9 @@ nom: |-
   Centre Sembana Mijoro
 sigle: |-
   CSM
+cartes_precedente: |-
+  Carte précédente
+cartes_suivante: |-
+  Carte suivante
+cartes_annonce: |-
+  Carte {n} sur {total}

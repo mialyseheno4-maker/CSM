@@ -1,9 +1,13 @@
 ---
-/* Section « Nos marraines et parrains » : la section reste fixée à l'écran
-   pendant que les cartes défilent une par une au rythme du défilement.
-   Sans JavaScript, ou si la personne a demandé moins d'animations,
-   toutes les cartes s'affichent simplement l'une sous l'autre. */
+/* Section « Nos marraines et parrains ».
+   Tablette et téléphone : la section reste fixée à l'écran pendant que les
+   cartes défilent une par une au rythme du défilement.
+   Ordinateur (plus de 1024 px) : la page défile normalement et les cartes
+   changent avec les flèches, le clavier, la souris ou le pavé tactile.
+   Sans JavaScript, ou si la personne a demandé moins d'animations (sauf sur
+   ordinateur), toutes les cartes s'affichent simplement l'une sous l'autre. */
 import Photo from './Photo.astro';
+import FlechesCartes from './FlechesCartes.astro';
 import { t, vide } from '../lib/contenu.js';
 
 const s = (v) => String(v ?? '').trim();
@@ -32,6 +36,7 @@ const total = liste.length;
             <p class="md-compteur"><span data-md-actuel>01</span> <span class="md-sep">/</span> {deux(total)}</p>
             <span class="md-barre"><span class="md-barre-plein" data-md-barre></span></span>
           </div>
+          <FlechesCartes class="md-fleches" />
         </div>
 
         <ol class="md-scene" role="list">
@@ -61,16 +66,16 @@ const total = liste.length;
 )}
 
 <script>
+  import { navigationCartes } from '../scripts/navigation-cartes.js';
+
   const section = document.querySelector<HTMLElement>('[data-marraines]');
   const calme = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (section && !calme.matches) {
+  if (section) {
     const cartes = [...section.querySelectorAll<HTMLElement>('.md-carte')];
     const actuel = section.querySelector<HTMLElement>('[data-md-actuel]');
     const barre = section.querySelector<HTMLElement>('[data-md-barre]');
     const n = cartes.length;
     let actif = -1;
-    let attente = false;
-    section.classList.add('anime');
 
     const position = (k: number, i: number) => {
       if (k < i) return 'passe';
@@ -79,85 +84,124 @@ const total = liste.length;
       if (k === i + 2) return 's2';
       return 'loin';
     };
-
-    const maj = () => {
-      attente = false;
-      const haut = section.getBoundingClientRect().top;
-      const parcours = Math.max(1, section.offsetHeight - window.innerHeight);
-      const avance = Math.min(1, Math.max(0, -haut / parcours));
-      const i = Math.min(n - 1, Math.floor(avance * n));
-      if (barre) barre.style.transform = `scaleX(${avance})`;
+    const montrer = (i: number) => {
       if (i === actif) return;
       actif = i;
       cartes.forEach((c, k) => { c.dataset.pos = position(k, i); });
       if (actuel) actuel.textContent = String(i + 1).padStart(2, '0');
     };
-    const demande = () => { if (!attente) { attente = true; requestAnimationFrame(maj); } };
 
-    // Un geste vers le bas ou vers le haut (molette, flèche de la barre de défilement,
-    // clavier, doigt) fait passer exactement à la carte suivante ou précédente.
-    let enCours = false;
-    let finAuto = 0;
-    let yPrec = window.scrollY;
-    let dernierCran = 0;
-    let dernierPas = 0;
+    /* ---------- Tablette et téléphone : les cartes suivent le défilement ---------- */
+    let ctrlDefile: AbortController | null = null;
+    let molette: ((d: { deltaY: number; event: Event }) => boolean) | null = null;
 
-    const mesures = () => {
-      const r = section.getBoundingClientRect();
-      const haut = r.top + window.scrollY;
-      const parcours = Math.max(1, section.offsetHeight - window.innerHeight);
-      return { r, haut, parcours, epingle: r.top <= 2 && r.bottom >= window.innerHeight - 2 };
-    };
-    let finPas = 0;
-    const terminer = () => { enCours = false; yPrec = window.scrollY; finPas = performance.now(); window.clearTimeout(finAuto); };
-    const allerA = (y: number) => {
-      enCours = true;
-      window.clearTimeout(finAuto);
-      finAuto = window.setTimeout(terminer, 1000);
-      const lenis = (window as any).__lenis;
-      if (lenis) lenis.scrollTo(y, { duration: 0.8, easing: (t: number) => 1 - Math.pow(1 - t, 3), force: true, onComplete: () => window.setTimeout(terminer, 60) });
-      else window.scrollTo({ top: y, behavior: 'smooth' });
-    };
-    // Avance d'une carte dans la direction donnée, à partir de la position actuelle
-    const pas = (sens: number) => {
-      const { haut, parcours } = mesures();
-      const f = ((window.scrollY - haut) / parcours) * n - 0.5; // 0 = carte 1 bien centrée, 1 = carte 2...
-      const cible = sens > 0 ? Math.floor(f + 0.02) + 1 : Math.ceil(f - 0.02) - 1;
-      if (cible < 0) allerA(haut - window.innerHeight * 0.5);
-      else if (cible >= n) allerA(haut + parcours + window.innerHeight * 0.5);
-      else allerA(haut + ((cible + 0.5) / n) * parcours);
+    const demarrerDefile = () => {
+      if (calme.matches) return;
+      ctrlDefile = new AbortController();
+      const sig = { signal: ctrlDefile.signal };
+      section.classList.add('anime', 'defile');
+      actif = -1;
+      let attente = false;
+
+      const maj = () => {
+        attente = false;
+        const haut = section.getBoundingClientRect().top;
+        const parcours = Math.max(1, section.offsetHeight - window.innerHeight);
+        const avance = Math.min(1, Math.max(0, -haut / parcours));
+        const i = Math.min(n - 1, Math.floor(avance * n));
+        if (barre) barre.style.transform = `scaleX(${avance})`;
+        montrer(i);
+      };
+      const demande = () => { if (!attente) { attente = true; requestAnimationFrame(maj); } };
+
+      // Un geste vers le bas ou vers le haut (molette, flèche de la barre de défilement,
+      // clavier, doigt) fait passer exactement à la carte suivante ou précédente.
+      let enCours = false;
+      let finAuto = 0;
+      let yPrec = window.scrollY;
+      let dernierCran = 0;
+      let finPas = 0;
+
+      const mesures = () => {
+        const r = section.getBoundingClientRect();
+        const haut = r.top + window.scrollY;
+        const parcours = Math.max(1, section.offsetHeight - window.innerHeight);
+        return { r, haut, parcours, epingle: r.top <= 2 && r.bottom >= window.innerHeight - 2 };
+      };
+      const terminer = () => { enCours = false; yPrec = window.scrollY; finPas = performance.now(); window.clearTimeout(finAuto); };
+      const allerA = (y: number) => {
+        enCours = true;
+        window.clearTimeout(finAuto);
+        finAuto = window.setTimeout(terminer, 1000);
+        const lenis = (window as any).__lenis;
+        if (lenis) lenis.scrollTo(y, { duration: 0.8, easing: (t: number) => 1 - Math.pow(1 - t, 3), force: true, onComplete: () => window.setTimeout(terminer, 60) });
+        else window.scrollTo({ top: y, behavior: 'smooth' });
+      };
+      // Avance d'une carte dans la direction donnée, à partir de la position actuelle
+      const pas = (sens: number) => {
+        const { haut, parcours } = mesures();
+        const f = ((window.scrollY - haut) / parcours) * n - 0.5; // 0 = carte 1 bien centrée, 1 = carte 2...
+        const cible = sens > 0 ? Math.floor(f + 0.02) + 1 : Math.ceil(f - 0.02) - 1;
+        if (cible < 0) allerA(haut - window.innerHeight * 0.5);
+        else if (cible >= n) allerA(haut + parcours + window.innerHeight * 0.5);
+        else allerA(haut + ((cible + 0.5) / n) * parcours);
+      };
+
+      // Molette et pavé tactile : on empêche le défilement libre et on avance d'une carte par geste
+      const surMolette = (deltaY: number, event: Event) => {
+        if (!mesures().epingle || !deltaY) return true;
+        if (event.cancelable) event.preventDefault();
+        const maintenant = performance.now();
+        const nouveauGeste = maintenant - dernierCran > 180;
+        dernierCran = maintenant;
+        // Un seul passage par geste : tant que les petits mouvements s'enchaînent, on attend
+        if (enCours || !nouveauGeste) return false;
+        pas(Math.sign(deltaY));
+        return false;
+      };
+      molette = (d) => (d.event.type === 'wheel' ? surMolette(d.deltaY, d.event) : true);
+      (window as any).__molette = molette;
+      window.addEventListener('wheel', (e) => { if (!(window as any).__lenis) surMolette(e.deltaY, e); }, { ...sig, passive: false });
+
+      // Tout autre défilement (barre de défilement, clavier, doigt) : dès qu'on bouge, on va à la carte voisine
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        const dy = y - yPrec;
+        if (enCours) return;
+        yPrec = y;
+        if (Math.abs(dy) < 1 || !mesures().epingle) return;
+        const maintenant = performance.now();
+        if (maintenant - dernierCran < 250 || maintenant - finPas < 120) return; // déjà géré par la molette
+        pas(Math.sign(dy));
+      }, { ...sig, passive: true });
+      window.addEventListener('scroll', demande, { ...sig, passive: true });
+      window.addEventListener('resize', demande, sig);
+      maj();
     };
 
-    // Molette et pavé tactile : on empêche le défilement libre et on avance d'une carte par geste
-    const surMolette = (deltaY: number, event: Event) => {
-      if (!mesures().epingle || !deltaY) return true;
-      if (event.cancelable) event.preventDefault();
-      const maintenant = performance.now();
-      const nouveauGeste = maintenant - dernierCran > 180;
-      dernierCran = maintenant;
-      // Un seul passage par geste : tant que les petits mouvements s'enchaînent, on attend
-      if (enCours || !nouveauGeste) return false;
-      dernierPas = maintenant;
-      pas(Math.sign(deltaY));
-      return false;
+    const arreterDefile = () => {
+      ctrlDefile?.abort();
+      ctrlDefile = null;
+      if ((window as any).__molette === molette) (window as any).__molette = undefined;
+      molette = null;
+      section.classList.remove('anime', 'defile');
     };
-    (window as any).__molette = (d: { deltaY: number; event: Event }) => (d.event.type === 'wheel' ? surMolette(d.deltaY, d.event) : true);
-    window.addEventListener('wheel', (e) => { if (!(window as any).__lenis) surMolette(e.deltaY, e); }, { passive: false });
 
-    // Tout autre défilement (barre de défilement, clavier, doigt) : dès qu'on bouge, on va à la carte voisine
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY;
-      const dy = y - yPrec;
-      if (enCours) return;
-      yPrec = y;
-      if (Math.abs(dy) < 1 || !mesures().epingle) return;
-      const maintenant = performance.now();
-      if (maintenant - dernierCran < 250 || maintenant - finPas < 120) return; // déjà géré par la molette
-      pas(Math.sign(dy));
-    }, { passive: true });
-    window.addEventListener('scroll', demande, { passive: true });
-    window.addEventListener('resize', demande);
-    maj();
+    /* ---------- Ordinateur : flèches, clavier, souris, pavé tactile ---------- */
+    navigationCartes(section, {
+      nombre: () => n,
+      afficher: (i: number) => {
+        montrer(i);
+        if (barre) barre.style.transform = `scaleX(${(i + 1) / n})`;
+      },
+      positionDe: (el: Element) => {
+        const c = el.closest<HTMLElement>('.md-carte');
+        return c ? cartes.indexOf(c) : -1;
+      },
+      depart: () => Math.max(0, actif),
+      activer: () => { arreterDefile(); section.classList.add('anime'); },
+      desactiver: () => { arreterDefile(); demarrerDefile(); },
+    });
   }
 </script>
 
@@ -191,9 +235,9 @@ const total = liste.length;
   .md-nom { font-family: var(--serif); font-weight: 450; font-variation-settings: 'opsz' 48; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem); line-height: 1.15; color: var(--beige-clair); margin-bottom: 0.45rem; }
   .md-texte { font-size: 0.98rem; line-height: 1.5; color: rgba(251, 248, 241, 0.9); }
 
-  /* Version animée : la section reste fixée et les cartes défilent */
-  .md.anime { height: calc(var(--n) * 45svh + 100svh); }
-  .md.anime .md-collant { position: sticky; top: 0; height: 100svh; padding: 0; display: flex; align-items: center; }
+  /* Version animée, tablette et téléphone : la section reste fixée et les cartes défilent */
+  .md.anime.defile { height: calc(var(--n) * 45svh + 100svh); }
+  .md.anime.defile .md-collant { position: sticky; top: 0; height: 100svh; padding: 0; display: flex; align-items: center; }
   .md.anime .md-grille { width: 100%; align-items: center; }
   .md.anime .md-progression { display: grid; gap: 0.75rem; margin-top: clamp(2rem, 5vh, 3.5rem); max-width: 16rem; }
   .md-compteur { font-family: var(--serif); font-weight: 300; font-variation-settings: 'opsz' 72; font-size: 1.5rem; letter-spacing: 0.04em; color: var(--beige); font-variant-numeric: lining-nums tabular-nums; }
@@ -215,12 +259,21 @@ const total = liste.length;
   .md.anime .md-legende > * { transition: opacity 0.7s ease 0.25s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s; }
   .md.anime .md-carte:not([data-pos='actif']) .md-legende > * { opacity: 0; transform: translateY(14px); transition-delay: 0s; }
 
+  /* Version ordinateur : hauteur normale, cartes changées avec les flèches */
+  .md-fleches { margin-top: 1.5rem; }
+  .md:global(.fleches-actif) .md-scene { cursor: grab; }
+  .md:global(.fleches-actif.fleches-glisse) .md-scene { cursor: grabbing; user-select: none; }
+  .md:global(.fleches-actif) .md-carte[data-pos='s1'],
+  .md:global(.fleches-actif) .md-carte[data-pos='s2'] { cursor: pointer; }
+  .md:global(.fleches-actif) .md-carte[data-pos='loin'] { pointer-events: none; }
+  .md:global(.fleches-actif) .md-carte { transition-duration: 0.6s, 0.6s, 0.6s; }
+
   @media (min-width: 900px) {
     .md-grille { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
     .md:not(.anime) .md-grille { grid-template-columns: 1fr; }
   }
   @media (max-width: 899px) {
-    .md.anime .md-collant { align-items: flex-start; padding-top: clamp(5.5rem, 14svh, 7rem); }
+    .md.anime.defile .md-collant { align-items: flex-start; padding-top: clamp(5.5rem, 14svh, 7rem); }
     .md.anime .md-grille { gap: 1.25rem; }
     .md.anime .md-titre { font-size: clamp(2.2rem, 1.4rem + 4vw, 3.4rem); max-width: 14ch; }
     .md.anime .md-pastille { margin-top: 0.85rem; }

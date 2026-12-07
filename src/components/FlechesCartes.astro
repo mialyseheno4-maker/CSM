@@ -1,0 +1,38 @@
+---
+/* Flèches « précédente / suivante » des sections à cartes (ordinateur seulement).
+   Utilisées par « Nos marraines et parrains » et par « Nouveau centre ».
+   Cachées sur tablette et téléphone : elles n'apparaissent que lorsque le
+   script ajoute la classe « fleches-actif » à la section (voir
+   src/scripts/navigation-cartes.js). */
+import { t } from '../lib/contenu.js';
+const s = (v: unknown) => String(v ?? '').trim();
+interface Props { class?: string }
+const { class: classe = '' } = Astro.props;
+---
+<div class:list={['fc', classe]} data-fc>
+  <button type="button" class="fc-bouton" data-fc-prec aria-label={s(t.site.cartes_precedente)}>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>
+  </button>
+  <button type="button" class="fc-bouton" data-fc-suiv aria-label={s(t.site.cartes_suivante)}>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg>
+  </button>
+  <p class="visuellement-cache" aria-live="polite" aria-atomic="true" data-fc-annonce data-modele={s(t.site.cartes_annonce)}></p>
+</div>
+
+<style>
+  .fc { display: none; }
+  @media (min-width: 1025px) and (pointer: fine) {
+    :global(.fleches-actif) .fc { display: flex; align-items: center; gap: 0.75rem; }
+  }
+  .fc-bouton {
+    display: grid; place-items: center; width: 3.25rem; height: 3.25rem; padding: 0;
+    border: 1px solid var(--beige); border-radius: 50%; background: rgba(20, 51, 38, 0.55);
+    color: var(--beige); cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+  }
+  .fc-bouton svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .fc-bouton:hover:not(:disabled) { background: var(--soleil); border-color: var(--soleil); color: var(--vert-nuit); }
+  .fc-bouton:focus-visible { outline: 2px solid var(--soleil); outline-offset: 3px; }
+  .fc-bouton:disabled { opacity: 0.35; cursor: default; }
+  @media (prefers-reduced-motion: reduce) { .fc-bouton { transition: none; } }
+</style>

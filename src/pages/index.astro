@@ -7,6 +7,7 @@ import Photo from '../components/Photo.astro';
 import Badge from '../components/Badge.astro';
 import Chiffres from '../components/Chiffres.astro';
 import Temoignages from '../components/Temoignages.astro';
+import FlechesCartes from '../components/FlechesCartes.astro';
 import { t, paras, articles, oui, accent, photo } from '../lib/contenu.js';
 
 const a = t.accueil;
@@ -213,7 +214,7 @@ const ruban2 = ['fete-enfants.jpg', 'educatrice-boulier.jpg', 'ergotherapie.jpg'
   </section>
 
   <!-- 6. Le nouveau centre d'Ambohidrano -->
-  <section class="section fond-vert nouveau-centre" data-horizontal>
+  <section class="section fond-vert nouveau-centre" data-nc>
     <div class="conteneur nc-entete">
       <div>
         <p class="surtitre apparition">{a.nouveau_centre.surtitre}</p>
@@ -239,7 +240,57 @@ const ruban2 = ['fete-enfants.jpg', 'educatrice-boulier.jpg', 'ergotherapie.jpg'
         ))}
       </ul>
     </div>
+    <div class="conteneur nc-navigation"><FlechesCartes /></div>
   </section>
+  <script>
+    /* Nouveau centre, sur ordinateur : la rangée de cartes avance ou recule
+       d'une carte avec les flèches (voir src/scripts/navigation-cartes.js).
+       Sur tablette et téléphone, on fait défiler les cartes du doigt, comme avant. */
+    import { navigationCartes } from '../scripts/navigation-cartes.js';
+    const zone = document.querySelector<HTMLElement>('[data-nc]');
+    const defilement = zone?.querySelector<HTMLElement>('.nc-defilement');
+    const piste = zone?.querySelector<HTMLElement>('.nc-piste');
+    if (zone && defilement && piste) {
+      const cartes = [...piste.querySelectorAll<HTMLElement>('.nc-carte')];
+      // Positions possibles : chaque carte alignée à gauche, sans dépasser la fin de la rangée
+      const etapes = () => {
+        const max = Math.max(0, piste.scrollWidth - zone.clientWidth);
+        const depart = cartes[0].offsetLeft;
+        const liste: number[] = [];
+        cartes.forEach((c) => {
+          const v = Math.min(c.offsetLeft - depart, max);
+          if (!liste.some((x) => Math.abs(x - v) < 2)) liste.push(v);
+        });
+        return liste;
+      };
+      const plusProche = (v: number) => {
+        const e = etapes();
+        let k = 0;
+        e.forEach((x, j) => { if (Math.abs(x - v) < Math.abs(e[k] - v)) k = j; });
+        return k;
+      };
+      navigationCartes(zone, {
+        nombre: () => etapes().length,
+        afficher: (i: number) => { piste.style.transform = `translate3d(${-etapes()[i]}px, 0, 0)`; },
+        carte: (i: number) => {
+          const v = etapes()[i];
+          const k = cartes.findIndex((c) => c.offsetLeft - cartes[0].offsetLeft >= v - 2);
+          return Math.max(0, k);
+        },
+        total: () => cartes.length,
+        positionDe: (el: Element) => {
+          const c = el.closest<HTMLElement>('.nc-carte');
+          if (!c) return -1;
+          const r = c.getBoundingClientRect();
+          const z = zone.getBoundingClientRect();
+          if (r.left >= z.left - 1 && r.right <= z.right + 1) return -1; // déjà entièrement visible
+          return plusProche(c.offsetLeft - cartes[0].offsetLeft);
+        },
+        activer: () => { defilement.scrollLeft = 0; },
+        desactiver: () => { piste.style.transform = ''; },
+      });
+    }
+  </script>
 
   <!-- 7. Notre histoire en quelques dates -->
   <section class="section histoire">
@@ -568,8 +619,18 @@ const ruban2 = ['fete-enfants.jpg', 'educatrice-boulier.jpg', 'ergotherapie.jpg'
   .nc-vif { background: var(--vert-vif); border-color: transparent; }
   .nc-vif .nc-texte { color: #fff; }
   @media (min-width: 1024px) {
-    .nouveau-centre:global(.horizontal-actif) .nc-defilement { overflow: visible; }
     .nc-carte { width: 23rem; min-height: 31rem; }
+  }
+  /* Ordinateur : la rangée avance avec les flèches, la page défile normalement */
+  .nc-navigation { display: none; }
+  @media (min-width: 1025px) and (pointer: fine) {
+    .nouveau-centre:global(.fleches-actif) .nc-defilement { overflow: visible; }
+    .nouveau-centre:global(.fleches-actif) .nc-piste { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); cursor: grab; }
+    .nouveau-centre:global(.fleches-actif.fleches-glisse) .nc-piste { cursor: grabbing; user-select: none; }
+    .nouveau-centre:global(.fleches-actif) .nc-navigation { display: flex; justify-content: flex-end; margin-top: clamp(1.75rem, 3vw, 2.5rem); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nc-piste { transition: none !important; }
   }
 
   /* 7. Frise */

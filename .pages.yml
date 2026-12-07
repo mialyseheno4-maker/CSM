@@ -122,6 +122,16 @@ content:
     - name: sigle
       label: Sigle
       type: string
+    - name: cartes_precedente
+      label: 'Flèches des cartes : bouton précédent (lu par les lecteurs d’écran)'
+      type: string
+    - name: cartes_suivante
+      label: 'Flèches des cartes : bouton suivant (lu par les lecteurs d’écran)'
+      type: string
+    - name: cartes_annonce
+      label: 'Flèches des cartes : annonce du changement de carte'
+      type: string
+      description: '{n} est remplacé par le numéro de la carte et {total} par le nombre de cartes.'
   - name: textes-menu
     label: Menu
     type: file

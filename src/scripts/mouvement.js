@@ -324,7 +324,7 @@ function lancer() {
     });
   }
   // Sur téléphone : les cartes pivotent doucement en entrant dans l'écran
-  gsap.matchMedia().add('(max-width: 1023px), (pointer: coarse)', () => {
+  gsap.matchMedia().add('not all and (min-width: 1025px) and (pointer: fine)', () => {
     const cartes = gsap.utils.toArray('[data-tilt]').filter((c) => c.closest('.nc-defilement'));
     if (!cartes.length) return;
     gsap.set(cartes, { transformPerspective: 1000 });
@@ -342,25 +342,8 @@ function lancer() {
     return () => piste?.removeEventListener('scroll', maj);
   });
 
-  // Défilement horizontal des cartes (ordinateur)
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 1024px) and (pointer: fine)', () => {
-    document.querySelectorAll('[data-horizontal]').forEach((zone) => {
-      const piste = zone.querySelector('[data-piste]');
-      if (!piste) return;
-      zone.classList.add('horizontal-actif');
-      const distance = () => Math.max(0, piste.scrollWidth - zone.clientWidth);
-      gsap.to(piste, {
-        x: () => -distance(), ease: 'none',
-        scrollTrigger: {
-          trigger: zone,
-          start: () => (zone.offsetHeight > window.innerHeight ? 'bottom bottom' : 'center center'),
-          end: () => `+=${distance()}`, pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1,
-        },
-      });
-      return () => zone.classList.remove('horizontal-actif');
-    });
-  });
+  // Sur ordinateur, les cartes du nouveau centre changent avec des flèches
+  // (voir src/scripts/navigation-cartes.js) : la page n'est plus bloquée.
 
   window.addEventListener('load', () => ScrollTrigger.refresh());
 }

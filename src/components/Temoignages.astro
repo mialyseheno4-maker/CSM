@@ -140,7 +140,8 @@ const n = liste.length;
     document.addEventListener('visibilitychange', relancer);
     calme.addEventListener?.('change', relancer);
     window.addEventListener('resize', hauteur);
-    if ('ResizeObserver' in window) new ResizeObserver(hauteur).observe(diapos[0].parentElement as Element);
+    // La hauteur suit celle du témoignage affiché, même si son texte se met en page après coup
+    if ('ResizeObserver' in window) { const ro = new ResizeObserver(hauteur); diapos.forEach((d) => ro.observe(d)); }
     document.fonts?.ready.then(hauteur);
     montrer(0);
   });
