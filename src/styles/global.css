@@ -59,7 +59,7 @@
   --soleil: #f2b33d;
   --soleil-doux: #fbe3a6;
   --terre: #b5532f;
-  --or-bruni: #b5532f;
+  --or-bruni: #9a4526; /* petits titres : contraste suffisant sur les fonds beiges */
   --texte: #1e2b25;
 
   --serif: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
