@@ -971,6 +971,22 @@ content:
     - name: bouton
       label: Bouton
       type: string
+  - name: textes-confirmation
+    label: Page de confirmation (après l’envoi d’un message)
+    type: file
+    path: contenu/textes/confirmation.yaml
+    operations: false
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: texte
+      label: Texte
+      type: text
+      description: Une ligne vide = un nouveau paragraphe.
+    - name: bouton
+      label: Bouton
+      type: string
 settings:
   content:
     merge: true

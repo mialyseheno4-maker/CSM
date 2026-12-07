@@ -44,7 +44,7 @@ function nettoyage() {
         const lister = (d, chemin) => {
           for (const nom of readdirSync(d)) {
             const p = join(d, nom);
-            if (statSync(p).isDirectory()) { if (nom !== 'fichiers' && nom !== 'videos') lister(p, `${chemin}${nom}/`); }
+            if (statSync(p).isDirectory()) { if (nom !== 'fichiers' && nom !== 'videos' && nom !== 'merci') lister(p, `${chemin}${nom}/`); }
             else if (nom === 'index.html') pages.push(chemin);
           }
         };

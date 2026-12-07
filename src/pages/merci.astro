@@ -1,0 +1,21 @@
+---
+/* Page affichée après l'envoi d'un formulaire (Contact ou Nous soutenir). */
+import Base from '../layouts/Base.astro';
+import BandeauPage from '../components/BandeauPage.astro';
+import { t, paras } from '../lib/contenu.js';
+const s = (v) => String(v ?? '').trim();
+const c = t.confirmation ?? {};
+---
+<Base titre={s(c.titre)} description={s(c.texte) || s(c.titre)} enteteClair cacher>
+  <BandeauPage titre={s(c.titre)} photo="jeu-cercle-1.jpg" />
+  <section class="section">
+    <div class="conteneur">
+      {paras(c.texte).map((p) => <p class="merci-texte">{p}</p>)}
+      <a href="/" class="btn btn-soleil" data-magnetique>{s(c.bouton)}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .merci-texte { font-family: var(--serif); font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.9rem); line-height: 1.35; color: var(--vert); max-width: 34ch; margin-bottom: 2rem; }
+</style>

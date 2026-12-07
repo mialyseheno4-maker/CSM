@@ -10,8 +10,9 @@ interface Props {
   enteteClair?: boolean;
   entetePilules?: boolean;
   image?: string;
+  cacher?: boolean; // page absente des moteurs de recherche
 }
-const { titre, description, enteteClair = false, entetePilules = false, image = '/partage.jpg' } = Astro.props;
+const { titre, description, enteteClair = false, entetePilules = false, image = '/partage.jpg', cacher = false } = Astro.props;
 const nom = t.site.nom.trim();
 const titreComplet = titre ? `${titre} - ${nom}` : `${nom} - ${t.accueil.bandeau.mention.trim()}`;
 const canonique = new URL(Astro.url.pathname, Astro.site);
@@ -37,6 +38,7 @@ const organisation = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{titreComplet}</title>
     <meta name="description" content={description} />
+    {cacher && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonique} />
     <meta name="theme-color" content="#1F4A38" />
     <link rel="icon" type="image/png" href="/favicon.png" />

@@ -1,0 +1,9 @@
+# Textes : Page de confirmation (affichée après l’envoi d’un formulaire)
+# Modifiables dans l’espace d’édition (voir MODE-D-EMPLOI.md).
+
+titre: |-
+  Message envoyé
+texte: |-
+  Merci, votre message a bien été reçu.
+bouton: |-
+  Retour à l’accueil

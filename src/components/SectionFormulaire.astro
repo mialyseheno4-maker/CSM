@@ -37,7 +37,7 @@ const k = `f-${nom}`;
       )}
     </div>
 
-    <form class="sf-formulaire apparition" name={nom} method="POST" data-netlify="true" netlify-honeypot="champ-robot">
+    <form class="sf-formulaire apparition" name={nom} method="POST" action="/merci/" data-netlify="true" netlify-honeypot="champ-robot">
       <input type="hidden" name="form-name" value={nom} />
       <p class="sf-piege" aria-hidden="true">
         <label>Ne pas remplir <input name="champ-robot" tabindex="-1" autocomplete="off" /></label>
