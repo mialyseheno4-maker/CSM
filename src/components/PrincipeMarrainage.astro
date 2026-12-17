@@ -1,0 +1,116 @@
+---
+/* « Le principe du marrainage » : questions et réponses en cartes posées sur
+   une photo du centre d'Ambohidrano. Les cartes défilent sur le côté avec les
+   deux flèches (ou en faisant glisser le doigt) : jamais avec le défilement
+   de la page. Textes repris de l'ancien site, dans contenu/textes/marraines.yaml. */
+import Photo from './Photo.astro';
+import { t, paras } from '../lib/contenu.js';
+
+const s = (v) => String(v ?? '').trim();
+const pr = t.marraines.principe || {};
+const questions = (pr.questions || []).filter((q) => s(q.question));
+// Une réponse est découpée en paragraphes ; après un paragraphe qui finit par « : »,
+// les paragraphes suivants s'affichent en liste.
+const blocs = (texte) => {
+  const out = [];
+  let liste = null;
+  for (const p of paras(texte)) {
+    if (liste) liste.push(p);
+    else out.push({ p });
+    if (!liste && /:\s*$/.test(p)) { liste = []; out.push({ liste }); }
+  }
+  return out;
+};
+---
+{questions.length > 0 && (
+  <section class="pm" aria-labelledby="pm-titre" data-principe>
+    <div class="pm-fond" aria-hidden="true">
+      <Photo nom="centre-ambohidrano.jpg" alt="" sizes="100vw" widths={[800, 1280, 1920]} qualite={56} />
+    </div>
+    <div class="pm-voile" aria-hidden="true"></div>
+
+    <div class="conteneur pm-contenu">
+      <div class="pm-entete">
+        <h2 id="pm-titre" class="titre-xl pm-titre" data-lignes>{s(pr.titre)}</h2>
+        <div class="pm-fleches">
+          <button type="button" class="pm-bouton" data-pm-prec aria-label={s(pr.precedente)} disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>
+          </button>
+          <button type="button" class="pm-bouton" data-pm-suiv aria-label={s(pr.suivante)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <ol class="pm-piste" role="list" tabindex="0" aria-label={s(pr.titre)} data-pm-piste>
+        {questions.map((q) => (
+          <li class="pm-carte">
+            <h3 class="pm-question">{s(q.question)}</h3>
+            <div class="pm-reponse">
+              {blocs(q.reponse).map((b) => (b.liste ? <ul>{b.liste.map((x) => <li>{x}</li>)}</ul> : <p>{b.p}</p>))}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}
+
+<script>
+  const zone = document.querySelector<HTMLElement>('[data-principe]');
+  if (zone) {
+    const piste = zone.querySelector<HTMLElement>('[data-pm-piste]')!;
+    const prec = zone.querySelector<HTMLButtonElement>('[data-pm-prec]')!;
+    const suiv = zone.querySelector<HTMLButtonElement>('[data-pm-suiv]')!;
+    const calme = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Largeur d'un pas : une carte et l'espace qui la suit
+    const pas = () => {
+      const c = piste.querySelectorAll<HTMLElement>('.pm-carte');
+      return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : piste.clientWidth;
+    };
+    const maj = () => {
+      const max = piste.scrollWidth - piste.clientWidth;
+      prec.disabled = piste.scrollLeft <= 2;
+      suiv.disabled = piste.scrollLeft >= max - 2;
+      zone.classList.toggle('pm-tout-visible', max <= 2);
+    };
+    const aller = (sens: number) => piste.scrollBy({ left: sens * pas(), behavior: calme.matches ? 'auto' : 'smooth' });
+    prec.addEventListener('click', () => aller(-1));
+    suiv.addEventListener('click', () => aller(1));
+    piste.addEventListener('scroll', maj, { passive: true });
+    window.addEventListener('resize', maj);
+    maj();
+  }
+</script>
+
+<style>
+  .pm { position: relative; isolation: isolate; overflow: hidden; background: var(--vert-nuit); color: var(--beige-clair); padding-block: clamp(5rem, 10vw, 8.5rem); }
+  .pm-fond { position: absolute; inset: 0; z-index: -2; }
+  .pm-fond :global(picture), .pm-fond :global(img) { display: block; width: 100%; height: 100%; }
+  .pm-fond :global(img) { object-fit: cover; }
+  /* Voile sombre : les textes restent bien lisibles sur la photo */
+  .pm-voile { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(15, 42, 31, 0.86) 0%, rgba(15, 42, 31, 0.8) 50%, rgba(15, 42, 31, 0.9) 100%); }
+
+  .pm-entete { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 2rem; margin-bottom: clamp(2.25rem, 4vw, 3.25rem); }
+  .pm-titre { color: var(--beige-clair); max-width: 16ch; }
+  .pm-fleches { display: flex; gap: 0.75rem; }
+  .pm-tout-visible .pm-fleches { visibility: hidden; }
+  .pm-bouton { display: inline-flex; align-items: center; justify-content: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; border: 1px solid var(--beige); background: rgba(20, 51, 38, 0.55); color: var(--beige); cursor: pointer; transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease), color 0.35s var(--ease), opacity 0.35s var(--ease); }
+  .pm-bouton svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .pm-bouton:hover:not(:disabled) { background: var(--soleil); border-color: var(--soleil); color: var(--vert-nuit); }
+  .pm-bouton:focus-visible { outline: 2px solid var(--soleil); outline-offset: 3px; }
+  .pm-bouton:disabled { opacity: 0.35; cursor: default; }
+
+  .pm-piste { list-style: none; padding: 0; margin: 0; display: grid; grid-auto-flow: column; grid-auto-columns: min(86%, 22rem); gap: clamp(1rem, 2vw, 1.5rem); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .pm-piste::-webkit-scrollbar { display: none; }
+  .pm-piste:focus-visible { outline: 2px solid var(--soleil); outline-offset: 6px; border-radius: 4px; }
+  @media (min-width: 700px) { .pm-piste { grid-auto-columns: calc((100% - clamp(1rem, 2vw, 1.5rem)) / 2); } }
+  @media (min-width: 1100px) { .pm-piste { grid-auto-columns: calc((100% - 2 * clamp(1rem, 2vw, 1.5rem)) / 3); } }
+
+  .pm-carte { scroll-snap-align: start; display: flex; flex-direction: column; gap: 1.5rem; padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 2.5vw, 2.25rem); border: 1px solid rgba(235, 220, 178, 0.6); background: rgba(15, 42, 31, 0.35); }
+  .pm-question { font-family: var(--serif); font-weight: 430; font-variation-settings: 'opsz' 48; font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem); line-height: 1.2; color: var(--soleil); text-align: center; text-wrap: balance; padding-bottom: 1.25rem; border-bottom: 1px solid rgba(235, 220, 178, 0.3); }
+  .pm-reponse { display: grid; gap: 0.9rem; font-size: 1rem; line-height: 1.65; color: rgba(251, 248, 241, 0.94); }
+  .pm-reponse ul { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+  .pm-reponse li { position: relative; padding-left: 1.25rem; }
+  .pm-reponse li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 0.4rem; height: 1px; background: var(--soleil); }
+</style>

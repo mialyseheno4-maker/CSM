@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import embleme from '../assets/photos/logo-embleme.png';
+import logo from '../assets/photos/logo.png';
 import { navigation } from '../lib/navigation.js';
 import { t } from '../lib/contenu.js';
 interface Props { clair?: boolean; pilules?: boolean; }
@@ -13,8 +13,7 @@ const bouton = navigation.find((n) => n.bouton);
 <header class:list={['entete', { 'entete-clair': clair, 'entete-pilules': pilules }]} data-entete>
   <div class="entete-barre conteneur">
     <a href="/" class="marque" aria-label={`${t.site.nom.trim()}, retour à l’accueil`}>
-      <Image src={embleme} alt="" width={128} height={88} class="marque-embleme" loading="eager" />
-      <span class="marque-nom">{t.site.nom.trim()}</span>
+      <Image src={logo} alt="" width={240} height={179} densities={[1, 2]} class="marque-logo" loading="eager" />
     </a>
 
     <nav class="nav-bureau" aria-label="Navigation principale">
@@ -100,19 +99,24 @@ const bouton = navigation.find((n) => n.bouton);
   }
   .defile .entete-barre { height: 4.5rem; }
 
-  .marque { display: inline-flex; align-items: center; gap: 0.8rem; text-decoration: none; position: relative; z-index: 2; }
-  .marque-embleme { width: 4.6rem; height: auto; transition: width 0.5s var(--ease); }
-  .defile .marque-embleme { width: 3.6rem; }
-  .marque-nom {
-    font-family: var(--serif);
-    font-variation-settings: 'opsz' 36;
-    font-size: 1.3rem;
-    line-height: 1.1;
-    font-weight: 450;
-    letter-spacing: -0.005em;
-    max-width: 11rem;
+  /* Logo original du CSM (soleil, lettres et nom dessous), posé sur une étiquette claire qui descend du haut de l'écran */
+  .marque {
+    align-self: flex-start;
+    display: inline-flex;
+    position: relative;
+    z-index: 2;
+    padding: 0.55rem 0.7rem 0.65rem;
+    background: var(--beige-clair);
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 10px 24px -16px rgba(20, 51, 38, 0.45);
+    text-decoration: none;
+    transition: padding 0.5s var(--ease);
   }
-  @media (max-width: 480px) { .marque-embleme { width: 3.9rem; } .marque-nom { font-size: 1.15rem; } }
+  .marque-logo { display: block; width: 7.5rem; height: auto; transition: width 0.5s var(--ease); }
+  .defile .marque { padding: 0.4rem 0.55rem 0.45rem; }
+  .defile .marque-logo { width: 5.4rem; }
+  .marque:focus-visible { outline: 3px solid var(--soleil); outline-offset: 3px; }
+  @media (max-width: 480px) { .marque-logo { width: 6rem; } .defile .marque-logo { width: 4.8rem; } }
 
   .nav-bureau { display: none; align-items: center; gap: 1.75rem; }
   .nav-bureau > ul { display: flex; align-items: center; gap: clamp(1rem, 1.6vw, 1.8rem); list-style: none; padding: 0; }
@@ -186,7 +190,7 @@ const bouton = navigation.find((n) => n.bouton);
   :global(.menu-ouvert) .bouton-menu-traits span:first-child { top: calc(50% - 0.75px); transform: rotate(45deg); }
   :global(.menu-ouvert) .bouton-menu-traits span:last-child { top: calc(50% - 0.75px); transform: rotate(-45deg); }
 
-  /* Variante « pilules » (page Actualités) : liens en petites capsules au filet doré tant que la page n'a pas défilé */
+  /* Variante « pilules » (facultative) : liens en petites capsules au filet doré tant que la page n'a pas défilé */
   .entete-pilules:not(.defile) .nav-bureau > ul { gap: 0.5rem; }
   .entete-pilules:not(.defile) .nav-lien { padding: 0.5rem 1rem; border: 1px solid rgba(217, 185, 122, 0.45); border-radius: 999px; transition: background-color 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease); }
   .entete-pilules:not(.defile) .nav-lien::after { display: none; }

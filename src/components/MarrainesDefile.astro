@@ -11,7 +11,7 @@ import FlechesCartes from './FlechesCartes.astro';
 import { t, vide } from '../lib/contenu.js';
 
 const s = (v) => String(v ?? '').trim();
-const p = t.partenaires;
+const p = t.marraines;
 const deux = (n) => String(n).padStart(2, '0');
 
 // Ordre chronologique, de la première marraine ou du premier parrain jusqu'à la plus récente
@@ -54,7 +54,6 @@ const total = liste.length;
                   <p class="md-annee">{s(x.annee)}</p>
                   <h3 class="md-nom">{s(x.nom)}</h3>
                   {s(x.fonction) && <p class="md-fonction">{s(x.fonction)}</p>}
-                  {s(x.texte) && <p class="md-texte">{s(x.texte)}</p>}
                 </div>
               </div>
             </li>

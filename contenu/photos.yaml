@@ -6,648 +6,723 @@
 #  - description : le texte lu par les lecteurs d'écran (personnes
 #    aveugles ou malvoyantes) et affiché si la photo ne charge pas
 #  - legende : le texte affiché sous la photo agrandie dans la galerie
-#  - categorie : la catégorie de la galerie (laisser vide pour ne pas
-#    afficher la photo dans la galerie)
+#  - galerie : true pour montrer la photo dans la galerie (onglet Photos),
+#    false sinon. Dans la galerie, les photos s'affichent dans l'ordre
+#    de cette liste : les plus récentes en premier.
 # =====================================================================
 
 photos:
-  - fichier: /photos/centre-ambohidrano.jpg
-    description: Les bâtiments de plain-pied du nouveau centre d’Ambohidrano, autour d’une cour avec pelouse, allées et kiosque au toit de chaume, sous un ciel bleu
-    legende: Le nouveau centre d’Ambohidrano
-    categorie: Le nouveau centre
-
-  - fichier: /photos/activite-plein-air.jpg
-    description: Enfants, jeunes et éducatrices réunis en cercle pour une activité dans la cour du nouveau centre, devant les bâtiments en brique
-    legende: Activité de groupe en plein air à Ambohidrano
-    categorie: Le nouveau centre
+  - fichier: /photos/ceremonie-groupe.jpg
+    description: Les invités, l’équipe, les enfants et les jeunes réunis devant le centre d’Ambohidrano le jour de la cérémonie
+    legende: Le jour de la cérémonie au centre d’Ambohidrano
+    galerie: true
 
   - fichier: /photos/inauguration-ruban.jpg
     description: La fondatrice Fela Razafinjato, appuyée sur ses béquilles, coupe le ruban aux couleurs de Madagascar entourée des invités lors de l’inauguration
-    legende: Inauguration du nouveau centre, le 28 octobre 2026
-    categorie: Événements
-
-  - fichier: /photos/ceremonie-groupe.jpg
-    description: Les invités, l’équipe, les enfants et les jeunes réunis devant le nouveau centre le jour de la cérémonie
-    legende: Le jour de la cérémonie au nouveau centre
-    categorie: Événements
-
-  - fichier: /photos/fondatrice.jpg
-    description: Portrait en noir et blanc de Fela Razafinjato riant aux éclats avec un enfant assis sur ses genoux
-    legende: Fela Razafinjato, Directrice fondatrice
-    categorie:
-
-  - fichier: /photos/kine-seance.jpg
-    description: Un kinésithérapeute accroupi tient les mains d’un jeune en fauteuil roulant pendant une séance de rééducation
-    legende: Séance de kinésithérapie
-    categorie: Kinésithérapie
-
-  - fichier: /photos/kine-exercice.jpg
-    description: Un kinésithérapeute accompagne un jeune dans un exercice d’étirement du bras
-    legende: Exercice de rééducation au centre
-    categorie: Kinésithérapie
-
-  - fichier: /photos/kine-marche.jpg
-    description: Une jeune fille marche avec ses béquilles, guidée par la main d’un kinésithérapeute
-    legende: Kinésithérapie, apprendre à marcher
-    categorie: Kinésithérapie
-
-  - fichier: /photos/echange-classe.jpg
-    description: Deux jeunes assis côte à côte à une table de la salle de classe, face à un membre de l’équipe
-    legende: Moment d’échange en salle de classe
-    categorie: Apprentissage
-
-  - fichier: /photos/accompagnement-ecriture.jpg
-    description: Une éducatrice suit attentivement un jeune homme qui écrit à la table verte de la salle de classe
-    legende: Accompagnement à l’écriture
-    categorie: Apprentissage
-
-  - fichier: /photos/apprentissage-individualise.jpg
-    description: Une éducatrice guide une jeune fille qui place des pièces de couleur sur un plateau, devant une carte de Madagascar
-    legende: Apprentissage individualisé
-    categorie: Apprentissage
-
-  - fichier: /photos/apprentissage-educatrice.jpg
-    description: Une éducatrice en blouse blanche prépare des jeux de construction avec un garçon, dans une salle décorée de chiffres colorés
-    legende: Apprentissage avec une éducatrice
-    categorie: Apprentissage
-
-  - fichier: /photos/accompagnement-individualise.jpg
-    description: Un garçon souriant travaille à une table de jeux éducatifs aux côtés d’une éducatrice
-    legende: Un accompagnement individualisé
-    categorie: Apprentissage
-
-  - fichier: /photos/educatrice-boulier.jpg
-    description: Une éducatrice debout accompagne une jeune fille qui compte avec des jetons, à côté d’un boulier
-    legende: Apprendre à compter
-    categorie: Apprentissage
-
-  - fichier: /photos/sourire-classe.jpg
-    description: Un garçon rit aux éclats, assis à une table jaune et bleue couverte de jouets éducatifs
-    legende: Un grand sourire en salle de classe
-    categorie: Apprentissage
-
-  - fichier: /photos/activite-groupe.jpg
-    description: Une éducatrice et deux jeunes filles réalisent ensemble une activité sur une table orange, devant une carte de Madagascar
-    legende: Activité en groupe
-    categorie: Apprentissage
-
-  - fichier: /photos/activite-jeux.jpg
-    description: Une éducatrice souriante anime une activité de manipulation avec des enfants autour d’une table couverte d’objets colorés
-    legende: Activité avec des jeux éducatifs
-    categorie: Apprentissage
-
-  - fichier: /photos/moment-echange.jpg
-    description: Un membre de l’équipe en blouse blanche, assis à son bureau, échange avec deux personnes
-    legende: Un moment d’échange avec l’équipe
-    categorie: Vie du Centre
-
-  - fichier: /photos/echange-famille.jpg
-    description: Des membres de l’équipe et des familles échangent autour d’une table avec une jeune fille en pull jaune
-    legende: Un temps d’échange au centre
-    categorie: Vie du Centre
-
-  - fichier: /photos/ergotherapie.jpg
-    description: Un garçon souriant avance entre deux barres parallèles, guidé par les mains d’un thérapeute en blouse blanche
-    legende: Ergothérapie au nouveau centre
-    categorie: Le nouveau centre
-
-  - fichier: /photos/infirmerie.jpg
-    description: Un soignant en blouse blanche examine un garçon allongé, la tête posée contre une femme assise qui le rassure
-    legende: L’infirmerie et le suivi médical
-    categorie: Le nouveau centre
-
-  - fichier: /photos/agriculture.jpg
-    description: Des parcelles de terre rouge labourées en sillons le long du mur d’enceinte, devant les bâtiments du nouveau centre
-    legende: Les parcelles agricoles du nouveau centre
-    categorie: Le nouveau centre
-
-  - fichier: /photos/elevage.jpg
-    description: Des cages d’élevage de poules en métal installées sous une charpente en bois
-    legende: L’élevage de poules du nouveau centre
-    categorie: Le nouveau centre
-
-  # --- Photos reprises de l'ancien site ---
-  - fichier: /photos/atelier-couture.jpg
-    description: Une jeune femme coud à la machine dans l’atelier-boutique, devant des vêtements suspendus
-    legende: L’atelier-boutique de couture
-    categorie: Formation et activités
-
-  - fichier: /photos/visite-atelier.jpg
-    description: Une jeune femme travaille à la machine à coudre pendant que des visiteuses et l’équipe l’observent
-    legende: Démonstration à l’atelier de couture
-    categorie: Formation et activités
-
-  - fichier: /photos/remise-attestations.jpg
-    description: Des jeunes femmes posent fièrement avec leurs attestations de formation
-    legende: Remise d’attestations de formation
-    categorie: Formation et activités
-
-  - fichier: /photos/ambohibao-panneau.jpg
-    description: Le panneau en bois peint Centre Sembana Mijoro devant le bâtiment vert d’Ambohibao, entouré de plantes
-    legende: Le centre d’Ambohibao
-    categorie: Nos sites
-
-  - fichier: /photos/analamahitsy-batiment.jpg
-    description: La façade jaune et verte du bâtiment d’Analamahitsy sur trois étages, avec ses balcons et ses portes vertes au rez-de-chaussée, sous un ciel bleu
-    legende: Le bâtiment d’Analamahitsy
-    categorie: Nos sites
-
-  - fichier: /photos/bus-scolaire.jpg
-    description: Un jeune en fauteuil roulant monte dans le bus scolaire du Centre grâce à la rampe d’accès
-    legende: Le bus scolaire du Centre
-    categorie: Vie du Centre
-
-  - fichier: /photos/sortie-jardin.jpg
-    description: Enfants et jeunes réunis sur des nattes dans un jardin fleuri pour une sortie en plein air
-    legende: Une sortie en plein air
-    categorie: Vie du Centre
-
-  - fichier: /photos/fete-enfants.jpg
-    description: Enfants, jeunes et familles rassemblés et souriants lors d’une fête au Centre, certains tenant leurs cadeaux
-    legende: Un moment de fête au Centre
-    categorie: Événements
-
-  - fichier: /photos/anniversaire-15-ans.jpg
-    description: L’équipe et les invités réunis autour d’un grand gâteau pour les 15 ans du Centre
-    legende: Les 15 ans du CSM, en 2018
-    categorie: Événements
-
-  - fichier: /photos/chant-scene.jpg
-    description: Trois femmes chantent sur scène, micro en main, devant les instruments de musique
-    legende: Un moment de musique et de chant
-    categorie: Événements
-
-  - fichier: /photos/fela-allocution.jpg
-    description: Une prise de parole au micro lors d’une rencontre du Centre, devant une table de présentation
-    legende: Une rencontre au Centre
-    categorie: Événements
-
-  - fichier: /photos/sensibilisation-conference.jpg
-    description: Deux intervenants et une femme appuyée sur ses béquilles devant une affiche présentant les actions du Centre, lors d’une rencontre de sensibilisation
-    legende: Une rencontre de sensibilisation
-    categorie: Événements
-
-  - fichier: /photos/fela-toyp-2012.jpg
-    description: Fela Razafinjato reçoit son trophée sur scène lors de la cérémonie TOYP de la Jeune Chambre Internationale
-    legende: Distinction TOYP, Jeune Chambre Internationale, 2012
-    categorie: Événements
-
-  - fichier: /photos/fela-prix-2020.jpg
-    description: Fela Razafinjato, debout avec ses béquilles, tient son prix devant une affiche sur l’égalité et l’équité
-    legende: Prix francophone pour l’égalité des genres, XOESE, 2020
-    categorie: Événements
-
-  - fichier: /photos/parrain-2019-sim.jpg
-    description: Fredy Rajaonera s’exprime au micro devant une affiche du Syndicat des Industries de Madagascar
-    legende: Syndicat des Industries de Madagascar, parrain 2019
-    categorie:
-
-  - fichier: /photos/marraine-2020-rindra.jpg
-    description: Portrait de Mme Rabarinirinarison Rindra Hasimbelo, assise et souriante
-    legende: Mme Rabarinirinarison Rindra Hasimbelo, marraine 2020
-    categorie:
-
-  - fichier: /photos/marraine-2021-romy.jpg
-    description: Portrait en noir et blanc de Mme Romy Andrianarisoa Voos, souriante
-    legende: Mme Romy Andrianarisoa Voos, marraine 2021
-    categorie:
-
-  - fichier: /photos/marraine-2022-zara.jpg
-    description: Portrait de Mme Jinah Zara Sandra, souriante, en veste blanche
-    legende: Mme Jinah Zara Sandra, marraine 2022
-    categorie:
-
-  - fichier: /photos/marraine-2012-delicie.jpg
-    description: Portrait de Rasolofomanana Délicie, souriante
-    legende: Rasolofomanana Délicie, marraine 2012
-    categorie:
-
-  - fichier: /photos/marraine-2014-agnes.jpg
-    description: Muadi Mamie-Agnès s’exprime au pupitre du Centre Sembana Mijoro
-    legende: Muadi Mamie-Agnès, marraine 2014
-    categorie:
-
-  - fichier: /photos/marraine-2018-hasina.jpg
-    description: Ramarson Hasina lors d’une cérémonie au Centre Sembana Mijoro
-    legende: Ramarson Hasina, marraine 2018
-    categorie:
-
-  - fichier: /photos/marraine-2017-muriella.jpg
-    description: Ranaivo Muriella au Centre Sembana Mijoro
-    legende: Ranaivo Muriella, marraine 2017
-    categorie:
-
-  - fichier: /photos/marraine-2016-sylvie.jpg
-    description: Kananura Sylvie dans la bibliothèque du centre
-    legende: Kananura Sylvie, marraine 2016
-    categorie:
-
-  - fichier: /photos/marraine-2015-harilala.jpg
-    description: Ramanantsoa Harilala entourée de jeunes du centre
-    legende: Ramanantsoa Harilala, marraine 2015
-    categorie:
-
-  - fichier: /photos/marraine-2013-sylvia.jpg
-    description: Rasendra Sylvia lors d’une rencontre au centre
-    legende: Rasendra Sylvia, marraine 2013
-    categorie:
-
-  - fichier: /photos/marraine-2011-fanja.jpg
-    description: Portrait de Razakaboana Fanja à son bureau
-    legende: Razakaboana Fanja, marraine 2011
-    categorie:
-
-  - fichier: /photos/marraine-2010-evelyne.jpg
-    description: Rakotomamonjy Evelyne au micro
-    legende: Rakotomamonjy Evelyne, marraine 2010
-    categorie:
-
-  # Bandeau de la page « Les mots de la fondatrice » (gauche, centre, droite)
-  - fichier: /photos/fondatrice-bandeau-1.jpg
-    description: Photo en noir et blanc d’une femme souriante assise, qui attache une chaussure orthopédique
-    legende: Au quotidien au centre
-    categorie:
-
-  - fichier: /photos/fondatrice-bandeau-2.jpg
-    description: Fela Razafinjato prend la parole au micro, debout derrière un pupitre en bois, lors d’une cérémonie
-    legende: Fela Razafinjato lors d’une prise de parole
-    categorie:
-
-  - fichier: /photos/fondatrice-bandeau-3.jpg
-    description: Fela Razafinjato, appuyée sur sa béquille, pose bras dessus bras dessous avec un homme en tenue traditionnelle claire, lui aussi appuyé sur une béquille
-    legende: Fela Razafinjato
-    categorie:
-
-  - fichier: /photos/ambohidrano-cour.jpg
-    description: Le nouveau centre d’Ambohidrano, ses bâtiments en brique de plain-pied autour d’une cour avec pelouse, allées et kiosque au toit de chaume, sous un ciel bleu
-    legende: Le nouveau centre d’Ambohidrano
-    categorie:
-
-  # ---- Photos de l’album Google Photos du CSM (ajoutées en décembre 2026) ----
-
-  - fichier: /photos/accueil-bureau.jpg
-    description: Un membre de l’équipe en blouse blanche reçoit deux personnes assises face à son bureau
-    legende: Un rendez-vous avec l’équipe
-    categorie: Vie du Centre
-
-  - fichier: /photos/kine-mains-1.jpg
-    description: Un kinésithérapeute accroupi fait travailler les mains d’une jeune femme en fauteuil roulant, sous le regard d’un collègue
-    legende: Rééducation des mains
-    categorie: Kinésithérapie
-
-  - fichier: /photos/kine-mains-2.jpg
-    description: Un kinésithérapeute accroupi fait travailler les mains d’une jeune femme en fauteuil roulant, sous le regard d’un collègue
-    legende: Rééducation des mains
-    categorie: Kinésithérapie
-
-  - fichier: /photos/accueil-famille.jpg
-    description: Une mère tient son enfant sur ses genoux face à un membre de l’équipe qui prend des notes
-    legende: Accueil d’une famille
-    categorie: Vie du Centre
-
-  - fichier: /photos/kine-table-1.jpg
-    description: Un jeune allongé sur une table de rééducation, entouré de l’équipe et d’un proche
-    legende: Séance sur la table de rééducation
-    categorie: Kinésithérapie
-
-  - fichier: /photos/kine-table-2.jpg
-    description: Un jeune allongé sur une table de rééducation, entouré de l’équipe et d’un proche
-    legende: Séance sur la table de rééducation
-    categorie: Kinésithérapie
-
-  - fichier: /photos/kine-table-3.jpg
-    description: Un jeune allongé sur une table de rééducation, entouré de l’équipe et d’un proche
-    legende: Séance sur la table de rééducation
-    categorie: Kinésithérapie
-
-  - fichier: /photos/classe-jeux-1.jpg
-    description: Un garçon souriant assis devant des jeux éducatifs colorés sur une table de classe
-    legende: Jeux éducatifs en classe
-    categorie: Apprentissage
-
-  - fichier: /photos/classe-jeux-2.jpg
-    description: Un garçon souriant assis devant des jeux éducatifs colorés sur une table de classe
-    legende: Jeux éducatifs en classe
-    categorie: Apprentissage
-
-  - fichier: /photos/classe-jeux-3.jpg
-    description: Un garçon souriant assis devant des jeux éducatifs colorés sur une table de classe
-    legende: Jeux éducatifs en classe
-    categorie: Apprentissage
-
-  - fichier: /photos/manipuler-apprendre-1.jpg
-    description: Une éducatrice en blouse blanche guide un enfant dans une activité de manipulation, devant une frise de chiffres
-    legende: Manipuler pour apprendre
-    categorie: Apprentissage
-
-  - fichier: /photos/manipuler-apprendre-2.jpg
-    description: Une éducatrice en blouse blanche guide un enfant dans une activité de manipulation, devant une frise de chiffres
-    legende: Manipuler pour apprendre
-    categorie: Apprentissage
-
-  - fichier: /photos/manipuler-apprendre-3.jpg
-    description: Une éducatrice en blouse blanche guide un enfant dans une activité de manipulation, devant une frise de chiffres
-    legende: Manipuler pour apprendre
-    categorie: Apprentissage
-
-  - fichier: /photos/ecriture-table-verte.jpg
-    description: Une éducatrice accompagne un jeune homme qui écrit à une table verte
-    legende: Exercice d’écriture
-    categorie: Apprentissage
-
-  - fichier: /photos/jeu-encastrement-1.jpg
-    description: Une jeune fille place des pièces colorées sur un plateau, aidée par une éducatrice, devant une carte de Madagascar
-    legende: Jeu d’encastrement avec une éducatrice
-    categorie: Apprentissage
-
-  - fichier: /photos/jeu-encastrement-2.jpg
-    description: Une jeune fille place des pièces colorées sur un plateau, aidée par une éducatrice, devant une carte de Madagascar
-    legende: Jeu d’encastrement avec une éducatrice
-    categorie: Apprentissage
-
-  - fichier: /photos/jeu-encastrement-3.jpg
-    description: Une jeune fille place des pièces colorées sur un plateau, aidée par une éducatrice, devant une carte de Madagascar
-    legende: Jeu d’encastrement avec une éducatrice
-    categorie: Apprentissage
-
-  - fichier: /photos/compter-jetons-1.jpg
-    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
-    legende: Apprendre à compter avec une éducatrice
-    categorie: Apprentissage
-
-  - fichier: /photos/compter-jetons-2.jpg
-    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
-    legende: Apprendre à compter avec une éducatrice
-    categorie: Apprentissage
-
-  - fichier: /photos/compter-jetons-3.jpg
-    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
-    legende: Apprendre à compter avec une éducatrice
-    categorie: Apprentissage
-
-  - fichier: /photos/compter-jetons-4.jpg
-    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
-    legende: Apprendre à compter avec une éducatrice
-    categorie: Apprentissage
-
-  - fichier: /photos/compter-jetons-5.jpg
-    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
-    legende: Apprendre à compter avec une éducatrice
-    categorie: Apprentissage
-
-  - fichier: /photos/compter-jetons-6.jpg
-    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
-    legende: Apprendre à compter avec une éducatrice
-    categorie: Apprentissage
-
-  - fichier: /photos/compter-jetons-7.jpg
-    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
-    legende: Apprendre à compter avec une éducatrice
-    categorie: Apprentissage
-
-  - fichier: /photos/compter-jetons-8.jpg
-    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
-    legende: Apprendre à compter avec une éducatrice
-    categorie: Apprentissage
-
-  - fichier: /photos/compter-jetons-9.jpg
-    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
-    legende: Apprendre à compter avec une éducatrice
-    categorie: Apprentissage
-
-  - fichier: /photos/atelier-petit-groupe.jpg
-    description: Une éducatrice accompagne deux jeunes autour d’un boulier et de jetons, dans une classe décorée de lettres
-    legende: Atelier en petit groupe
-    categorie: Apprentissage
-
-  - fichier: /photos/ecriture-cahier.jpg
-    description: Un jeune homme écrit avec application dans un cahier, à une table orange
-    legende: Écrire dans son cahier
-    categorie: Apprentissage
-
-  - fichier: /photos/ecriture-classe.jpg
-    description: Une jeune fille à lunettes écrit au premier plan, d’autres élèves travaillent derrière elle
-    legende: En classe, chacun à son rythme
-    categorie: Apprentissage
-
-  - fichier: /photos/cercle-grande-salle.jpg
-    description: Jeunes et éducatrices réunis en cercle dans une grande salle, l’un d’eux en fauteuil roulant
-    legende: Un moment ensemble dans la grande salle
-    categorie: Vie du Centre
-
-  - fichier: /photos/groupe-grande-salle.jpg
-    description: Jeunes et membres de l’équipe debout côte à côte dans une grande salle du centre
-    legende: Jeunes et équipe réunis
-    categorie: Vie du Centre
-
-  - fichier: /photos/kine-sourire.jpg
-    description: Un garçon souriant appuyé sur une table de rééducation, à côté d’un kinésithérapeute
-    legende: Un sourire en salle de rééducation
-    categorie: Kinésithérapie
-
-  - fichier: /photos/kine-barres-1.jpg
-    description: Un garçon avance entre des barres parallèles, accompagné par un kinésithérapeute
-    legende: Marcher entre les barres parallèles
-    categorie: Kinésithérapie
-
-  - fichier: /photos/kine-barres-2.jpg
-    description: Un garçon avance entre des barres parallèles, accompagné par un kinésithérapeute
-    legende: Marcher entre les barres parallèles
-    categorie: Kinésithérapie
-
-  - fichier: /photos/rassemblement-cour-1.jpg
-    description: Jeunes et éducatrices réunis dehors devant la galerie couverte du nouveau centre
-    legende: Rassemblement devant la galerie
-    categorie: Le nouveau centre
-
-  - fichier: /photos/rassemblement-cour-2.jpg
-    description: Jeunes et éducatrices réunis dehors devant la galerie couverte du nouveau centre
-    legende: Rassemblement devant la galerie
-    categorie: Le nouveau centre
-
-  - fichier: /photos/sous-la-galerie.jpg
-    description: Un groupe de jeunes et d’éducatrices souriants sous la galerie, l’un d’eux en fauteuil roulant
-    legende: Sous la galerie du nouveau centre
-    categorie: Le nouveau centre
-
-  - fichier: /photos/jeux-ballon-1.jpg
-    description: Jeunes et éducatrices jouent au ballon dans la cour du nouveau centre, devant les bâtiments en brique
-    legende: Jeux de ballon dans la cour
-    categorie: Le nouveau centre
-
-  - fichier: /photos/jeux-ballon-2.jpg
-    description: Jeunes et éducatrices jouent au ballon dans la cour du nouveau centre, devant les bâtiments en brique
-    legende: Jeux de ballon dans la cour
-    categorie: Le nouveau centre
-
-  - fichier: /photos/jeux-ballon-3.jpg
-    description: Jeunes et éducatrices jouent au ballon dans la cour du nouveau centre, devant les bâtiments en brique
-    legende: Jeux de ballon dans la cour
-    categorie: Le nouveau centre
-
-  - fichier: /photos/jeux-ballon-4.jpg
-    description: Jeunes et éducatrices jouent au ballon dans la cour du nouveau centre, devant les bâtiments en brique
-    legende: Jeux de ballon dans la cour
-    categorie: Le nouveau centre
-
-  - fichier: /photos/jeux-ballon-5.jpg
-    description: Jeunes et éducatrices jouent au ballon dans la cour du nouveau centre, devant les bâtiments en brique
-    legende: Jeux de ballon dans la cour
-    categorie: Le nouveau centre
-
-  - fichier: /photos/jeux-ballon-6.jpg
-    description: Jeunes et éducatrices jouent au ballon dans la cour du nouveau centre, devant les bâtiments en brique
-    legende: Jeux de ballon dans la cour
-    categorie: Le nouveau centre
-
-  - fichier: /photos/jeux-ballon-7.jpg
-    description: Jeunes et éducatrices jouent au ballon dans la cour du nouveau centre, devant les bâtiments en brique
-    legende: Jeux de ballon dans la cour
-    categorie: Le nouveau centre
-
-  - fichier: /photos/jeux-ballon-8.jpg
-    description: Jeunes et éducatrices jouent au ballon dans la cour du nouveau centre, devant les bâtiments en brique
-    legende: Jeux de ballon dans la cour
-    categorie: Le nouveau centre
-
-  - fichier: /photos/jeu-cercle-1.jpg
-    description: Jeunes et éducatrices forment un grand cercle et jouent ensemble dans la cour du nouveau centre
-    legende: Jeu en cercle dans la cour
-    categorie: Le nouveau centre
-
-  - fichier: /photos/jeu-cercle-2.jpg
-    description: Jeunes et éducatrices forment un grand cercle et jouent ensemble dans la cour du nouveau centre
-    legende: Jeu en cercle dans la cour
-    categorie: Le nouveau centre
-
-  - fichier: /photos/jeu-cercle-3.jpg
-    description: Jeunes et éducatrices forment un grand cercle et jouent ensemble dans la cour du nouveau centre
-    legende: Jeu en cercle dans la cour
-    categorie: Le nouveau centre
-
-  - fichier: /photos/jeu-cercle-4.jpg
-    description: Jeunes et éducatrices forment un grand cercle et jouent ensemble dans la cour du nouveau centre
-    legende: Jeu en cercle dans la cour
-    categorie: Le nouveau centre
-
-  - fichier: /photos/jeu-cercle-5.jpg
-    description: Jeunes et éducatrices forment un grand cercle et jouent ensemble dans la cour du nouveau centre
-    legende: Jeu en cercle dans la cour
-    categorie: Le nouveau centre
-
-  - fichier: /photos/jeu-cercle-6.jpg
-    description: Jeunes et éducatrices forment un grand cercle et jouent ensemble dans la cour du nouveau centre
-    legende: Jeu en cercle dans la cour
-    categorie: Le nouveau centre
-
-  - fichier: /photos/jeu-mains-1.jpg
-    description: Des jeunes se tiennent par la main pour un jeu dans la cour du nouveau centre
-    legende: Jeu de mains dans la cour
-    categorie: Le nouveau centre
-
-  - fichier: /photos/jeu-mains-2.jpg
-    description: Des jeunes se tiennent par la main pour un jeu dans la cour du nouveau centre
-    legende: Jeu de mains dans la cour
-    categorie: Le nouveau centre
-
-  - fichier: /photos/jeu-mains-3.jpg
-    description: Des jeunes se tiennent par la main pour un jeu dans la cour du nouveau centre
-    legende: Jeu de mains dans la cour
-    categorie: Le nouveau centre
-
-  - fichier: /photos/jeu-mains-4.jpg
-    description: Des jeunes se tiennent par la main pour un jeu dans la cour du nouveau centre
-    legende: Jeu de mains dans la cour
-    categorie: Le nouveau centre
-
-  - fichier: /photos/rires-classe-1.jpg
-    description: Deux jeunes femmes rient ensemble dans une salle de classe décorée d’une carte de Madagascar
-    legende: Éclats de rire en classe
-    categorie: Vie du Centre
-
-  - fichier: /photos/rires-classe-2.jpg
-    description: Deux jeunes femmes rient ensemble dans une salle de classe décorée d’une carte de Madagascar
-    legende: Éclats de rire en classe
-    categorie: Vie du Centre
-
-  - fichier: /photos/rires-classe-3.jpg
-    description: Deux jeunes femmes rient ensemble dans une salle de classe décorée d’une carte de Madagascar
-    legende: Éclats de rire en classe
-    categorie: Vie du Centre
-
-  - fichier: /photos/rires-classe-4.jpg
-    description: Deux jeunes femmes rient ensemble dans une salle de classe décorée d’une carte de Madagascar
-    legende: Éclats de rire en classe
-    categorie: Vie du Centre
-
-  - fichier: /photos/rires-classe-5.jpg
-    description: Deux jeunes femmes rient ensemble dans une salle de classe décorée d’une carte de Madagascar
-    legende: Éclats de rire en classe
-    categorie: Vie du Centre
-
-  - fichier: /photos/rires-classe-6.jpg
-    description: Deux jeunes femmes rient ensemble dans une salle de classe décorée d’une carte de Madagascar
-    legende: Éclats de rire en classe
-    categorie: Vie du Centre
-
-  - fichier: /photos/inauguration-interview.jpg
-    description: Une femme répond en souriant aux questions d’une équipe de tournage
-    legende: Interview le jour de l’inauguration
-    categorie: Événements
-
-  - fichier: /photos/inauguration-arrivee.jpg
-    description: Une femme en robe rose fleurie avance sur ses béquilles le long de la galerie du nouveau centre
-    legende: Arrivée à la cérémonie d’inauguration
-    categorie: Événements
-
-  - fichier: /photos/inauguration-invites.jpg
-    description: Des invitées assises le long du tapis rouge dans la cour du nouveau centre
-    legende: Les invités de la cérémonie
-    categorie: Événements
+    legende: Inauguration du centre d’Ambohidrano, le 28 octobre 2026
+    galerie: true
 
   - fichier: /photos/inauguration-discours.jpg
     description: Une oratrice prend la parole au pupitre sous un chapiteau bleu, au bout du tapis rouge
     legende: Discours sous le chapiteau
-    categorie: Événements
+    galerie: true
 
-  # Photos et logos des témoignages « Ils l’ont dit » (accueil), repris de l’ancien site
+  - fichier: /photos/inauguration-invites.jpg
+    description: Des invitées assises le long du tapis rouge dans la cour du centre d’Ambohidrano
+    legende: Les invités de la cérémonie
+    galerie: true
+
+  - fichier: /photos/inauguration-arrivee.jpg
+    description: Une femme en robe rose fleurie avance sur ses béquilles le long de la galerie du centre d’Ambohidrano
+    legende: Arrivée à la cérémonie d’inauguration
+    galerie: true
+
+  - fichier: /photos/inauguration-interview.jpg
+    description: Une femme répond en souriant aux questions d’une équipe de tournage
+    legende: Interview le jour de l’inauguration
+    galerie: true
+
+  - fichier: /photos/therapie-barres.jpg
+    description: Un kinésithérapeute accompagne un garçon qui marche entre les barres parallèles
+    legende: ''
+    galerie: true
+
+  - fichier: /photos/therapie-fauteuil.jpg
+    description: Un thérapeute accroupi travaille les mains d’une jeune femme en fauteuil roulant
+    legende: ''
+    galerie: true
+
+  - fichier: /photos/internat-dortoir.jpg
+    description: Un garçon souriant assis sur son lit dans le dortoir de l’internat
+    legende: ''
+    galerie: true
+
+  - fichier: /photos/internat-jeux-cour.jpg
+    description: Une éducatrice en blouse blanche anime un jeu de ballons avec les jeunes dans la cour
+    legende: ''
+    galerie: true
+
+  - fichier: /photos/rires-classe-6.jpg
+    description: Deux jeunes femmes rient ensemble dans une salle de classe décorée d’une carte de Madagascar
+    legende: Éclats de rire en classe
+    galerie: true
+
+  - fichier: /photos/rires-classe-5.jpg
+    description: Deux jeunes femmes rient ensemble dans une salle de classe décorée d’une carte de Madagascar
+    legende: Éclats de rire en classe
+    galerie: true
+
+  - fichier: /photos/rires-classe-4.jpg
+    description: Deux jeunes femmes rient ensemble dans une salle de classe décorée d’une carte de Madagascar
+    legende: Éclats de rire en classe
+    galerie: true
+
+  - fichier: /photos/rires-classe-3.jpg
+    description: Deux jeunes femmes rient ensemble dans une salle de classe décorée d’une carte de Madagascar
+    legende: Éclats de rire en classe
+    galerie: true
+
+  - fichier: /photos/rires-classe-1.jpg
+    description: Deux jeunes femmes rient ensemble dans une salle de classe décorée d’une carte de Madagascar
+    legende: Éclats de rire en classe
+    galerie: true
+
+  - fichier: /photos/rires-classe-2.jpg
+    description: Deux jeunes femmes rient ensemble dans une salle de classe décorée d’une carte de Madagascar
+    legende: Éclats de rire en classe
+    galerie: true
+
+  - fichier: /photos/jeu-mains-3.jpg
+    description: Des jeunes se tiennent par la main pour un jeu dans la cour du centre d’Ambohidrano
+    legende: Jeu de mains dans la cour
+    galerie: true
+
+  - fichier: /photos/jeu-mains-4.jpg
+    description: Des jeunes se tiennent par la main pour un jeu dans la cour du centre d’Ambohidrano
+    legende: Jeu de mains dans la cour
+    galerie: true
+
+  - fichier: /photos/jeu-mains-2.jpg
+    description: Des jeunes se tiennent par la main pour un jeu dans la cour du centre d’Ambohidrano
+    legende: Jeu de mains dans la cour
+    galerie: true
+
+  - fichier: /photos/jeu-mains-1.jpg
+    description: Des jeunes se tiennent par la main pour un jeu dans la cour du centre d’Ambohidrano
+    legende: Jeu de mains dans la cour
+    galerie: true
+
+  - fichier: /photos/jeu-cercle-6.jpg
+    description: Jeunes et éducatrices forment un grand cercle et jouent ensemble dans la cour du centre d’Ambohidrano
+    legende: Jeu en cercle dans la cour
+    galerie: true
+
+  - fichier: /photos/activite-plein-air.jpg
+    description: Enfants, jeunes et éducatrices réunis en cercle pour une activité dans la cour du centre d’Ambohidrano, devant les bâtiments en brique
+    legende: Activité de groupe en plein air à Ambohidrano
+    galerie: true
+
+  - fichier: /photos/jeu-cercle-5.jpg
+    description: Jeunes et éducatrices forment un grand cercle et jouent ensemble dans la cour du centre d’Ambohidrano
+    legende: Jeu en cercle dans la cour
+    galerie: true
+
+  - fichier: /photos/jeu-cercle-4.jpg
+    description: Jeunes et éducatrices forment un grand cercle et jouent ensemble dans la cour du centre d’Ambohidrano
+    legende: Jeu en cercle dans la cour
+    galerie: true
+
+  - fichier: /photos/jeu-cercle-3.jpg
+    description: Jeunes et éducatrices forment un grand cercle et jouent ensemble dans la cour du centre d’Ambohidrano
+    legende: Jeu en cercle dans la cour
+    galerie: true
+
+  - fichier: /photos/jeu-cercle-2.jpg
+    description: Jeunes et éducatrices forment un grand cercle et jouent ensemble dans la cour du centre d’Ambohidrano
+    legende: Jeu en cercle dans la cour
+    galerie: true
+
+  - fichier: /photos/jeu-cercle-1.jpg
+    description: Jeunes et éducatrices forment un grand cercle et jouent ensemble dans la cour du centre d’Ambohidrano
+    legende: Jeu en cercle dans la cour
+    galerie: true
+
+  - fichier: /photos/jeux-ballon-8.jpg
+    description: Jeunes et éducatrices jouent au ballon dans la cour du centre d’Ambohidrano, devant les bâtiments en brique
+    legende: Jeux de ballon dans la cour
+    galerie: true
+
+  - fichier: /photos/jeux-ballon-7.jpg
+    description: Jeunes et éducatrices jouent au ballon dans la cour du centre d’Ambohidrano, devant les bâtiments en brique
+    legende: Jeux de ballon dans la cour
+    galerie: true
+
+  - fichier: /photos/jeux-ballon-6.jpg
+    description: Jeunes et éducatrices jouent au ballon dans la cour du centre d’Ambohidrano, devant les bâtiments en brique
+    legende: Jeux de ballon dans la cour
+    galerie: true
+
+  - fichier: /photos/jeux-ballon-5.jpg
+    description: Jeunes et éducatrices jouent au ballon dans la cour du centre d’Ambohidrano, devant les bâtiments en brique
+    legende: Jeux de ballon dans la cour
+    galerie: true
+
+  - fichier: /photos/jeux-ballon-4.jpg
+    description: Jeunes et éducatrices jouent au ballon dans la cour du centre d’Ambohidrano, devant les bâtiments en brique
+    legende: Jeux de ballon dans la cour
+    galerie: true
+
+  - fichier: /photos/jeux-ballon-2.jpg
+    description: Jeunes et éducatrices jouent au ballon dans la cour du centre d’Ambohidrano, devant les bâtiments en brique
+    legende: Jeux de ballon dans la cour
+    galerie: true
+
+  - fichier: /photos/jeux-ballon-3.jpg
+    description: Jeunes et éducatrices jouent au ballon dans la cour du centre d’Ambohidrano, devant les bâtiments en brique
+    legende: Jeux de ballon dans la cour
+    galerie: true
+
+  - fichier: /photos/jeux-ballon-1.jpg
+    description: Jeunes et éducatrices jouent au ballon dans la cour du centre d’Ambohidrano, devant les bâtiments en brique
+    legende: Jeux de ballon dans la cour
+    galerie: true
+
+  - fichier: /photos/sous-la-galerie.jpg
+    description: Un groupe de jeunes et d’éducatrices souriants sous la galerie, l’un d’eux en fauteuil roulant
+    legende: Sous la galerie du centre d’Ambohidrano
+    galerie: true
+
+  - fichier: /photos/rassemblement-cour-2.jpg
+    description: Jeunes et éducatrices réunis dehors devant la galerie couverte du centre d’Ambohidrano
+    legende: Rassemblement devant la galerie
+    galerie: true
+
+  - fichier: /photos/rassemblement-cour-1.jpg
+    description: Jeunes et éducatrices réunis dehors devant la galerie couverte du centre d’Ambohidrano
+    legende: Rassemblement devant la galerie
+    galerie: true
+
+  - fichier: /photos/kine-barres-2.jpg
+    description: Un garçon avance entre des barres parallèles, accompagné par un kinésithérapeute
+    legende: Marcher entre les barres parallèles
+    galerie: true
+
+  - fichier: /photos/kine-barres-1.jpg
+    description: Un garçon avance entre des barres parallèles, accompagné par un kinésithérapeute
+    legende: Marcher entre les barres parallèles
+    galerie: true
+
+  - fichier: /photos/kine-sourire.jpg
+    description: Un garçon souriant appuyé sur une table de rééducation, à côté d’un kinésithérapeute
+    legende: Un sourire en salle de rééducation
+    galerie: true
+
+  - fichier: /photos/groupe-grande-salle.jpg
+    description: Jeunes et membres de l’équipe debout côte à côte dans une grande salle du centre
+    legende: Jeunes et équipe réunis
+    galerie: true
+
+  - fichier: /photos/cercle-grande-salle.jpg
+    description: Jeunes et éducatrices réunis en cercle dans une grande salle, l’un d’eux en fauteuil roulant
+    legende: Un moment ensemble dans la grande salle
+    galerie: true
+
+  - fichier: /photos/ecriture-classe.jpg
+    description: Une jeune fille à lunettes écrit au premier plan, d’autres élèves travaillent derrière elle
+    legende: En classe, chacun à son rythme
+    galerie: true
+
+  - fichier: /photos/ecriture-cahier.jpg
+    description: Un jeune homme écrit avec application dans un cahier, à une table orange
+    legende: Écrire dans son cahier
+    galerie: true
+
+  - fichier: /photos/atelier-petit-groupe.jpg
+    description: Une éducatrice accompagne deux jeunes autour d’un boulier et de jetons, dans une classe décorée de lettres
+    legende: Atelier en petit groupe
+    galerie: true
+
+  - fichier: /photos/compter-jetons-9.jpg
+    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
+    legende: Apprendre à compter avec une éducatrice
+    galerie: true
+
+  - fichier: /photos/compter-jetons-8.jpg
+    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
+    legende: Apprendre à compter avec une éducatrice
+    galerie: true
+
+  - fichier: /photos/compter-jetons-7.jpg
+    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
+    legende: Apprendre à compter avec une éducatrice
+    galerie: true
+
+  - fichier: /photos/compter-jetons-6.jpg
+    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
+    legende: Apprendre à compter avec une éducatrice
+    galerie: true
+
+  - fichier: /photos/compter-jetons-5.jpg
+    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
+    legende: Apprendre à compter avec une éducatrice
+    galerie: true
+
+  - fichier: /photos/compter-jetons-4.jpg
+    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
+    legende: Apprendre à compter avec une éducatrice
+    galerie: true
+
+  - fichier: /photos/compter-jetons-3.jpg
+    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
+    legende: Apprendre à compter avec une éducatrice
+    galerie: true
+
+  - fichier: /photos/compter-jetons-2.jpg
+    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
+    legende: Apprendre à compter avec une éducatrice
+    galerie: true
+
+  - fichier: /photos/educatrice-boulier.jpg
+    description: Une éducatrice debout accompagne une jeune fille qui compte avec des jetons, à côté d’un boulier
+    legende: Apprendre à compter
+    galerie: true
+
+  - fichier: /photos/compter-jetons-1.jpg
+    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
+    legende: Apprendre à compter avec une éducatrice
+    galerie: true
+
+  - fichier: /photos/apprentissage-individualise.jpg
+    description: Une éducatrice guide une jeune fille qui place des pièces de couleur sur un plateau, devant une carte de Madagascar
+    legende: Apprentissage individualisé
+    galerie: true
+
+  - fichier: /photos/jeu-encastrement-3.jpg
+    description: Une jeune fille place des pièces colorées sur un plateau, aidée par une éducatrice, devant une carte de Madagascar
+    legende: Jeu d’encastrement avec une éducatrice
+    galerie: true
+
+  - fichier: /photos/jeu-encastrement-2.jpg
+    description: Une jeune fille place des pièces colorées sur un plateau, aidée par une éducatrice, devant une carte de Madagascar
+    legende: Jeu d’encastrement avec une éducatrice
+    galerie: true
+
+  - fichier: /photos/jeu-encastrement-1.jpg
+    description: Une jeune fille place des pièces colorées sur un plateau, aidée par une éducatrice, devant une carte de Madagascar
+    legende: Jeu d’encastrement avec une éducatrice
+    galerie: true
+
+  - fichier: /photos/activite-groupe.jpg
+    description: Une éducatrice et deux jeunes filles réalisent ensemble une activité sur une table orange, devant une carte de Madagascar
+    legende: Activité en groupe
+    galerie: true
+
+  - fichier: /photos/accompagnement-ecriture.jpg
+    description: Une éducatrice suit attentivement un jeune homme qui écrit à la table verte de la salle de classe
+    legende: Accompagnement à l’écriture
+    galerie: true
+
+  - fichier: /photos/ecriture-table-verte.jpg
+    description: Une éducatrice accompagne un jeune homme qui écrit à une table verte
+    legende: Exercice d’écriture
+    galerie: true
+
+  - fichier: /photos/manipuler-apprendre-3.jpg
+    description: Une éducatrice en blouse blanche guide un enfant dans une activité de manipulation, devant une frise de chiffres
+    legende: Manipuler pour apprendre
+    galerie: true
+
+  - fichier: /photos/manipuler-apprendre-2.jpg
+    description: Une éducatrice en blouse blanche guide un enfant dans une activité de manipulation, devant une frise de chiffres
+    legende: Manipuler pour apprendre
+    galerie: true
+
+  - fichier: /photos/apprentissage-educatrice.jpg
+    description: Une éducatrice en blouse blanche prépare des jeux de construction avec un garçon, dans une salle décorée de chiffres colorés
+    legende: Apprentissage avec une éducatrice
+    galerie: true
+
+  - fichier: /photos/manipuler-apprendre-1.jpg
+    description: Une éducatrice en blouse blanche guide un enfant dans une activité de manipulation, devant une frise de chiffres
+    legende: Manipuler pour apprendre
+    galerie: true
+
+  - fichier: /photos/accompagnement-individualise.jpg
+    description: Un garçon souriant travaille à une table de jeux éducatifs aux côtés d’une éducatrice
+    legende: Un accompagnement individualisé
+    galerie: true
+
+  - fichier: /photos/sourire-classe.jpg
+    description: Un garçon rit aux éclats, assis à une table jaune et bleue couverte de jouets éducatifs
+    legende: Un grand sourire en salle de classe
+    galerie: true
+
+  - fichier: /photos/classe-jeux-3.jpg
+    description: Un garçon souriant assis devant des jeux éducatifs colorés sur une table de classe
+    legende: Jeux éducatifs en classe
+    galerie: true
+
+  - fichier: /photos/classe-jeux-2.jpg
+    description: Un garçon souriant assis devant des jeux éducatifs colorés sur une table de classe
+    legende: Jeux éducatifs en classe
+    galerie: true
+
+  - fichier: /photos/classe-jeux-1.jpg
+    description: Un garçon souriant assis devant des jeux éducatifs colorés sur une table de classe
+    legende: Jeux éducatifs en classe
+    galerie: true
+
+  - fichier: /photos/activite-jeux.jpg
+    description: Une éducatrice souriante anime une activité de manipulation avec des enfants autour d’une table couverte d’objets colorés
+    legende: Activité avec des jeux éducatifs
+    galerie: true
+
+  - fichier: /photos/kine-table-3.jpg
+    description: Un jeune allongé sur une table de rééducation, entouré de l’équipe et d’un proche
+    legende: Séance sur la table de rééducation
+    galerie: true
+
+  - fichier: /photos/kine-table-2.jpg
+    description: Un jeune allongé sur une table de rééducation, entouré de l’équipe et d’un proche
+    legende: Séance sur la table de rééducation
+    galerie: true
+
+  - fichier: /photos/kine-table-1.jpg
+    description: Un jeune allongé sur une table de rééducation, entouré de l’équipe et d’un proche
+    legende: Séance sur la table de rééducation
+    galerie: true
+
+  - fichier: /photos/echange-classe.jpg
+    description: Deux jeunes assis côte à côte à une table de la salle de classe, face à un membre de l’équipe
+    legende: Moment d’échange en salle de classe
+    galerie: true
+
+  - fichier: /photos/accueil-famille.jpg
+    description: Une mère tient son enfant sur ses genoux face à un membre de l’équipe qui prend des notes
+    legende: Accueil d’une famille
+    galerie: true
+
+  - fichier: /photos/kine-marche.jpg
+    description: Une jeune fille marche avec ses béquilles, guidée par la main d’un kinésithérapeute
+    legende: Kinésithérapie, apprendre à marcher
+    galerie: true
+
+  - fichier: /photos/kine-exercice.jpg
+    description: Un kinésithérapeute accompagne un jeune dans un exercice d’étirement du bras
+    legende: Exercice de rééducation au centre
+    galerie: true
+
+  - fichier: /photos/kine-seance.jpg
+    description: Un kinésithérapeute accroupi tient les mains d’un jeune en fauteuil roulant pendant une séance de rééducation
+    legende: Séance de kinésithérapie
+    galerie: true
+
+  - fichier: /photos/kine-mains-2.jpg
+    description: Un kinésithérapeute accroupi fait travailler les mains d’une jeune femme en fauteuil roulant, sous le regard d’un collègue
+    legende: Rééducation des mains
+    galerie: true
+
+  - fichier: /photos/kine-mains-1.jpg
+    description: Un kinésithérapeute accroupi fait travailler les mains d’une jeune femme en fauteuil roulant, sous le regard d’un collègue
+    legende: Rééducation des mains
+    galerie: true
+
+  - fichier: /photos/echange-famille.jpg
+    description: Des membres de l’équipe et des familles échangent autour d’une table avec une jeune fille en pull jaune
+    legende: Un temps d’échange au centre
+    galerie: true
+
+  - fichier: /photos/moment-echange.jpg
+    description: Un membre de l’équipe en blouse blanche, assis à son bureau, échange avec deux personnes
+    legende: Un moment d’échange avec l’équipe
+    galerie: true
+
+  - fichier: /photos/accueil-bureau.jpg
+    description: Un membre de l’équipe en blouse blanche reçoit deux personnes assises face à son bureau
+    legende: Un rendez-vous avec l’équipe
+    galerie: true
+
+  - fichier: /photos/centre-ambohidrano.jpg
+    description: Les bâtiments de plain-pied du centre d’Ambohidrano, autour d’une cour avec pelouse, allées et kiosque au toit de chaume, sous un ciel bleu
+    legende: Le centre d’Ambohidrano
+    galerie: true
+
+  - fichier: /photos/ergotherapie.jpg
+    description: Un garçon souriant avance entre deux barres parallèles, guidé par les mains d’un thérapeute en blouse blanche
+    legende: Ergothérapie au centre d’Ambohidrano
+    galerie: true
+
+  - fichier: /photos/infirmerie.jpg
+    description: Un soignant en blouse blanche examine un garçon allongé, la tête posée contre une femme assise qui le rassure
+    legende: L’infirmerie et le suivi médical
+    galerie: true
+
+  - fichier: /photos/agriculture.jpg
+    description: Des parcelles de terre rouge labourées en sillons le long du mur d’enceinte, devant les bâtiments du centre d’Ambohidrano
+    legende: Les parcelles agricoles du centre d’Ambohidrano
+    galerie: true
+
+  - fichier: /photos/elevage.jpg
+    description: Des cages d’élevage de poules en métal installées sous une charpente en bois
+    legende: L’élevage de poules du centre d’Ambohidrano
+    galerie: true
+
+  - fichier: /photos/formation-informatique.jpg
+    description: Des jeunes devant des ordinateurs dans la salle informatique aux murs peints
+    legende: ''
+    galerie: true
+
+  - fichier: /photos/sortie-jardin.jpg
+    description: Enfants et jeunes réunis sur des nattes dans un jardin fleuri pour une sortie en plein air
+    legende: Une sortie en plein air
+    galerie: true
+
+  - fichier: /photos/fela-prix-2020.jpg
+    description: Fela Razafinjato, debout avec ses béquilles, tient son prix devant une affiche sur l’égalité et l’équité
+    legende: Prix francophone pour l’égalité des genres, XOESE, 2020
+    galerie: true
+
+  - fichier: /photos/restaurant-comptoir.jpg
+    description: Une jeune femme et un jeune homme au comptoir du restaurant, derrière une vitrine de plats
+    legende: ''
+    galerie: true
+
+  - fichier: /photos/analamahitsy-batiment.jpg
+    description: La façade jaune et verte du bâtiment d’Analamahitsy sur trois étages, avec ses balcons et ses portes vertes au rez-de-chaussée, sous un ciel bleu
+    legende: Le bâtiment d’Analamahitsy
+    galerie: true
+
+  - fichier: /photos/anniversaire-15-ans.jpg
+    description: L’équipe et les invités réunis autour d’un grand gâteau pour les 15 ans du Centre
+    legende: Les 15 ans du CSM, en 2018
+    galerie: true
+
+  - fichier: /photos/atelier-couture.jpg
+    description: Une jeune femme coud à la machine dans l’atelier-boutique, devant des vêtements suspendus
+    legende: L’atelier-boutique de couture
+    galerie: true
+
+  - fichier: /photos/visite-atelier.jpg
+    description: Une jeune femme travaille à la machine à coudre pendant que des visiteuses et l’équipe l’observent
+    legende: Démonstration à l’atelier de couture
+    galerie: true
+
+  - fichier: /photos/remise-attestations.jpg
+    description: Des jeunes femmes posent fièrement avec leurs attestations de formation
+    legende: Remise d’attestations de formation
+    galerie: true
+
+  - fichier: /photos/bus-scolaire.jpg
+    description: Un jeune en fauteuil roulant monte dans le bus scolaire du Centre grâce à la rampe d’accès
+    legende: Le bus scolaire du Centre
+    galerie: true
+
+  - fichier: /photos/fete-enfants.jpg
+    description: Enfants, jeunes et familles rassemblés et souriants lors d’une fête au Centre, certains tenant leurs cadeaux
+    legende: Un moment de fête au Centre
+    galerie: true
+
+  - fichier: /photos/chant-scene.jpg
+    description: Trois femmes chantent sur scène, micro en main, devant les instruments de musique
+    legende: Un moment de musique et de chant
+    galerie: true
+
+  - fichier: /photos/fela-allocution.jpg
+    description: Une prise de parole au micro lors d’une rencontre du Centre, devant une table de présentation
+    legende: Une rencontre au Centre
+    galerie: true
+
+  - fichier: /photos/sensibilisation-bibliotheque.jpg
+    description: Une intervenante assise au micro parle à de nombreux enfants réunis dans une bibliothèque
+    legende: ''
+    galerie: true
+
+  - fichier: /photos/sensibilisation-conference.jpg
+    description: Deux intervenants et une femme appuyée sur ses béquilles devant une affiche présentant les actions du Centre, lors d’une rencontre de sensibilisation
+    legende: Une rencontre de sensibilisation
+    galerie: true
+
+  - fichier: /photos/fela-toyp-2012.jpg
+    description: Fela Razafinjato reçoit son trophée sur scène lors de la cérémonie TOYP de la Jeune Chambre Internationale
+    legende: Distinction TOYP, Jeune Chambre Internationale, 2012
+    galerie: true
+
+  - fichier: /photos/sensibilisation-ecole.jpg
+    description: Une intervenante au micro, appuyée sur ses béquilles, devant une classe d’élèves attentifs
+    legende: ''
+    galerie: true
+
+  - fichier: /photos/formation-cuisine.jpg
+    description: Trois femmes en tablier préparent une pâte pendant une formation en cuisine
+    legende: ''
+    galerie: true
+
+  - fichier: /photos/ambohibao-panneau.jpg
+    description: Le panneau en bois peint Centre Sembana Mijoro devant le bâtiment vert d’Ambohibao, entouré de plantes
+    legende: Le centre d’Ambohibao
+    galerie: true
+
+  - fichier: /photos/ambohibao-batiment.jpg
+    description: Le bâtiment vert et jaune du site d’Ambohibao, avec le minibus du Centre devant l’entrée
+    legende: ''
+    galerie: true
+
+  - fichier: /photos/parrain-2019-sim.jpg
+    description: Fredy Rajaonera s’exprime au micro devant une affiche du Syndicat des Industries de Madagascar
+    legende: Syndicat des Industries de Madagascar, parrain 2019
+    galerie: false
+
+  - fichier: /photos/marraine-2020-rindra.jpg
+    description: Portrait de Mme Rabarinirinarison Rindra Hasimbelo, assise et souriante
+    legende: Mme Rabarinirinarison Rindra Hasimbelo, marraine 2020
+    galerie: false
+
+  - fichier: /photos/marraine-2021-romy.jpg
+    description: Portrait en noir et blanc de Mme Romy Andrianarisoa Voos, souriante
+    legende: Mme Romy Andrianarisoa Voos, marraine 2021
+    galerie: false
+
+  - fichier: /photos/marraine-2022-zara.jpg
+    description: Portrait de Mme Jinah Zara Sandra, souriante, en veste blanche
+    legende: Mme Jinah Zara Sandra, marraine 2022
+    galerie: false
+
+  - fichier: /photos/marraine-2012-delicie.jpg
+    description: Portrait de Rasolofomanana Délicie, souriante
+    legende: Rasolofomanana Délicie, marraine 2012
+    galerie: false
+
+  - fichier: /photos/marraine-2014-agnes.jpg
+    description: Muadi Mamie-Agnès s’exprime au pupitre du Centre Sembana Mijoro
+    legende: Muadi Mamie-Agnès, marraine 2014
+    galerie: false
+
+  - fichier: /photos/marraine-2018-hasina.jpg
+    description: Ramarson Hasina lors d’une cérémonie au Centre Sembana Mijoro
+    legende: Ramarson Hasina, marraine 2018
+    galerie: false
+
+  - fichier: /photos/marraine-2017-muriella.jpg
+    description: Ranaivo Muriella au Centre Sembana Mijoro
+    legende: Ranaivo Muriella, marraine 2017
+    galerie: false
+
+  - fichier: /photos/marraine-2016-sylvie.jpg
+    description: Kananura Sylvie dans la bibliothèque du centre
+    legende: Kananura Sylvie, marraine 2016
+    galerie: false
+
+  - fichier: /photos/marraine-2015-harilala.jpg
+    description: Ramanantsoa Harilala entourée de jeunes du centre
+    legende: Ramanantsoa Harilala, marraine 2015
+    galerie: false
+
+  - fichier: /photos/marraine-2013-sylvia.jpg
+    description: Rasendra Sylvia lors d’une rencontre au centre
+    legende: Rasendra Sylvia, marraine 2013
+    galerie: false
+
+  - fichier: /photos/marraine-2011-fanja.jpg
+    description: Portrait de Razakaboana Fanja à son bureau
+    legende: Razakaboana Fanja, marraine 2011
+    galerie: false
+
+  - fichier: /photos/marraine-2010-evelyne.jpg
+    description: Rakotomamonjy Evelyne au micro
+    legende: Rakotomamonjy Evelyne, marraine 2010
+    galerie: false
+
+  - fichier: /photos/ambohidrano-cour.jpg
+    description: Le centre d’Ambohidrano, ses bâtiments en brique de plain-pied autour d’une cour avec pelouse, allées et kiosque au toit de chaume, sous un ciel bleu
+    legende: Le centre d’Ambohidrano
+    galerie: false
+
   - fichier: /photos/temoin-ased.jpg
     description: Photo du témoin de l’ASED
-    legende:
-    categorie:
+    legende: ''
+    galerie: false
+
   - fichier: /photos/temoin-fredy-rajaonera.jpg
     description: Fredy Rajaonera, Syndicat des Industries de Madagascar
-    legende:
-    categorie:
+    legende: ''
+    galerie: false
+
   - fichier: /photos/temoin-alberici.jpg
-    description: Fondation Tom & Dominique Alberici
-    legende:
-    categorie:
+    description: 'Fondation Tom & Dominique Alberici'
+    legende: ''
+    galerie: false
+
   - fichier: /photos/temoin-philippe-brandt.jpg
     description: SEM Philippe Brandt, Ambassadeur de Suisse
-    legende:
-    categorie:
+    legende: ''
+    galerie: false
+
   - fichier: /photos/temoin-ambassade-allemagne.jpg
     description: Logo de l’Ambassade d’Allemagne
-    legende:
-    categorie:
+    legende: ''
+    galerie: false
+
   - fichier: /photos/temoin-dancemotion-usa.jpg
     description: Logo de DanceMotion USA
-    legende:
-    categorie:
+    legende: ''
+    galerie: false
+
   - fichier: /photos/temoin-xavier-duvauchelle.jpg
     description: Xavier Duvauchelle, Handicap International
-    legende:
-    categorie:
+    legende: ''
+    galerie: false
+
   - fichier: /photos/temoin-nosy-mena-miavana.jpg
     description: Photo de l’Association Nosy Mena Miavana
-    legende:
-    categorie:
+    legende: ''
+    galerie: false
+
   - fichier: /photos/temoin-miaro-madagasikara.jpg
     description: Romy Voos et Sosoa Ratsifa, Association Miaro Madagasikara
-    legende:
-    categorie:
+    legende: ''
+    galerie: false
+
   - fichier: /photos/temoin-liberty-32.jpg
     description: Logo de Liberty 32
-    legende:
-    categorie:
+    legende: ''
+    galerie: false
+
+  - fichier: /photos/fondateurs-2003.jpg
+    description: Lala Razafindrakoto et Fela Razafinjato, debout côte à côte avec leurs béquilles
+    legende: ''
+    galerie: false
+
+  - fichier: /photos/fondatrice/fondatrice-portrait.jpg
+    description: Fela Razafinjato prenant la parole au micro
+    legende: ''
+    galerie: false
+
+  - fichier: /photos/fondatrice/fondatrice-arche-gauche.jpg
+    description: Fela Razafinjato prononçant un discours au pupitre
+    legende: ''
+    galerie: false
+
+  - fichier: /photos/fondatrice/fondatrice-arche-centre.jpg
+    description: Fela Razafinjato et Lala Razafindrakoto souriant sous une arche illuminée
+    legende: ''
+    galerie: false
+
+  - fichier: /photos/fondatrice/fondatrice-arche-droite.jpg
+    description: Portrait en noir et blanc de Fela Razafinjato riant avec un enfant assis sur ses genoux
+    legende: ''
+    galerie: false
+
+  - fichier: /photos/marraine-2024-daniela.jpg
+    description: Daniela Rakotomamonjy tenant une béquille colorée, devant le Centre
+    legende: ''
+    galerie: false
+
+  - fichier: /photos/marraine-2025-felana.jpg
+    description: Portrait en noir et blanc de Felana Rajaonarivelo, bras croisés
+    legende: ''
+    galerie: false
+
+  - fichier: /photos/contact-equipe-ambohidrano.jpg
+    description: L’équipe, les enfants et les jeunes du Centre Sembana Mijoro réunis devant le bâtiment d’Ambohidrano, sous l’enseigne du Centre
+    legende: ''
+    galerie: false

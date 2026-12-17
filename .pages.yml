@@ -1,5 +1,5 @@
 # Espace d’édition du site (Pages CMS, app.pagescms.org).
-# Décrit les formulaires de modification des textes, photos et actualités.
+# Décrit les formulaires de modification des textes et des photos.
 
 media:
 - name: photos
@@ -20,49 +20,6 @@ media:
   - mp4
   rename: safe
 content:
-- name: actualites
-  label: Actualités
-  type: collection
-  path: contenu/actualites
-  filename: '{year}-{month}-{day}-{primary}.md'
-  subfolders: false
-  create:
-    label: Nouvelle actualité
-  fields:
-  - name: titre
-    label: Titre
-    type: string
-    required: true
-  - name: date
-    label: Date
-    type: date
-    required: true
-    options:
-      format: yyyy-MM-dd
-  - name: categorie
-    label: Catégorie
-    type: string
-    description: 'Par exemple : Inaugurations, Réalisations.'
-  - name: resume
-    label: Résumé
-    type: text
-    description: Une ou deux phrases, affichées dans la liste des actualités.
-  - name: photo
-    label: Photo principale
-    type: image
-    options:
-      media: photos
-  - name: galerie
-    label: Photos supplémentaires
-    type: image
-    description: 'Facultatif : affichées en mosaïque dans l’article.'
-    options:
-      media: photos
-      multiple: true
-  - name: body
-    label: Texte de l’article
-    type: text
-    description: Une ligne vide = un nouveau paragraphe.
 - name: photos
   label: 'Photos : descriptions et galerie'
   type: file
@@ -72,7 +29,7 @@ content:
   - name: photos
     label: Photos
     type: object
-    description: Ajoutez ici chaque nouvelle photo avec sa description. Choisissez une catégorie pour la montrer dans la galerie.
+    description: 'Ajoutez ici chaque nouvelle photo avec sa description. Dans la galerie, les photos s’affichent dans l’ordre de cette liste : mettez les plus récentes en haut.'
     list:
       collapsible:
         collapsed: true
@@ -92,20 +49,9 @@ content:
       label: Légende
       type: string
       description: Texte affiché sous la photo agrandie dans la galerie.
-    - name: categorie
-      label: Catégorie de la galerie
-      type: select
-      description: Laisser vide pour ne pas montrer la photo dans la galerie.
-      options:
-        values:
-        - Le nouveau centre
-        - Événements
-        - Kinésithérapie
-        - Apprentissage
-        - Vie du Centre
-        - Formation et activités
-        - Nos sites
-        placeholder: Pas dans la galerie
+    - name: galerie
+      label: Afficher dans la galerie
+      type: boolean
 - name: textes
   label: Textes des pages
   type: group
@@ -123,15 +69,14 @@ content:
       label: Sigle
       type: string
     - name: cartes_precedente
-      label: 'Flèches des cartes : bouton précédent (lu par les lecteurs d’écran)'
+      label: Cartes precedente
       type: string
     - name: cartes_suivante
-      label: 'Flèches des cartes : bouton suivant (lu par les lecteurs d’écran)'
+      label: Cartes suivante
       type: string
     - name: cartes_annonce
-      label: 'Flèches des cartes : annonce du changement de carte'
+      label: Cartes annonce
       type: string
-      description: '{n} est remplacé par le numéro de la carte et {total} par le nombre de cartes.'
   - name: textes-menu
     label: Menu
     type: file
@@ -173,17 +118,17 @@ content:
       label: Sous-menu Nos actions
       type: object
       fields:
-      - name: services
-        label: Services
-        type: string
       - name: education
         label: Education
+        type: string
+      - name: therapeutique
+        label: Therapeutique
         type: string
       - name: formation
         label: Formation
         type: string
-      - name: accompagnement
-        label: Accompagnement
+      - name: internat
+        label: Internat
         type: string
       - name: agr
         label: Agr
@@ -207,11 +152,8 @@ content:
       - name: ambohidrano
         label: Ambohidrano
         type: string
-    - name: partenaires
-      label: Partenaires
-      type: string
-    - name: actualites
-      label: Actualités
+    - name: marraines
+      label: Nos marraines et parrains
       type: string
     - name: galerie
       label: Galerie
@@ -248,229 +190,6 @@ content:
       - name: mention
         label: Mention
         type: string
-    - name: devise
-      label: Devise
-      type: object
-      fields:
-      - name: surtitre
-        label: Petit titre au-dessus
-        type: string
-      - name: devise
-        label: Devise
-        type: string
-      - name: texte
-        label: Texte
-        type: text
-        description: Une ligne vide = un nouveau paragraphe.
-    - name: conviction
-      label: Notre conviction
-      type: object
-      fields:
-      - name: surtitre
-        label: Petit titre au-dessus
-        type: string
-      - name: citation
-        label: Citation
-        type: text
-        description: Une ligne vide = un nouveau paragraphe.
-      - name: bouton
-        label: Bouton
-        type: string
-    - name: quelques_mots
-      label: Le CSM en quelques mots
-      type: object
-      fields:
-      - name: surtitre
-        label: Petit titre au-dessus
-        type: string
-      - name: titre
-        label: Titre
-        type: string
-      - name: texte
-        label: Texte
-        type: text
-        description: Une ligne vide = un nouveau paragraphe.
-    - name: domaines
-      label: Nos domaines d’action
-      type: object
-      fields:
-      - name: surtitre
-        label: Petit titre au-dessus
-        type: string
-      - name: titre
-        label: Titre
-        type: string
-      - name: lien
-        label: Lien
-        type: string
-      - name: cartes
-        label: Cartes
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: '{titre}'
-        fields:
-        - name: titre
-          label: Titre
-          type: string
-        - name: resume
-          label: Résumé
-          type: text
-          description: Une ligne vide = un nouveau paragraphe.
-    - name: nouveau_centre
-      label: Nouveau centre
-      type: object
-      fields:
-      - name: surtitre
-        label: Petit titre au-dessus
-        type: string
-      - name: titre
-        label: Titre
-        type: string
-      - name: texte
-        label: Texte
-        type: text
-        description: Une ligne vide = un nouveau paragraphe.
-      - name: bouton
-        label: Bouton
-        type: string
-    - name: histoire
-      label: Notre histoire
-      type: object
-      fields:
-      - name: surtitre
-        label: Petit titre au-dessus
-        type: string
-      - name: titre
-        label: Titre
-        type: string
-      - name: bouton
-        label: Bouton
-        type: string
-    - name: infrastructures
-      label: Nos infrastructures
-      type: object
-      fields:
-      - name: surtitre
-        label: Petit titre au-dessus
-        type: string
-      - name: titre
-        label: Titre
-        type: string
-    - name: a_propos
-      label: À propos de nous
-      type: object
-      fields:
-      - name: surtitre
-        label: Petit titre au-dessus
-        type: string
-      - name: titre
-        label: Titre
-        type: string
-      - name: texte_equipe
-        label: Texte sur l’équipe
-        type: text
-        description: Une ligne vide = un nouveau paragraphe.
-      - name: texte
-        label: Texte
-        type: text
-        description: Une ligne vide = un nouveau paragraphe.
-    - name: actualites
-      label: Actualités
-      type: object
-      fields:
-      - name: surtitre
-        label: Petit titre au-dessus
-        type: string
-      - name: titre
-        label: Titre
-        type: string
-      - name: lien_article
-        label: Lien vers un article
-        type: string
-      - name: lien_tout
-        label: Lien vers toutes les actualités
-        type: string
-    - name: partenaires
-      label: Partenaires
-      type: object
-      fields:
-      - name: surtitre
-        label: Petit titre au-dessus
-        type: string
-      - name: titre
-        label: Titre
-        type: string
-    - name: appel
-      label: Appel à agir
-      type: object
-      fields:
-      - name: titre
-        label: Titre
-        type: string
-      - name: texte
-        label: Texte
-        type: text
-        description: Une ligne vide = un nouveau paragraphe.
-      - name: bouton_1
-        label: Bouton 1
-        type: string
-      - name: bouton_2
-        label: Bouton 2
-        type: string
-      - name: bouton_3
-        label: Bouton 3
-        type: string
-    - name: temoignages
-      label: Témoignages « Ils l’ont dit »
-      type: object
-      fields:
-      - name: titre
-        label: Titre
-        type: string
-      - name: mot_en_italique
-        label: Mot mis en valeur
-        type: string
-        description: Mot du titre mis en valeur, écrit exactement comme dans le titre.
-      - name: precedent
-        label: Bouton précédent
-        type: string
-      - name: suivant
-        label: Bouton suivant
-        type: string
-      - name: aller_a
-        label: Bouton d’accès à un témoignage
-        type: string
-      - name: liste
-        label: Liste
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: '{index}. {fonction}'
-        fields:
-        - name: texte
-          label: Texte
-          type: text
-          description: Une ligne vide = un nouveau paragraphe.
-        - name: nom
-          label: Nom
-          type: text
-          description: Une ligne vide = un nouveau paragraphe.
-        - name: fonction
-          label: Fonction ou organisation
-          type: string
-        - name: photo
-          label: Photo
-          type: image
-          options:
-            media: photos
-        - name: logo
-          label: L’image est un logo
-          type: boolean
-          description: 'Cocher si l’image est un logo : il est montré en entier sur fond clair.'
-        description: Le nom peut rester vide. Sans photo, les initiales s’affichent en doré dans un rond vert.
   - name: textes-csm
     label: Le CSM
     type: file
@@ -589,6 +308,55 @@ content:
         label: Équipements
         type: text
         description: Une ligne vide = un nouveau paragraphe.
+    - name: temoignages
+      label: Témoignages « Ils l’ont dit »
+      type: object
+      fields:
+      - name: titre
+        label: Titre
+        type: string
+      - name: mot_en_italique
+        label: Mot mis en valeur
+        type: string
+        description: Mot du titre mis en valeur, écrit exactement comme dans le titre.
+      - name: precedent
+        label: Bouton précédent
+        type: string
+      - name: suivant
+        label: Bouton suivant
+        type: string
+      - name: aller_a
+        label: Bouton d’accès à un témoignage
+        type: string
+      - name: liste
+        label: Liste
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {fonction}'
+        fields:
+        - name: texte
+          label: Texte
+          type: text
+          description: Une ligne vide = un nouveau paragraphe.
+        - name: nom
+          label: Nom
+          type: text
+          description: Une ligne vide = un nouveau paragraphe.
+        - name: fonction
+          label: Fonction ou organisation
+          type: string
+        - name: photo
+          label: Photo
+          type: image
+          options:
+            media: photos
+        - name: logo
+          label: L’image est un logo
+          type: boolean
+          description: 'Cocher si l’image est un logo : il est montré en entier sur fond clair.'
+        description: Le nom peut rester vide. Sans photo, les initiales s’affichent en doré dans un rond vert.
   - name: textes-fondatrice
     label: Les mots de la fondatrice
     type: file
@@ -618,10 +386,6 @@ content:
     - name: bandeau_bas_gauche
       label: 'Bandeau : texte en bas à gauche'
       type: string
-    - name: distinctions
-      label: Distinctions
-      type: text
-      description: Une ligne vide = un nouveau paragraphe.
   - name: textes-actions
     label: Nos actions
     type: file
@@ -634,9 +398,6 @@ content:
       type: string
       readonly: true
       description: 'Identifiant utilisé par les liens du menu : ne pas modifier.'
-    - name: etiquette
-      label: Étiquette
-      type: string
     - name: titre
       label: Titre
       type: string
@@ -644,37 +405,17 @@ content:
       label: Texte
       type: text
       description: Une ligne vide = un nouveau paragraphe.
-  - name: textes-services
-    label: Services du nouveau centre
-    type: file
-    path: contenu/textes/services.yaml
-    operations: false
-    fields:
-    - name: introduction
-      label: Introduction
-      type: text
-      description: Une ligne vide = un nouveau paragraphe.
-    - name: etiquette
-      label: Étiquette
-      type: string
-    - name: bouton
-      label: Bouton
-      type: string
-    - name: liste
-      label: Liste
-      type: object
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{titre}'
-      fields:
-      - name: titre
-        label: Titre
-        type: string
-      - name: texte
-        label: Texte
-        type: text
-        description: Une ligne vide = un nouveau paragraphe.
+    - name: photo
+      label: Photo
+      type: image
+      options:
+        media: photos
+    - name: photo_2
+      label: Deuxième photo (petite)
+      type: image
+      options:
+        media: photos
+      description: Petite photo posée sur la grande.
   - name: textes-infrastructures
     label: Infrastructures
     type: file
@@ -700,11 +441,14 @@ content:
       - name: nom
         label: Nom
         type: string
-      - name: sous_titre
-        label: Sous-titre
+      - name: titre
+        label: Titre
         type: string
       - name: periode
         label: Période
+        type: string
+      - name: sous_titre
+        label: Sous-titre
         type: string
       - name: role
         label: Rôle
@@ -713,10 +457,10 @@ content:
         label: Texte
         type: text
         description: Une ligne vide = un nouveau paragraphe.
-  - name: textes-partenaires
-    label: Marraines et partenaires
+  - name: textes-marraines
+    label: Nos marraines et parrains
     type: file
-    path: contenu/textes/partenaires.yaml
+    path: contenu/textes/marraines.yaml
     operations: false
     fields:
     - name: introduction
@@ -730,7 +474,7 @@ content:
       label: Pastille des marraines
       type: string
     - name: marraines
-      label: Marraines et parrains
+      label: Nos marraines et parrains
       type: object
       list:
         collapsible:
@@ -745,79 +489,58 @@ content:
         type: image
         options:
           media: photos
+      - name: cadrage
+        label: Cadrage de la photo
+        type: string
+        description: Écrire « entier » pour montrer la photo en entier (photo de groupe ou petite photo). Sinon laisser vide.
       - name: nom
         label: Nom
         type: string
-      - name: texte
-        label: Texte
-        type: text
-        description: Une ligne vide = un nouveau paragraphe.
-      - name: cadrage
-        label: Cadrage de la photo
-        type: select
-        options:
-          values:
-          - value: entier
-            label: Photo montrée en entier (photo de groupe ou petite photo)
-          placeholder: Normal
       - name: fonction
         label: Fonction
-        type: string
-      description: 'L’ordre d’affichage est chronologique, quel que soit l’ordre ici. Si la photo, la fonction ou le texte manque, laisser vide : rien ne s’affiche à la place. Sans photo, les initiales
-        s’affichent en doré sur fond vert.'
-    - name: categories
-      label: Catégories de partenaires
+        type: text
+        description: Une ligne vide = un nouveau paragraphe.
+      description: L’ordre d’affichage est chronologique, quel que soit l’ordre ici. Si la photo ou la fonction manque, laisser vide.
+    - name: principe
+      label: Le principe du marrainage
       type: object
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{titre}'
       fields:
       - name: titre
         label: Titre
         type: string
-      - name: noms
-        label: Noms
+      - name: questions
+        label: Questions et réponses
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{question}'
+        fields:
+        - name: question
+          label: Question
+          type: string
+        - name: reponse
+          label: Réponse
+          type: text
+          description: Une ligne vide = un nouveau paragraphe.
+        description: 'Les cartes de questions-réponses, que l’on fait défiler avec les flèches. Une phrase qui finit par « : » transforme les paragraphes suivants en liste.'
+      - name: precedente
+        label: Bouton précédent
         type: string
-        list: true
-      description: Une catégorie sans aucun nom n’est pas affichée.
-  - name: textes-actualites
-    label: Actualités (textes de la page)
-    type: file
-    path: contenu/textes/actualites.yaml
-    operations: false
-    fields:
-    - name: accroche
-      label: Phrase sous le grand titre
-      type: string
-      description: Le mot placé entre étoiles (*comme ceci*) est mis en valeur.
-    - name: fenetres
-      label: Photos autour du titre
-      type: image
-      options:
-        media: photos
-        multiple: true
-      description: Photos des petites fenêtres autour du titre (3 à gauche, puis 2 à droite), dans cet ordre.
-    - name: archives
-      label: Archives
-      type: string
-    - name: a_lire_aussi
-      label: À lire aussi
-      type: string
-    - name: retour
-      label: Retour
-      type: string
+      - name: suivante
+        label: Bouton suivant
+        type: string
   - name: textes-galerie
-    label: Galerie (boutons et vidéos)
+    label: Galerie (onglets et vidéos)
     type: file
     path: contenu/textes/galerie.yaml
     operations: false
     fields:
-    - name: tout
-      label: Bouton « Tout »
-      type: string
     - name: filtrer
       label: Texte du filtre
+      type: string
+    - name: onglet_photos
+      label: Onglet Photos
       type: string
     - name: agrandir
       label: Bouton agrandir
@@ -834,8 +557,8 @@ content:
     - name: lire
       label: Bouton lire la vidéo
       type: string
-    - name: categorie_videos
-      label: Nom de la catégorie des vidéos
+    - name: onglet_videos
+      label: Onglet Vidéos
       type: string
     - name: videos
       label: Vidéos
@@ -904,9 +627,24 @@ content:
     - name: nom
       label: Nom
       type: string
-    - name: adresse
-      label: Adresse
-      type: string
+    - name: adresses
+      label: Adresses
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{lieu}'
+      fields:
+      - name: lieu
+        label: Lieu
+        type: string
+      - name: adresse
+        label: Adresse
+        type: string
+      - name: precision
+        label: Précision (siège social, activité...)
+        type: string
+      description: Une adresse vide n’affiche pas de lien vers la carte.
     - name: telephone
       label: Téléphone
       type: string
@@ -917,7 +655,7 @@ content:
       label: Site internet
       type: string
     - name: libelle_adresse
-      label: Intitulé adresse
+      label: Intitulé adresses
       type: string
     - name: libelle_telephone
       label: Intitulé téléphone
@@ -928,13 +666,6 @@ content:
     - name: libelle_site
       label: Intitulé site internet
       type: string
-    - name: bouton_carte
-      label: Bouton de la carte
-      type: string
-    - name: lien_carte
-      label: Lien Google Maps
-      type: string
-      description: Ouvrir Google Maps, chercher le Centre, cliquer sur « Partager », copier le lien et le coller ici. Laissé vide, le bouton cherche l’adresse dans Google Maps.
     - name: formulaire
       label: Formulaire
       type: object
@@ -954,6 +685,9 @@ content:
       - name: bouton
         label: Bouton
         type: string
+    - name: bouton_carte
+      label: Bouton de la carte
+      type: string
   - name: textes-pied-de-page
     label: Pied de page
     type: file
@@ -992,8 +726,7 @@ content:
       type: string
     - name: texte
       label: Texte
-      type: text
-      description: Une ligne vide = un nouveau paragraphe.
+      type: string
     - name: bouton
       label: Bouton
       type: string

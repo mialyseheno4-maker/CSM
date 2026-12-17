@@ -1,9 +1,10 @@
 ---
+import Temoignages from '../../components/Temoignages.astro';
 import Base from '../../layouts/Base.astro';
 import BandeauPage from '../../components/BandeauPage.astro';
 import Photo from '../../components/Photo.astro';
 import Chiffres from '../../components/Chiffres.astro';
-import { t, paras, vide, accent } from '../../lib/contenu.js';
+import { t, paras, vide, accent, photo } from '../../lib/contenu.js';
 
 const c = t.csm;
 const m = t.menu.csm_sous;
@@ -22,6 +23,9 @@ const raccourcis = [
 
 const [presentationIntro, ...presentationSuite] = paras(c.presentation);
 const fondsValeurs = ['vert', 'soleil', 'terre', 'vif'];
+// Photos montrées en entier : le cadre prend exactement la forme de la photo
+const forme = (nom) => { const p = photo(nom); return p ? { style: `aspect-ratio: ${p.src.width} / ${p.src.height}`, portrait: p.src.height > p.src.width } : { style: '', portrait: false }; };
+const portraitFondatrice = 'fondatrice-portrait.jpg';
 ---
 <Base titre={s(t.menu.csm)} description={presentationIntro} enteteClair>
   <BandeauPage titre={s(t.menu.csm)} photo="ceremonie-groupe.jpg" raccourcis={raccourcis} />
@@ -30,7 +34,6 @@ const fondsValeurs = ['vert', 'soleil', 'terre', 'vif'];
   <section id="presentation" class="section presentation">
     <div class="conteneur pres-grille">
       <div class="pres-texte">
-        <p class="index losange apparition" aria-hidden="true">01</p>
         <h2 class="titre-xl" data-lignes>{s(m.presentation)}</h2>
         <p class="pres-intro apparition">{presentationIntro}</p>
         <div class="prose">
@@ -48,7 +51,6 @@ const fondsValeurs = ['vert', 'soleil', 'terre', 'vif'];
   <section id="histoire" class="section fond-beige histoire">
     <div class="conteneur">
       <div class="entete">
-        <p class="index losange apparition" aria-hidden="true">02</p>
         <h2 class="titre-xl" data-lignes set:html={accent(s(m.histoire), 'histoire', 'accent-vert')} />
       </div>
       <div class="frise" data-frise="verticale">
@@ -62,7 +64,7 @@ const fondsValeurs = ['vert', 'soleil', 'terre', 'vif'];
               </div>
               <div class="etape-corps">
                 {etape.photo && (
-                  <div class="cadre etape-photo revele-image zoom"><Photo nom={etape.photo} sizes="(min-width: 1024px) 40vw, 90vw" widths={[480, 800, 1200]} /></div>
+                  <div class:list={['cadre etape-photo revele-image', { portrait: forme(etape.photo).portrait }]} style={forme(etape.photo).style}><Photo nom={etape.photo} sizes="(min-width: 1024px) 40vw, 90vw" widths={[480, 800, 1200]} /></div>
                 )}
                 <h3 class="etape-titre apparition">{s(etape.titre)}</h3>
                 <div class="prose etape-texte">
@@ -94,7 +96,6 @@ const fondsValeurs = ['vert', 'soleil', 'terre', 'vif'];
     </div>
     <div class="conteneur">
       <div class="entete">
-        <p class="index losange apparition" aria-hidden="true">03</p>
         <h2 class="titre-xl" data-lignes>{s(m.mission)}</h2>
       </div>
       <div class="mission-bloc">
@@ -125,7 +126,6 @@ const fondsValeurs = ['vert', 'soleil', 'terre', 'vif'];
   <section id="valeurs" class="section valeurs">
     <div class="conteneur">
       <div class="entete">
-        <p class="index losange apparition" aria-hidden="true">04</p>
         <h2 class="titre-xl" data-lignes set:html={accent(s(m.valeurs), 'principes', 'accent-vert')} />
       </div>
       <ol class="valeurs-grille" role="list">
@@ -143,12 +143,13 @@ const fondsValeurs = ['vert', 'soleil', 'terre', 'vif'];
   <!-- Le CSM en chiffres -->
   <Chiffres id="chiffres" titre={s(m.chiffres)} equipements />
 
+  <Temoignages />
+
   <!-- Les mots de la fondatrice -->
   <section class="section fondatrice">
     <div class="conteneur fond-grille">
-      <div class="cadre fond-portrait revele-image"><Photo nom="fondatrice.jpg" parallaxe sizes="(min-width: 1024px) 38vw, 90vw" widths={[480, 800, 1200]} /></div>
+      <div class="cadre fond-portrait revele-image" style={forme(portraitFondatrice).style}><Photo nom={portraitFondatrice} sizes="(min-width: 1024px) 34vw, 90vw" widths={[480, 800, 1067]} /></div>
       <div class="fond-texte">
-        <p class="index losange apparition" aria-hidden="true">05</p>
         <h2 class="titre-l" data-lignes>{s(m.fondatrice)}</h2>
         <blockquote class="fond-citation apparition"><p>{s(t.fondatrice.citation)}</p></blockquote>
         <p class="fond-signature apparition"><span class="fond-nom">{s(t.fondatrice.signature_nom)}</span><span class="fond-fonction">{s(t.fondatrice.signature_fonction)}</span></p>
@@ -181,6 +182,7 @@ const fondsValeurs = ['vert', 'soleil', 'terre', 'vif'];
   .etape:global(.atteinte) .etape-point, :global(html:not(.js)) .etape-point { background: var(--soleil); transform: scale(1.3); }
   .etape-annee { font-family: var(--serif); font-weight: 400; font-variation-settings: 'opsz' 144; font-size: clamp(3.8rem, 2rem + 6vw, 8rem); line-height: 0.9; letter-spacing: -0.04em; color: var(--vert); }
   .etape-photo { aspect-ratio: 16 / 10; margin-bottom: 1.75rem; max-width: 46rem; }
+  .etape-photo.portrait { max-width: min(26rem, 100%); }
   .etape-titre { font-family: var(--serif); font-weight: 450; font-variation-settings: 'opsz' 48; font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.2rem); line-height: 1.18; color: var(--vert); margin-bottom: 1.1rem; max-width: 26ch; }
   .etape-texte { max-width: 62ch; }
   .etape-details { margin-top: 1.5rem; border-top: 1px solid rgba(31, 74, 56, 0.12); max-width: 46rem; }
@@ -246,7 +248,7 @@ const fondsValeurs = ['vert', 'soleil', 'terre', 'vif'];
   /* Fondatrice */
   .fondatrice { background: var(--beige); }
   .fond-grille { display: grid; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
-  .fond-portrait { aspect-ratio: 4 / 5; max-width: 34rem; }
+  .fond-portrait { aspect-ratio: 2 / 3; max-width: 30rem; }
   .fond-citation { margin: 1.75rem 0 1.75rem; padding-left: 1.5rem; border-left: 3px solid var(--soleil); }
   .fond-citation p { font-family: var(--serif); font-style: italic; font-weight: 400; font-variation-settings: 'opsz' 72; font-size: clamp(1.45rem, 1.1rem + 1.3vw, 2.25rem); line-height: 1.3; color: var(--vert); }
   .fond-signature { display: grid; gap: 0.2rem; margin-bottom: 2rem; }

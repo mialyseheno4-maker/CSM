@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import BandeauTrio from '../components/BandeauTrio.astro';
+import MarrainesDefile from '../components/MarrainesDefile.astro';
+import PrincipeMarrainage from '../components/PrincipeMarrainage.astro';
+import { t } from '../lib/contenu.js';
+
+const s = (v) => String(v ?? '').trim();
+const m = t.menu;
+const p = t.marraines;
+
+// La citation d'introduction est séparée du reste du texte quand elle est entre guillemets
+const intro = s(p.introduction);
+const morceaux = intro.match(/^(«[^»]+»)\s*(.*)$/s);
+const citation = morceaux ? morceaux[1] : '';
+const suite = morceaux ? morceaux[2] : intro;
+
+// Toutes les marraines et tous les parrains qui ont une photo défilent dans la couverture
+const photosMarraines = [...new Set((p.marraines || []).map((x) => s(x.photo).split('/').pop()).filter(Boolean))];
+---
+<Base titre={s(m.marraines)} description={suite} enteteClair>
+  <BandeauTrio
+    titre={s(m.marraines)}
+    photos={['marraine-2020-rindra.jpg', 'marraine-2021-romy.jpg', 'marraine-2022-zara.jpg']}
+    defilement={photosMarraines}
+    coins={{ hautGauche: s(t.fondatrice.bandeau_haut_gauche), hautDroite: s(t.fondatrice.bandeau_haut_droite) }}
+  />
+
+  <section class="section mp-intro">
+    <div class="conteneur mp-intro-grille">
+      {citation && (
+        <blockquote class="mp-citation">
+          <p data-lignes>{citation}</p>
+        </blockquote>
+      )}
+      {suite && <p class="mp-suite apparition">{suite}</p>}
+    </div>
+  </section>
+
+  <MarrainesDefile />
+
+  <PrincipeMarrainage />
+</Base>
+
+<style>
+  .mp-intro-grille { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+  .mp-citation { position: relative; padding-top: clamp(1.75rem, 3vw, 2.5rem); }
+  .mp-citation p { font-family: var(--serif); font-style: italic; font-weight: 400; font-variation-settings: 'opsz' 144; font-size: clamp(2.1rem, 1.2rem + 3.6vw, 4.8rem); line-height: 1.08; letter-spacing: -0.02em; color: var(--vert); max-width: 18ch; text-wrap: balance; }
+  .mp-suite { font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem); line-height: 1.6; max-width: 52ch; }
+  @media (min-width: 1024px) { .mp-intro-grille { grid-template-columns: 1.3fr 1fr; align-items: end; } }
+
+</style>

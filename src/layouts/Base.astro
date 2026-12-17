@@ -8,11 +8,10 @@ interface Props {
   titre?: string;
   description: string;
   enteteClair?: boolean;
-  entetePilules?: boolean;
   image?: string;
   cacher?: boolean; // page absente des moteurs de recherche
 }
-const { titre, description, enteteClair = false, entetePilules = false, image = '/partage.jpg', cacher = false } = Astro.props;
+const { titre, description, enteteClair = false, image = '/partage.jpg', cacher = false } = Astro.props;
 const nom = t.site.nom.trim();
 const titreComplet = titre ? `${titre} - ${nom}` : `${nom} - ${t.accueil.bandeau.mention.trim()}`;
 const canonique = new URL(Astro.url.pathname, Astro.site);
@@ -28,7 +27,7 @@ const organisation = {
   founder: [{ '@type': 'Person', name: 'Lala Razafindrakoto' }, { '@type': 'Person', name: 'Fela Razafinjato' }],
   email: t.contact.email.trim(),
   telephone: t.contact.telephone.trim(),
-  address: { '@type': 'PostalAddress', streetAddress: 'II FB 206 C Ambohidrano', addressLocality: 'Sabotsy Namehana', addressCountry: 'MG' },
+  address: { '@type': 'PostalAddress', streetAddress: 'Lot 142 FM-A Morondava, Ambohibao', addressLocality: 'Antananarivo', addressCountry: 'MG' },
 };
 ---
 <!doctype html>
@@ -58,7 +57,7 @@ const organisation = {
   </head>
   <body>
     <a href="#contenu" class="evitement">Aller au contenu</a>
-    <Header clair={enteteClair} pilules={entetePilules} />
+    <Header clair={enteteClair} />
     <main id="contenu" tabindex="-1">
       <slot />
     </main>

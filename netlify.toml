@@ -17,3 +17,14 @@
   for = "/videos/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
+
+# Anciennes adresses de pages renommées ou regroupées : le visiteur arrive sur la bonne page.
+[[redirects]]
+  from = "/marraines-et-partenaires/*"
+  to = "/marraines-et-parrains/"
+  status = 301
+
+[[redirects]]
+  from = "/nos-actions/services-du-nouveau-centre/*"
+  to = "/nos-actions/"
+  status = 301

@@ -3,43 +3,61 @@
 
 - ancre: |-
     education
-  etiquette: |-
-    Éducation
   titre: |-
-    Éducation spécialisée
+    Prise en charge éducative
   texte: |-
-    Éducation adaptée, programmes éducatifs individualisés, apprentissage, bibliothèque, activités récréatives, musique et danse, développement de l’autonomie.
-
-    Le Centre accueille des enfants et des jeunes ayant une infirmité motrice cérébrale et/ou une déficience intellectuelle.
+    Au CSM, chaque enfant a le droit d’apprendre. Notre équipe d’éducateurs spécialisés propose un enseignement adapté au rythme, aux capacités et aux besoins de chacun. En petits groupes, à travers des activités d’éveil, de lecture, d’écriture, de calcul et de vie quotidienne, les enfants et les jeunes développent leurs acquis, gagnent en confiance et progressent vers plus d’autonomie. Les familles sont associées à chaque étape du parcours.
+  photo: |-
+    /photos/apprentissage-individualise.jpg
+  photo_2: |-
+    /photos/sourire-classe.jpg
+- ancre: |-
+    therapeutique
+  titre: |-
+    Prise en charge thérapeutique
+  texte: |-
+    Parce que le développement de l’enfant passe aussi par le corps, le CSM propose un accompagnement thérapeutique régulier : kinésithérapie, ergothérapie et suivi adapté aux besoins de chacun. Ces séances améliorent la mobilité, l’équilibre et les gestes du quotidien, et favorisent le bien-être et le confort des enfants et des jeunes. Les thérapeutes travaillent en lien étroit avec les éducateurs et les parents.
+  photo: |-
+    /photos/therapie-barres.jpg
+  photo_2: |-
+    /photos/therapie-fauteuil.jpg
 - ancre: |-
     formation
-  etiquette: |-
-    Formation
   titre: |-
     Formation professionnelle
   texte: |-
-    Développer des compétences et accéder à une activité professionnelle. Au fil des années, les formations proposées par le CSM ont notamment porté sur l’informatique, la couture, la pâtisserie et la charcuterie.
+    Le CSM propose des formations qui ouvrent des perspectives concrètes : couture, informatique et art culinaire. Ces apprentissages, encadrés par des formateurs, permettent d’acquérir un vrai savoir-faire, de gagner en confiance et de préparer une place dans la société et dans le monde du travail.
+  photo: |-
+    /photos/formation-informatique.jpg
+  photo_2: |-
+    /photos/formation-cuisine.jpg
 - ancre: |-
-    accompagnement
-  etiquette: |-
-    Nouveau centre
+    internat
   titre: |-
-    Accompagnement, hébergement et suivi
+    Internat
   texte: |-
-    Au nouveau centre d’Ambohidrano : kinésithérapie, ergothérapie, infirmerie et suivi médical, musicothérapie, accompagnement personnalisé et individuel, agriculture et élevage de poules.
+    L’internat accueille jusqu’à 40 enfants et jeunes dans un cadre sûr, chaleureux et adapté. Encadrés jour et nuit par une équipe attentive, ils apprennent à vivre ensemble, à prendre soin d’eux-mêmes et à gagner en indépendance. Pour de nombreuses familles, c’est la possibilité de permettre à leur enfant de poursuivre son parcours dans de bonnes conditions.
+  photo: |-
+    /photos/internat-dortoir.jpg
+  photo_2: |-
+    /photos/internat-jeux-cour.jpg
 - ancre: |-
     activites-generatrices-de-revenus
-  etiquette: |-
-    Analamahitsy
   titre: |-
     Activités génératrices de revenus
   texte: |-
-    Le restaurant et l’atelier-boutique de couture d’Analamahitsy : un travail réalisé par les jeunes handicapés, avec un encadrement professionnel et la valorisation de leurs compétences.
+    Le CSM développe des activités génératrices de revenus pour soutenir son fonctionnement et valoriser le savoir-faire des jeunes : atelier de couture, restauration, agriculture et élevage. Ces activités offrent aux jeunes des occasions concrètes de mettre en pratique leur formation, tout en contribuant à la pérennité de l’association.
+  photo: |-
+    /photos/atelier-couture.jpg
+  photo_2: |-
+    /photos/restaurant-comptoir.jpg
 - ancre: |-
     sensibilisation
-  etiquette: |-
-    Plaidoyer
   titre: |-
     Sensibilisation et plaidoyer
   texte: |-
-    Sensibilisation aux droits des personnes handicapées, promotion du droit à l’éducation et à l’emploi, séminaires, ateliers de réflexion, débats et émissions, production de supports d’information.
+    Depuis sa création, le CSM s’engage pour changer le regard sur le handicap. À travers des actions de sensibilisation auprès des familles, des écoles, des autorités et du grand public, l’association défend les droits des personnes handicapées et leur pleine participation à la vie sociale. Parce que l’inclusion est l’affaire de tous.
+  photo: |-
+    /photos/sensibilisation-ecole.jpg
+  photo_2: |-
+    /photos/sensibilisation-bibliotheque.jpg

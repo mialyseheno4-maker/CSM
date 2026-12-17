@@ -38,7 +38,11 @@ const tel = c.telephone.replace(/\s/g, '');
 
       <address class="pied-contact">
         <p class="pied-titre">{t.menu.contact}</p>
-        <p>{c.adresse}</p>
+        <ul class="pied-adresses">
+          {c.adresses.map((a) => (
+            <li><span class="pied-lieu">{a.lieu}</span>{a.precision && <span> ({a.precision.trim()})</span>}{a.adresse && <span class="pied-adresse">{a.adresse}</span>}</li>
+          ))}
+        </ul>
         <p>Téléphone : <a href={`tel:${tel}`} class="lien-texte">{c.telephone}</a></p>
         <p>E-mail : <a href={`mailto:${c.email}`} class="lien-texte">{c.email}</a></p>
       </address>
@@ -62,6 +66,9 @@ const tel = c.telephone.replace(/\s/g, '');
   .pied-nav ul { list-style: none; padding: 0; display: grid; gap: 0.45rem; }
   .pied-titre { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sable-clair); font-weight: 600; margin-bottom: 1rem; }
   .pied-contact { font-style: normal; display: grid; gap: 0.5rem; align-content: start; }
+  .pied-adresses { list-style: none; padding: 0; display: grid; gap: 0.6rem; margin-bottom: 0.4rem; }
+  .pied-lieu { color: var(--beige-clair); font-weight: 600; }
+  .pied-adresse { display: block; }
   .pied-contact a, .pied-nav a { color: var(--beige-clair); }
   .pied-bas { border-top: 1px solid rgba(245, 240, 230, 0.12); padding-block: 1.6rem 2rem; font-size: 0.82rem; color: rgba(245, 240, 230, 0.7); }
   @media (min-width: 760px) {

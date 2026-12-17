@@ -9,12 +9,12 @@ const c = t.csm.chiffres;
   <div class="conteneur">
     <div class="chiffres-entete">
       <div>
-        <p class="surtitre apparition">{c.etiquette}</p>
-        {titre && <h2 class="titre-xl chiffres-titre" data-lignes>{titre}</h2>}
+        {String(c.etiquette ?? '').trim() && <p class="surtitre apparition">{c.etiquette}</p>}
+        {titre && <h2 class:list={['titre-xl chiffres-titre', { 'sans-etiquette': !String(c.etiquette ?? '').trim() }]} data-lignes>{titre}</h2>}
       </div>
       <p class="chiffres-intro apparition">{c.introduction}</p>
     </div>
-    <ul class="chiffres-liste" role="list" data-compteurs>
+    <ul class="chiffres-liste" role="list" data-compteurs style={`--nb: ${c.liste.length}`}>
       {c.liste.map((n) => (
         <li class="chiffre apparition">
           <p class="chiffre-nombre"><span data-compteur={n.nombre}>{n.nombre}</span></p>
@@ -29,6 +29,7 @@ const c = t.csm.chiffres;
 <style>
   .chiffres-entete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 3rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
   .chiffres-titre { margin-top: 1rem; }
+  .chiffres-titre.sans-etiquette { margin-top: 0; }
   .chiffres-intro { font-family: var(--serif); font-variation-settings: 'opsz' 48; font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); line-height: 1.25; max-width: 28ch; }
   .chiffres-liste { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 1.5rem; }
   .chiffre { position: relative; padding-top: 1.5rem; }
@@ -37,9 +38,19 @@ const c = t.csm.chiffres;
   .chiffre:nth-child(2)::before { transition-delay: 0.18s; }
   .chiffre:nth-child(3)::before { transition-delay: 0.36s; }
   .chiffre:nth-child(4)::before { transition-delay: 0.54s; }
+  .chiffre:nth-child(5)::before { transition-delay: 0.72s; }
+  /* Nombre impair de chiffres : le dernier prend toute la largeur sur téléphone */
+  .chiffre:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .chiffre-nombre span { display: inline-block; }
   .chiffre-nombre { font-family: var(--serif); font-weight: 450; font-variation-settings: 'opsz' 144; font-size: clamp(4rem, 2rem + 7vw, 9rem); line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums lining-nums; margin-bottom: 1rem; }
   .chiffre-texte { max-width: 24ch; font-weight: 500; }
   .chiffres-equipements { margin-top: clamp(3rem, 6vw, 5rem); padding-top: 2rem; border-top: 1px solid rgba(20, 51, 38, 0.13); font-family: var(--serif); font-variation-settings: 'opsz' 36; font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem); line-height: 1.45; max-width: 62ch; }
-  @media (min-width: 1024px) { .chiffres-liste { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; } }
+  /* Ordinateur : 4 chiffres sur une ligne ; 5 chiffres sur deux lignes équilibrées (3 puis 2) */
+  @media (min-width: 1024px) {
+    .chiffres-liste { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; }
+    .chiffre:last-child:nth-child(odd) { grid-column: auto; }
+    .chiffres-liste:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3rem 2.5rem; }
+    .chiffres-liste:has(> :nth-child(5):last-child) > .chiffre { grid-column: span 2; }
+    .chiffres-liste:has(> :nth-child(5):last-child) > .chiffre:nth-child(n + 4) { grid-column: span 3; }
+  }
 </style>

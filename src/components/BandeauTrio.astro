@@ -11,13 +11,20 @@ interface Props {
   parents?: { libelle: string; href: string }[];
   coins?: { hautGauche?: string; hautDroite?: string; basGauche?: string };
   raccourcis?: { libelle: string; href: string }[];
+  cadrages?: [string, string, string]; // position de chaque photo dans son cadre, par exemple « 50% 30% »
+  defilement?: string[]; // facultatif : toutes ces photos passent à tour de rôle dans les trois cadres
 }
-const { titre, photos, parents = [], coins = {}, raccourcis = [] } = Astro.props;
+const { titre, photos, parents = [], coins = {}, raccourcis = [], cadrages, defilement = [] } = Astro.props;
+// Avec un défilement, chaque cadre reçoit une photo sur trois de la liste :
+// chaque personne apparaît ainsi une fois, et toutes passent à tour de rôle.
+const series = defilement.length >= 3
+  ? [0, 1, 2].map((i) => defilement.filter((_, j) => j % 3 === i))
+  : photos.map((nom) => [nom]);
 const accueil = t.menu.accueil.trim();
 const s = (v?: string) => String(v ?? '').trim();
 const positions = ['gauche', 'centre', 'droite'];
 ---
-<section class="bt" data-bandeau-trio data-premier-ecran>
+<section class="bt" data-bandeau-trio data-premier-ecran data-bt-defile={defilement.length >= 3 ? '' : undefined}>
 
   <div class="conteneur bt-contenu">
     <div class="bt-haut">
@@ -35,10 +42,14 @@ const positions = ['gauche', 'centre', 'droite'];
 
     <div class="bt-scene">
       <div class="bt-photos" aria-hidden="true">
-        {photos.map((nom, i) => (
-          <div class:list={['bt-photo', `bt-${positions[i]}`]}>
+        {series.map((liste, i) => (
+          <div class:list={['bt-photo', `bt-${positions[i]}`]} style={cadrages?.[i] ? `--pos: ${cadrages[i]}` : undefined}>
             <div class="bt-photo-entree">
-              <Photo nom={nom} eager alt="" sizes={i === 1 ? '(min-width: 900px) 28vw, 56vw' : '(min-width: 900px) 20vw, 40vw'} widths={i === 1 ? [480, 800, 1100] : [360, 600, 900]} />
+              {liste.map((nom, j) => (
+                <div class:list={['bt-image', { 'est-visible': j === 0 }]} data-bt-image>
+                  <Photo nom={nom} eager={j === 0} alt="" sizes={i === 1 ? '(min-width: 900px) 28vw, 56vw' : '(min-width: 900px) 20vw, 40vw'} widths={i === 1 ? [480, 800, 1100] : [360, 600, 900]} />
+                </div>
+              ))}
             </div>
           </div>
         ))}
@@ -55,6 +66,33 @@ const positions = ['gauche', 'centre', 'droite'];
     {s(coins.basGauche) && <p class="bt-coin bt-coin-bas">{s(coins.basGauche)}</p>}
   </div>
 </section>
+
+<script>
+  // Défilement des photos : toutes les 3 secondes, un cadre change de photo,
+  // à tour de rôle (gauche, centre, droite). Rien ne bouge si l'appareil
+  // demande moins d'animations.
+  document.querySelectorAll<HTMLElement>('[data-bt-defile]').forEach((bandeau) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cadres = [...bandeau.querySelectorAll<HTMLElement>('.bt-photo-entree')]
+      .map((c) => [...c.querySelectorAll<HTMLElement>('[data-bt-image]')])
+      .filter((images) => images.length > 1);
+    if (!cadres.length) return;
+    const ordre = [1, 0, 2].filter((i) => i < cadres.length);
+    let tour = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      const images = cadres[ordre[tour % ordre.length]];
+      const actuelle = images.findIndex((im) => im.classList.contains('est-visible'));
+      const sortante = images[actuelle];
+      // la photo qui part reste visible dessous pendant que la suivante apparaît
+      sortante.classList.add('sortante');
+      sortante.classList.remove('est-visible');
+      images[(actuelle + 1) % images.length].classList.add('est-visible');
+      setTimeout(() => sortante.classList.remove('sortante'), 1800);
+      tour++;
+    }, 3000);
+  });
+</script>
 
 <style>
   .bt { position: relative; overflow: hidden; background: var(--vert-nuit); color: var(--beige); isolation: isolate; }
@@ -78,7 +116,11 @@ const positions = ['gauche', 'centre', 'droite'];
   .bt-photo { position: relative; flex: none; }
   .bt-photo-entree { position: relative; height: 100%; border-radius: 28px; overflow: hidden; background: var(--vert); animation: bt-monte 1.4s var(--ease) both; }
   .bt-photo-entree::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 51, 38, 0) 45%, rgba(20, 51, 38, 0.55) 78%, rgba(20, 51, 38, 0.9) 100%); }
-  .bt-photo :global(picture), .bt-photo :global(img) { width: 100%; height: 100%; }
+  .bt-image { position: absolute; inset: 0; }
+  [data-bt-defile] .bt-image { opacity: 0; transition: opacity 1.6s var(--ease); }
+  [data-bt-defile] .bt-image.est-visible { opacity: 1; z-index: 1; }
+  [data-bt-defile] .bt-image.sortante { opacity: 1; z-index: 0; transition: none; }
+  .bt-photo :global(picture), .bt-photo :global(img) { display: block; width: 100%; height: 100%; }
   .bt-photo :global(img) { object-fit: cover; }
   .bt-gauche, .bt-droite { width: clamp(8.5rem, 21vw, 19rem); aspect-ratio: 3 / 4; }
   .bt-centre { width: clamp(11.5rem, 29vw, 26rem); aspect-ratio: 4 / 5.4; z-index: 2; margin: 0 clamp(-3.5rem, -5vw, -1rem); }
@@ -87,9 +129,9 @@ const positions = ['gauche', 'centre', 'droite'];
   .bt-gauche .bt-photo-entree { animation-delay: 0.2s; }
   .bt-droite { margin-bottom: clamp(1.5rem, 4vw, 3.5rem); }
   .bt-droite .bt-photo-entree { animation-delay: 0.32s; }
-  .bt-gauche :global(img) { object-position: 50% 30%; }
-  .bt-centre :global(img) { object-position: 38% 30%; }
-  .bt-droite :global(img) { object-position: 70% 25%; }
+  .bt-gauche :global(img) { object-position: var(--pos, 50% 30%); }
+  .bt-centre :global(img) { object-position: var(--pos, 38% 30%); }
+  .bt-droite :global(img) { object-position: var(--pos, 70% 25%); }
   @keyframes bt-monte { from { opacity: 0; transform: translateY(40px) scale(0.97); } }
 
   .bt-titre { position: relative; z-index: 3; margin: -0.62em auto 0; max-width: 15ch; text-align: center; font-family: var(--serif); font-weight: 430; font-variation-settings: 'opsz' 144; letter-spacing: -0.035em; line-height: 0.95; font-size: clamp(2.6rem, 0.9rem + 7.4vw, 8.75rem); color: var(--beige); text-shadow: 0 1px 10px rgba(10, 30, 22, 0.28); text-wrap: balance; }

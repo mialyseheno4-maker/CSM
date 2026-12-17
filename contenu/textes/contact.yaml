@@ -3,8 +3,23 @@
 
 nom: |-
   Centre Sembana Mijoro
-adresse: |-
-  II FB 206 C Ambohidrano, Commune Sabotsy Namehana, Madagascar
+adresses:
+  - lieu: |-
+      Ambohibao
+    adresse: |-
+      Lot 142 FM-A Morondava, Ambohibao, Antananarivo
+    precision: |-
+      Siège social
+  - lieu: |-
+      Analamahitsy
+    adresse: ''
+    precision: |-
+      Atelier de couture et restaurant
+  - lieu: |-
+      Ambohidrano
+    adresse: |-
+      II FB 206 C Ambohidrano, Commune Sabotsy Namehana, Madagascar
+    precision: ''
 telephone: |-
   +261 34 42 459 29
 email: |-
@@ -12,16 +27,13 @@ email: |-
 site: |-
   www.csm-mada.mg
 libelle_adresse: |-
-  Adresse
+  Adresses
 libelle_telephone: |-
   Téléphone
 libelle_email: |-
   E-mail
 libelle_site: |-
   Site internet
-bouton_carte: |-
-  Voir sur la carte
-lien_carte: ''
 formulaire:
   titre: |-
     Écrivez-nous
@@ -33,3 +45,5 @@ formulaire:
     Message
   bouton: |-
     Envoyer
+bouton_carte: |-
+  Voir sur la carte

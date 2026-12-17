@@ -2,24 +2,22 @@
 import Base from '../../layouts/Base.astro';
 import BandeauTrio from '../../components/BandeauTrio.astro';
 import Photo from '../../components/Photo.astro';
-import { t, paras, accent } from '../../lib/contenu.js';
+import { t, paras } from '../../lib/contenu.js';
 
 const s = (v) => String(v ?? '').trim();
 const m = t.menu;
-const nc = t.accueil.nouveau_centre;
 const numero = (i) => String(i + 1).padStart(2, '0');
 
-// Deux photos par action : une grande, une plus petite en chevauchement
-const photosActions = {
-  education: ['apprentissage-individualise.jpg', 'sourire-classe.jpg'],
-  formation: ['remise-attestations.jpg', 'accompagnement-ecriture.jpg'],
-  accompagnement: ['kine-seance.jpg', 'ergotherapie.jpg'],
-  'activites-generatrices-de-revenus': ['atelier-couture.jpg', 'visite-atelier.jpg'],
-  sensibilisation: ['fela-allocution.jpg', 'sensibilisation-conference.jpg'],
+// Deux photos par action (choisies dans l'espace d'édition) : une grande, une plus petite en chevauchement.
+// Cadrage : la partie de la photo à garder visible quand le cadre est plus étroit que la photo.
+const cadrages = {
+  'sensibilisation-ecole.jpg': '18% center',
+  'sensibilisation-bibliotheque.jpg': '100% center',
+  'restaurant-comptoir.jpg': '0% center',
 };
+const cadrage = (nom) => cadrages[String(nom ?? '').split('/').pop()];
 
 const raccourcis = t.actions.map((a) => ({ libelle: s(a.titre), href: `#${a.ancre}` }));
-raccourcis.unshift({ libelle: s(m.actions_sous.services), href: '/nos-actions/services-du-nouveau-centre/' });
 const [premierParagraphe] = paras(t.actions[0].texte);
 ---
 <Base titre={s(m.actions)} description={premierParagraphe} enteteClair>
@@ -34,23 +32,20 @@ const [premierParagraphe] = paras(t.actions[0].texte);
     <div class="conteneur">
       <ol class="actions-liste" role="list">
         {t.actions.map((a, i) => {
-          const [grande, petite] = photosActions[a.ancre] ?? [];
+          const grande = s(a.photo);
+          const petite = s(a.photo_2);
           return (
-            <li id={a.ancre} class:list={['action', { inverse: i % 2 === 1 }]}>
+            <li id={a.ancre} class:list={['action', { inverse: i % 2 === 1, 'sans-petite': !petite }]}>
               <div class="action-media">
-                {grande && <div class="action-cadre action-grande"><div class="cadre revele-image"><Photo nom={grande} parallaxe class={a.ancre === 'sensibilisation' ? 'cadrage-gauche' : ''} sizes="(min-width: 1024px) 40vw, 90vw" widths={[480, 800, 1200, 1600]} /></div></div>}
-                {petite && <div class="action-cadre action-petite" data-vitesse="-10"><div class="cadre revele-image"><Photo nom={petite} sizes="(min-width: 1024px) 18vw, 45vw" widths={[360, 600, 900]} /></div></div>}
+                {grande && <div class="action-cadre action-grande"><div class="cadre revele-image" style={cadrage(grande) ? `--pos: ${cadrage(grande)}` : undefined}><Photo nom={grande} parallaxe sizes="(min-width: 1024px) 40vw, 90vw" widths={[480, 800, 1200, 1600]} /></div></div>}
+                {petite && <div class="action-cadre action-petite" data-vitesse="-10"><div class="cadre revele-image" style={cadrage(petite) ? `--pos: ${cadrage(petite)}` : undefined}><Photo nom={petite} sizes="(min-width: 1024px) 18vw, 45vw" widths={[360, 600, 900]} /></div></div>}
               </div>
               <div class="action-texte">
                 <p class="action-numero apparition" aria-hidden="true">{numero(i)}</p>
-                <p class="surtitre apparition">{s(a.etiquette)}</p>
                 <h2 class="titre-xl action-titre" data-lignes>{s(a.titre)}</h2>
                 <div class="prose action-prose">
                   {paras(a.texte).map((p, k) => <p class:list={['apparition', { 'action-intro': k === 0 }]}>{p}</p>)}
                 </div>
-                {a.ancre === 'accompagnement' && (
-                  <div class="apparition action-lien"><a href="/nos-actions/services-du-nouveau-centre/" class="lien">{s(m.actions_sous.services)}</a></div>
-                )}
               </div>
             </li>
           );
@@ -59,17 +54,6 @@ const [premierParagraphe] = paras(t.actions[0].texte);
     </div>
   </section>
 
-  <section class="section fond-vert vers-services">
-    <div class="conteneur vers-services-grille">
-      <div>
-        <p class="surtitre apparition">{s(nc.surtitre)}</p>
-        <h2 class="titre-xl" data-lignes set:html={accent(s(nc.titre), 'pensé pour chacun')} />
-      </div>
-      <div class="apparition vers-services-bouton">
-        <a href="/nos-actions/services-du-nouveau-centre/" class="btn btn-soleil" data-magnetique>{s(nc.bouton)}</a>
-      </div>
-    </div>
-  </section>
 </Base>
 
 <style>
@@ -88,7 +72,8 @@ const [premierParagraphe] = paras(t.actions[0].texte);
   .action-prose { max-width: 52ch; }
   .action-intro { font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem); line-height: 1.55; color: var(--vert); }
   .action-lien { margin-top: 2rem; }
-  .action :global(img.cadrage-gauche) { object-position: 14% center; }
+  .action-cadre .cadre :global(img) { object-position: var(--pos, center); }
+  .action.sans-petite .action-media { padding-bottom: 0; }
 
   @media (min-width: 1024px) {
     .action { grid-template-columns: 1.05fr 1fr; gap: clamp(4rem, 8vw, 8rem); }
@@ -97,7 +82,4 @@ const [premierParagraphe] = paras(t.actions[0].texte);
     .action.inverse .action-petite { right: auto; left: 0; }
   }
 
-  .vers-services-grille { display: grid; gap: 2.5rem; align-items: end; }
-  .vers-services-grille .titre-xl { max-width: 18ch; }
-  @media (min-width: 900px) { .vers-services-grille { grid-template-columns: 1fr auto; } }
 </style>

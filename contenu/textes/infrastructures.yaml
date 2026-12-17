@@ -8,22 +8,26 @@ sites:
       ambohibao
     nom: |-
       Ambohibao
-    sous_titre: |-
-      l’ancrage historique
+    titre: |-
+      Ambohibao : le site historique du CSM
     periode: |-
       Ancrage historique
-    role: |-
-      Le site historique des activités éducatives et de l’accompagnement.
+    sous_titre: ''
+    role: ''
     texte: |-
-      Site associé au développement des activités éducatives et à l’accompagnement des enfants et des jeunes. Lieu d’apprentissage du CSM, situé Lot 142 FM-A Morondava, Ambohibao (Antananarivo).
+      Situé à Ambohibao (Antananarivo), ce site est le berceau du CSM. C’est là qu’ont démarré les activités éducatives et l’accompagnement des enfants et des jeunes, et qu’ont battu, pendant des années, le cœur et le quotidien du centre.
+
+      En septembre 2026, ces activités ont été transférées à Ambohidrano, un site plus spacieux, pour accueillir les enfants dans de meilleures conditions. Ambohibao demeure aujourd’hui le siège social du CSM, mais il n’y a plus d’activités sur place.
   - ancre: |-
       analamahitsy
     nom: |-
       Analamahitsy
-    sous_titre: |-
-      l’autonomie par le travail
+    titre: |-
+      Analamahitsy
     periode: |-
       Inauguré le 14 juin 2018
+    sous_titre: |-
+      l’autonomie par le travail
     role: |-
       Infrastructure du 15e anniversaire du CSM.
     texte: |-
@@ -34,11 +38,13 @@ sites:
       ambohidrano
     nom: |-
       Ambohidrano
-    sous_titre: |-
-      une nouvelle étape
+    titre: |-
+      Ambohidrano
     periode: |-
       Inauguré le 28 octobre 2026
+    sous_titre: |-
+      une nouvelle étape
     role: |-
       Un espace plus vaste et mieux adapté.
     texte: |-
-      Le nouveau centre accueille les enfants et les jeunes handicapés. II FB 206 C Ambohidrano, commune Sabotsy Namehana. Kinésithérapie, ergothérapie, infirmerie et suivi médical, musicothérapie, accompagnement personnalisé et individuel, agriculture et élevage de poules.
+      Le site accueille les enfants et les jeunes handicapés. II FB 206 C Ambohidrano, commune Sabotsy Namehana. Kinésithérapie, ergothérapie, infirmerie et suivi médical, musicothérapie, accompagnement personnalisé et individuel, agriculture et élevage de poules.

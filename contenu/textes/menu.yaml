@@ -21,14 +21,14 @@ csm_sous:
 actions: |-
   Nos actions
 actions_sous:
-  services: |-
-    Services du nouveau centre
   education: |-
-    Éducation spécialisée
+    Prise en charge éducative
+  therapeutique: |-
+    Prise en charge thérapeutique
   formation: |-
     Formation professionnelle
-  accompagnement: |-
-    Accompagnement et suivi
+  internat: |-
+    Internat
   agr: |-
     Activités génératrices de revenus
   plaidoyer: |-
@@ -42,12 +42,10 @@ infrastructures_sous:
     Analamahitsy
   ambohidrano: |-
     Ambohidrano
-partenaires: |-
-  Marraines et partenaires
-actualites: |-
-  Actualités
+marraines: |-
+  Nos marraines et parrains
 galerie: |-
-  Galerie photos
+  Galerie
 soutenir: |-
   Nous soutenir
 contact: |-

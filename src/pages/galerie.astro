@@ -10,29 +10,29 @@ const s = (v) => String(v ?? '').trim();
 const titre = s(t.menu.galerie);
 const g = t.galerie;
 
-// Seules les photos rangées dans une catégorie apparaissent dans la galerie
+// Onglet « Photos » : les photos cochées « galerie », dans l'ordre de contenu/photos.yaml (les plus récentes en premier)
+const ongletPhotos = s(g.onglet_photos);
+const ongletVideos = s(g.onglet_videos);
 const photos = await Promise.all(
   toutesLesPhotos()
-    .filter((p) => s(p.categorie))
+    .filter((p) => p.galerie)
     .map(async (p) => {
       const grand = await getImage({ src: p.src, width: Math.min(process.env.APERCU ? 1400 : 1800, p.src.width), format: 'webp', quality: 72 });
-      return { ...p, categorie: s(p.categorie), grand: grand.src };
+      return { ...p, categorie: ongletPhotos, grand: grand.src };
     }),
 );
-// Vidéos (affichées en premier) : seulement celles dont le fichier existe dans public/videos
-const catVideos = s(g.categorie_videos);
+// Onglet « Vidéos » : seulement celles dont le fichier existe dans public/videos
 const videos = (await Promise.all(
   (g.videos || []).map(async (v) => {
     const fichier = nomFichier(v.fichier);
     const apercu = photo(s(v.image));
     if (!fichier || !existsSync(`public/videos/${fichier}`) || !apercu) return null;
     const grand = await getImage({ src: apercu.src, width: Math.min(1600, apercu.src.width), format: 'webp', quality: 72 });
-    return { video: `/videos/${fichier}`, fichier: apercu.fichier, legende: s(v.legende), alt: s(v.description), categorie: catVideos, grand: grand.src };
+    return { video: `/videos/${fichier}`, fichier: apercu.fichier, legende: s(v.legende), alt: s(v.description), categorie: ongletVideos, grand: grand.src };
   }),
 )).filter(Boolean);
-const elements = [...videos, ...photos];
-// Catégories dans l'ordre où elles apparaissent, seulement si elles contiennent des photos ou des vidéos
-const categories = [...new Set(elements.map((p) => p.categorie))].map((c) => ({ nom: c, nb: elements.filter((p) => p.categorie === c).length }));
+const elements = [...photos, ...videos];
+const onglets = [{ nom: ongletPhotos, nb: photos.length }, { nom: ongletVideos, nb: videos.length }].filter((o) => o.nb > 0);
 ---
 <Base titre={titre} description={`${titre} du Centre Sembana Mijoro`} enteteClair>
   <BandeauPage titre={titre} photo="activite-plein-air.jpg" />
@@ -40,22 +40,22 @@ const categories = [...new Set(elements.map((p) => p.categorie))].map((c) => ({ 
   <section class="section ga" data-galerie>
     <div class="conteneur">
       <div class="ga-filtres apparition" role="group" aria-label={s(g.filtrer)} data-filtres hidden>
-        <button type="button" class="ga-filtre" aria-pressed="true" data-filtre="">{s(g.tout)} <span class="ga-nb">{elements.length}</span></button>
-        {categories.map((c) => (
-          <button type="button" class="ga-filtre" aria-pressed="false" data-filtre={c.nom}>{c.nom} <span class="ga-nb">{c.nb}</span></button>
+        {onglets.map((c, i) => (
+          <button type="button" class="ga-filtre" aria-pressed={i === 0 ? 'true' : 'false'} data-filtre={c.nom}>{c.nom} <span class="ga-nb">{c.nb}</span></button>
         ))}
       </div>
 
       <ul class="ga-grille" role="list" data-grille>
         {elements.map((p, i) => (
           <li class="ga-item" data-categorie={p.categorie}>
-            <button type="button" class:list={['ga-carte', { 'ga-video': p.video }]} data-index={i} data-grand={p.grand} data-video={p.video} data-legende={p.legende} data-alt={p.alt} data-categorie={p.categorie} aria-label={`${p.video ? s(g.lire) : s(g.agrandir)} : ${p.legende || p.alt}`}>
+            <button type="button" class:list={['ga-carte', { 'ga-video': p.video }]} data-index={i} data-grand={p.grand} data-video={p.video} data-legende={p.legende} data-alt={p.alt} aria-label={`${p.video ? s(g.lire) : s(g.agrandir)} : ${p.legende || p.alt}`}>
               <Photo nom={p.fichier} alt={p.alt} sizes="(min-width: 1000px) 31vw, (min-width: 600px) 46vw, 92vw" widths={[400, 700, 1000]} />
               {p.video && <span class="ga-lecture" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l11-6.5z" /></svg></span>}
-              <span class="ga-voile" aria-hidden="true">
-                <span class="ga-cat">{p.categorie}</span>
-                {p.legende && <span class="ga-leg">{p.legende}</span>}
-              </span>
+              {p.legende && (
+                <span class="ga-voile" aria-hidden="true">
+                  <span class="ga-leg">{p.legende}</span>
+                </span>
+              )}
             </button>
           </li>
         ))}
@@ -94,18 +94,20 @@ const categories = [...new Set(elements.map((p) => p.categorie))].map((c) => ({ 
   const cpt = document.querySelector<HTMLElement>('[data-boite-cpt]');
   const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Filtres par catégorie (sans JavaScript, toutes les photos restent visibles) */
-  let actif = '';
+  /* Deux onglets : Photos et Vidéos (sans JavaScript, tout reste visible) */
+  let actif = filtres?.querySelector<HTMLElement>('[aria-pressed="true"]')?.dataset.filtre || '';
+  const premier = () => items.forEach((it) => (it.hidden = !!actif && it.dataset.categorie !== actif));
   const visibles = () => cartes.filter((c) => !c.closest('.ga-item')!.hidden);
   if (filtres) {
     filtres.hidden = false;
+    premier();
     filtres.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filtre]');
       if (!b || b.dataset.filtre === actif) return;
       actif = b.dataset.filtre || '';
       filtres.querySelectorAll('[data-filtre]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       const appliquer = () => {
-        items.forEach((it) => (it.hidden = !!actif && it.dataset.categorie !== actif));
+        premier();
         window.dispatchEvent(new Event('resize'));
       };
       const grille = document.querySelector<HTMLElement>('[data-grille]')!;

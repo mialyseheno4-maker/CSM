@@ -2,12 +2,12 @@
 /* « Ils l'ont dit » : témoignages de personnes qui soutiennent le Centre.
    Un témoignage à la fois, au centre, avec fondu doux toutes les 8 secondes
    (pas de défilement automatique si l'appareil demande moins d'animations).
-   Les textes se modifient dans contenu/textes/accueil.yaml (temoignages). */
+   Les textes se modifient dans contenu/textes/csm.yaml (temoignages). */
 import Photo from './Photo.astro';
 import { t, paras, accent, photo, oui } from '../lib/contenu.js';
 
 const s = (v) => String(v ?? '').trim();
-const tm = t.accueil.temoignages;
+const tm = t.csm.temoignages;
 const petitsMots = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'et', 'd’', 'l’']);
 const initiales = (texte) =>
   s(texte).split(/[\s,]+/).filter((m) => m && !petitsMots.has(m.toLowerCase())).slice(0, 2).map((m) => m.charAt(0).toUpperCase()).join('');

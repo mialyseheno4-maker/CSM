@@ -342,9 +342,6 @@ function lancer() {
     return () => piste?.removeEventListener('scroll', maj);
   });
 
-  // Sur ordinateur, les cartes du nouveau centre changent avec des flèches
-  // (voir src/scripts/navigation-cartes.js) : la page n'est plus bloquée.
-
   window.addEventListener('load', () => ScrollTrigger.refresh());
 }
 
