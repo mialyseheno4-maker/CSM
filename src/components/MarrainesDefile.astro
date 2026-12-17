@@ -15,7 +15,7 @@ const deux = (n) => String(n).padStart(2, '0');
 // Ordre chronologique, de la première marraine ou du premier parrain jusqu'à la plus récente
 const liste = (p.marraines || [])
   .filter((x) => !vide(x.nom))
-  .sort((a, b) => (Number(s(a.annee)) || 99999) - (Number(s(b.annee)) || 99999));
+  .sort((a, b) => (parseInt(s(a.annee), 10) || 99999) - (parseInt(s(b.annee), 10) || 99999));
 // Initiales affichées quand il n'y a pas de photo (sans « Mme », « M. »...)
 const initiales = (nom) => s(nom).replace(/\(.*?\)/g, '').split(/\s+/).filter((m) => m && !/^(Mme|M\.|Mlle|Dr)$/i.test(m)).slice(0, 2).map((m) => m[0].toUpperCase()).join('');
 // cadrage : « entier » (photo montrée en entier en haut) ou une position, par exemple « 50% 20% »
