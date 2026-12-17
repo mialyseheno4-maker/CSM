@@ -115,7 +115,7 @@ const positions = ['gauche', 'centre', 'droite'];
   .bt-photos { display: flex; justify-content: center; align-items: flex-end; }
   .bt-photo { position: relative; flex: none; }
   .bt-photo-entree { position: relative; height: 100%; border-radius: 28px; overflow: hidden; background: var(--vert); animation: bt-monte 1.4s var(--ease) both; }
-  .bt-photo-entree::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 51, 38, 0) 45%, rgba(20, 51, 38, 0.55) 78%, rgba(20, 51, 38, 0.9) 100%); }
+  .bt-photo-entree::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(20, 51, 38, 0) 45%, rgba(20, 51, 38, 0.55) 78%, rgba(20, 51, 38, 0.9) 100%); }
   .bt-image { position: absolute; inset: 0; }
   [data-bt-defile] .bt-image { opacity: 0; transition: opacity 1.6s var(--ease); }
   [data-bt-defile] .bt-image.est-visible { opacity: 1; z-index: 1; }
