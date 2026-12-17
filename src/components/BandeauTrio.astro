@@ -12,19 +12,21 @@ interface Props {
   coins?: { hautGauche?: string; hautDroite?: string; basGauche?: string };
   raccourcis?: { libelle: string; href: string }[];
   cadrages?: [string, string, string]; // position de chaque photo dans son cadre, par exemple « 50% 30% »
-  defilement?: string[]; // facultatif : toutes ces photos passent à tour de rôle dans les trois cadres
+  defilement?: string[]; // facultatif : ces photos tournent, et chacune passe à son tour au centre
 }
 const { titre, photos, parents = [], coins = {}, raccourcis = [], cadrages, defilement = [] } = Astro.props;
-// Avec un défilement, chaque cadre reçoit une photo sur trois de la liste :
-// chaque personne apparaît ainsi une fois, et toutes passent à tour de rôle.
-const series = defilement.length >= 3
-  ? [0, 1, 2].map((i) => defilement.filter((_, j) => j % 3 === i))
-  : photos.map((nom) => [nom]);
+// Rotation : la photo 0 commence au centre, la dernière à gauche, la suivante à droite.
+const tourne = defilement.length >= 3;
+const n = defilement.length;
+const place = (j: number) => {
+  const r = (j + n) % n;
+  return r === 0 ? 'centre' : r === 1 ? 'droite' : r === n - 1 ? 'gauche' : r === n - 2 ? 'sortie' : 'attente';
+};
 const accueil = t.menu.accueil.trim();
 const s = (v?: string) => String(v ?? '').trim();
 const positions = ['gauche', 'centre', 'droite'];
 ---
-<section class="bt" data-bandeau-trio data-premier-ecran data-bt-defile={defilement.length >= 3 ? '' : undefined}>
+<section class="bt" data-bandeau-trio data-premier-ecran >
 
   <div class="conteneur bt-contenu">
     <div class="bt-haut">
@@ -41,19 +43,27 @@ const positions = ['gauche', 'centre', 'droite'];
     </nav>
 
     <div class="bt-scene">
-      <div class="bt-photos" aria-hidden="true">
-        {series.map((liste, i) => (
-          <div class:list={['bt-photo', `bt-${positions[i]}`]} style={cadrages?.[i] ? `--pos: ${cadrages[i]}` : undefined}>
-            <div class="bt-photo-entree">
-              {liste.map((nom, j) => (
-                <div class:list={['bt-image', { 'est-visible': j === 0 }]} data-bt-image>
-                  <Photo nom={nom} eager={j === 0} alt="" sizes={i === 1 ? '(min-width: 900px) 28vw, 56vw' : '(min-width: 900px) 20vw, 40vw'} widths={i === 1 ? [480, 800, 1100] : [360, 600, 900]} />
-                </div>
-              ))}
+      {tourne ? (
+        <div class="bt-photos bt-ronde" aria-hidden="true" data-bt-ronde>
+          {defilement.map((nom, j) => (
+            <div class:list={['bt-carte', `est-${place(j)}`]} data-bt-carte>
+              <div class="bt-photo-entree">
+                <Photo nom={nom} eager={j < 2 || j === n - 1} alt="" sizes="(min-width: 900px) 28vw, 56vw" widths={[480, 800, 1100]} />
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      ) : (
+        <div class="bt-photos" aria-hidden="true">
+          {photos.map((nom, i) => (
+            <div class:list={['bt-photo', `bt-${positions[i]}`]} style={cadrages?.[i] ? `--pos: ${cadrages[i]}` : undefined}>
+              <div class="bt-photo-entree">
+                <Photo nom={nom} eager alt="" sizes={i === 1 ? '(min-width: 900px) 28vw, 56vw' : '(min-width: 900px) 20vw, 40vw'} widths={i === 1 ? [480, 800, 1100] : [360, 600, 900]} />
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
       <h1 class="bt-titre" data-lignes>{titre}</h1>
     </div>
 
@@ -68,28 +78,24 @@ const positions = ['gauche', 'centre', 'droite'];
 </section>
 
 <script>
-  // Défilement des photos : toutes les 3 secondes, un cadre change de photo,
-  // à tour de rôle (gauche, centre, droite). Rien ne bouge si l'appareil
-  // demande moins d'animations.
-  document.querySelectorAll<HTMLElement>('[data-bt-defile]').forEach((bandeau) => {
+  // Rotation des photos : toutes les 3 secondes, chaque photo avance d'une
+  // place (droite, puis centre, puis gauche), si bien que chacune passe à son
+  // tour au centre. Seules la position et la transparence changent, ce qui
+  // reste fluide. Rien ne bouge si l'appareil demande moins d'animations.
+  document.querySelectorAll<HTMLElement>('[data-bt-ronde]').forEach((ronde) => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const cadres = [...bandeau.querySelectorAll<HTMLElement>('.bt-photo-entree')]
-      .map((c) => [...c.querySelectorAll<HTMLElement>('[data-bt-image]')])
-      .filter((images) => images.length > 1);
-    if (!cadres.length) return;
-    const ordre = [1, 0, 2].filter((i) => i < cadres.length);
-    let tour = 0;
+    const cartes = [...ronde.querySelectorAll<HTMLElement>('[data-bt-carte]')];
+    const n = cartes.length;
+    const places = ['est-centre', 'est-droite', 'est-gauche', 'est-sortie', 'est-attente'];
+    const place = (r: number) => (r === 0 ? 'est-centre' : r === 1 ? 'est-droite' : r === n - 1 ? 'est-gauche' : r === n - 2 ? 'est-sortie' : 'est-attente');
+    let centre = 0;
     setInterval(() => {
       if (document.hidden) return;
-      const images = cadres[ordre[tour % ordre.length]];
-      const actuelle = images.findIndex((im) => im.classList.contains('est-visible'));
-      const sortante = images[actuelle];
-      // la photo qui part reste visible dessous pendant que la suivante apparaît
-      sortante.classList.add('sortante');
-      sortante.classList.remove('est-visible');
-      images[(actuelle + 1) % images.length].classList.add('est-visible');
-      setTimeout(() => sortante.classList.remove('sortante'), 1800);
-      tour++;
+      centre = (centre + 1) % n;
+      cartes.forEach((carte, j) => {
+        carte.classList.remove(...places);
+        carte.classList.add(place((j - centre + n) % n));
+      });
     }, 3000);
   });
 </script>
@@ -116,11 +122,20 @@ const positions = ['gauche', 'centre', 'droite'];
   .bt-photo { position: relative; flex: none; }
   .bt-photo-entree { position: relative; height: 100%; border-radius: 28px; overflow: hidden; background: var(--vert); animation: bt-monte 1.4s var(--ease) both; }
   .bt-photo-entree::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(20, 51, 38, 0) 45%, rgba(20, 51, 38, 0.55) 78%, rgba(20, 51, 38, 0.9) 100%); }
-  .bt-image { position: absolute; inset: 0; }
-  [data-bt-defile] .bt-image { opacity: 0; transition: opacity 1.6s var(--ease); }
-  [data-bt-defile] .bt-image.est-visible { opacity: 1; z-index: 1; }
-  [data-bt-defile] .bt-image.sortante { opacity: 1; z-index: 0; transition: none; }
-  .bt-photo :global(picture), .bt-photo :global(img) { display: block; width: 100%; height: 100%; }
+
+  /* Rotation (page des marraines et parrains) : toutes les cartes ont la taille
+     de la carte du centre ; celles des côtés sont réduites et décalées. */
+  .bt-ronde { --l: clamp(11.5rem, 29vw, 26rem); position: relative; height: calc(var(--l) * 1.35); }
+  .bt-carte { position: absolute; left: 50%; bottom: 0; width: var(--l); height: 100%; margin-left: calc(var(--l) / -2); transform-origin: 50% 100%; transition: transform 1.1s var(--ease), opacity 1.1s var(--ease); will-change: transform, opacity; }
+  .bt-carte :global(img) { object-position: 50% 25%; }
+  .bt-carte.est-centre { transform: none; z-index: 3; }
+  .bt-carte.est-gauche { transform: translate3d(calc(var(--l) * -0.66), calc(var(--l) * -0.12), 0) scale(0.72); z-index: 2; }
+  .bt-carte.est-droite { transform: translate3d(calc(var(--l) * 0.66), calc(var(--l) * -0.12), 0) scale(0.72); z-index: 2; }
+  .bt-carte.est-sortie { transform: translate3d(calc(var(--l) * -1.1), calc(var(--l) * -0.12), 0) scale(0.5); opacity: 0; z-index: 1; }
+  .bt-carte.est-attente { transform: translate3d(calc(var(--l) * 1.1), calc(var(--l) * -0.12), 0) scale(0.5); opacity: 0; z-index: 1; }
+  .bt-carte .bt-photo-entree { height: 100%; }
+  .bt-photo :global(picture), .bt-photo :global(img), .bt-carte :global(picture), .bt-carte :global(img) { display: block; width: 100%; height: 100%; }
+  .bt-carte :global(img) { object-fit: cover; }
   .bt-photo :global(img) { object-fit: cover; }
   .bt-gauche, .bt-droite { width: clamp(8.5rem, 21vw, 19rem); aspect-ratio: 3 / 4; }
   .bt-centre { width: clamp(11.5rem, 29vw, 26rem); aspect-ratio: 4 / 5.4; z-index: 2; margin: 0 clamp(-3.5rem, -5vw, -1rem); }
@@ -145,6 +160,7 @@ const positions = ['gauche', 'centre', 'droite'];
     .bt-centre { width: 54vw; margin: 0 -12vw; }
     .bt-coin { font-size: 0.68rem; letter-spacing: 0.2em; }
     .bt-titre { margin-top: -0.5em; }
+    .bt-ronde { --l: 54vw; }
   }
-  @media (prefers-reduced-motion: reduce) { .bt-photo-entree { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .bt-photo-entree { animation: none; } .bt-carte { transition: none; } }
 </style>
