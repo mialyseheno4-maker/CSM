@@ -17,6 +17,7 @@ export const ORDINATEUR = '(min-width: 1025px) and (pointer: fine)';
  * @param {(i: number) => void} [o.activer]  appelé au passage en mode ordinateur
  * @param {() => void} [o.desactiver]       appelé au retour en mode tablette / téléphone
  * @param {() => number} [o.depart]         position de départ à l'activation
+ * @param {string} [o.ecrans]               écrans où la navigation est active (par défaut : ordinateur)
  */
 export function navigationCartes(zone, o) {
   const fc = zone.querySelector('[data-fc]');
@@ -25,7 +26,7 @@ export function navigationCartes(zone, o) {
   const suiv = fc.querySelector('[data-fc-suiv]');
   const annonce = fc.querySelector('[data-fc-annonce]');
   const modele = annonce?.dataset.modele || '{n} / {total}';
-  const mq = window.matchMedia(ORDINATEUR);
+  const mq = window.matchMedia(o.ecrans || ORDINATEUR);
   let i = 0;
   let ctrl = null;
 

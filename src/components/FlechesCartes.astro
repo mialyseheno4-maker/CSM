@@ -1,9 +1,8 @@
 ---
-/* Flèches « précédente / suivante » des sections à cartes (ordinateur seulement).
-   Utilisées par « Nos marraines et parrains ».
-   Cachées sur tablette et téléphone : elles n'apparaissent que lorsque le
-   script ajoute la classe « fleches-actif » à la section (voir
-   src/scripts/navigation-cartes.js). */
+/* Flèches « précédente / suivante » des sections à cartes.
+   Utilisées par « Nos marraines et parrains », sur tous les écrans.
+   Elles n'apparaissent que lorsque le script ajoute la classe
+   « fleches-actif » à la section (voir src/scripts/navigation-cartes.js). */
 import { t } from '../lib/contenu.js';
 const s = (v: unknown) => String(v ?? '').trim();
 interface Props { class?: string }
@@ -21,9 +20,7 @@ const { class: classe = '' } = Astro.props;
 
 <style>
   .fc { display: none; }
-  @media (min-width: 1025px) and (pointer: fine) {
-    :global(.fleches-actif) .fc { display: flex; align-items: center; gap: 0.75rem; }
-  }
+  :global(.fleches-actif) .fc { display: flex; align-items: center; gap: 0.75rem; }
   .fc-bouton {
     display: grid; place-items: center; width: 3.25rem; height: 3.25rem; padding: 0;
     border: 1px solid var(--beige); border-radius: 50%; background: rgba(20, 51, 38, 0.55);
@@ -31,7 +28,9 @@ const { class: classe = '' } = Astro.props;
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
   }
   .fc-bouton svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  .fc-bouton:hover:not(:disabled) { background: var(--soleil); border-color: var(--soleil); color: var(--vert-nuit); }
+  @media (hover: hover) {
+    .fc-bouton:hover:not(:disabled) { background: var(--soleil); border-color: var(--soleil); color: var(--vert-nuit); }
+  }
   .fc-bouton:focus-visible { outline: 2px solid var(--soleil); outline-offset: 3px; }
   .fc-bouton:disabled { opacity: 0.35; cursor: default; }
   @media (prefers-reduced-motion: reduce) { .fc-bouton { transition: none; } }

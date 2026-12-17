@@ -1,11 +1,9 @@
 ---
 /* Section « Nos marraines et parrains ».
-   Tablette et téléphone : la section reste fixée à l'écran pendant que les
-   cartes défilent une par une au rythme du défilement.
-   Ordinateur (plus de 1024 px) : la page défile normalement et les cartes
-   changent avec les flèches, le clavier, la souris ou le pavé tactile.
-   Sans JavaScript, ou si la personne a demandé moins d'animations (sauf sur
-   ordinateur), toutes les cartes s'affichent simplement l'une sous l'autre. */
+   Sur tous les écrans, la page défile normalement : c'est le visiteur qui
+   change de carte avec les deux flèches (ou le clavier, la souris, le pavé
+   tactile, ou en faisant glisser le doigt de côté sur téléphone).
+   Sans JavaScript, toutes les cartes s'affichent simplement l'une sous l'autre. */
 import Photo from './Photo.astro';
 import FlechesCartes from './FlechesCartes.astro';
 import { t, vide } from '../lib/contenu.js';
@@ -200,6 +198,7 @@ const total = liste.length;
       depart: () => Math.max(0, actif),
       activer: () => { arreterDefile(); section.classList.add('anime'); },
       desactiver: () => { arreterDefile(); demarrerDefile(); },
+      ecrans: 'all',
     });
   }
 </script>
@@ -260,7 +259,7 @@ const total = liste.length;
 
   /* Version ordinateur : hauteur normale, cartes changées avec les flèches */
   .md-fleches { margin-top: 1.5rem; }
-  .md:global(.fleches-actif) .md-scene { cursor: grab; }
+  .md:global(.fleches-actif) .md-scene { cursor: grab; touch-action: pan-y; }
   .md:global(.fleches-actif.fleches-glisse) .md-scene { cursor: grabbing; user-select: none; }
   .md:global(.fleches-actif) .md-carte[data-pos='s1'],
   .md:global(.fleches-actif) .md-carte[data-pos='s2'] { cursor: pointer; }
