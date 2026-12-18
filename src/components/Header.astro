@@ -13,7 +13,7 @@ const bouton = navigation.find((n) => n.bouton);
 <header class:list={['entete', { 'entete-clair': clair, 'entete-pilules': pilules }]} data-entete>
   <div class="entete-barre conteneur">
     <a href="/" class="marque" aria-label={`${t.site.nom.trim()}, retour à l’accueil`}>
-      <Image src={logo} alt="" width={240} height={179} densities={[1, 2]} class="marque-logo" loading="eager" />
+      <Image src={logo} alt="" width={352} height={263} densities={[1, 2]} class="marque-logo" loading="eager" />
     </a>
 
     <nav class="nav-bureau" aria-label="Navigation principale">
@@ -112,11 +112,12 @@ const bouton = navigation.find((n) => n.bouton);
     text-decoration: none;
     transition: padding 0.5s var(--ease);
   }
-  .marque-logo { display: block; width: 7.5rem; height: auto; transition: width 0.5s var(--ease); }
+  .marque-logo { display: block; width: 11rem; height: auto; transition: width 0.5s var(--ease); }
   .defile .marque { padding: 0.4rem 0.55rem 0.45rem; }
-  .defile .marque-logo { width: 5.4rem; }
+  .defile .marque-logo { width: 7.5rem; }
   .marque:focus-visible { outline: 3px solid var(--soleil); outline-offset: 3px; }
-  @media (max-width: 480px) { .marque-logo { width: 6rem; } .defile .marque-logo { width: 4.8rem; } }
+  @media (max-width: 1023px) { .marque-logo { width: 9rem; } .defile .marque-logo { width: 6.5rem; } }
+  @media (max-width: 480px) { .marque-logo { width: 8.25rem; } .defile .marque-logo { width: 6rem; } }
 
   .nav-bureau { display: none; align-items: center; gap: 1.75rem; }
   .nav-bureau > ul { display: flex; align-items: center; gap: clamp(1rem, 1.6vw, 1.8rem); list-style: none; padding: 0; }

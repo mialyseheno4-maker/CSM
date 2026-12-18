@@ -155,7 +155,7 @@ const titreAccueil = { petit, lignes: m3 ? [m3[1], m3[2], m3[3]] : [suite] };
   /* Tablette et téléphone : bande d'ovales en haut, texte centré dessous */
   @media (max-width: 1099px) {
     .accueil { display: block; min-height: 0; }
-    .ac-ovales { position: relative; display: flex; justify-content: center; align-items: flex-start; gap: clamp(1rem, 3vw, 2rem); padding-top: 6.5rem; overflow: hidden; height: calc(6.5rem + 24rem); }
+    .ac-ovales { position: relative; display: flex; justify-content: center; align-items: flex-start; gap: clamp(1rem, 3vw, 2rem); padding-top: 8.5rem; overflow: hidden; height: calc(8.5rem + 24rem); }
     .ac-ovale { position: relative; left: auto; top: auto; bottom: auto; height: auto; translate: none; flex: none; aspect-ratio: 5 / 8; border-radius: 999px; border-top: 1.5px solid rgba(235, 220, 178, 0.75); }
     .ac-lignes { display: none; }
     .o1 { width: 11rem; order: 2; margin-top: 1rem; }
@@ -167,7 +167,7 @@ const titreAccueil = { petit, lignes: m3 ? [m3[1], m3[2], m3[3]] : [suite] };
     .ac-boutons { justify-content: center; }
   }
   @media (max-width: 699px) {
-    .ac-ovales { padding-top: 6rem; height: calc(6rem + 15.75rem); gap: 0.9rem; }
+    .ac-ovales { padding-top: 8rem; height: calc(8rem + 15.75rem); gap: 0.9rem; }
     .ac-script { font-size: clamp(1.9rem, 1.1rem + 3.4vw, 2.4rem); }
     .o1 { width: 6rem; margin-top: 3rem; }
     .o3 { width: 8.25rem; margin-top: 0.75rem; }
