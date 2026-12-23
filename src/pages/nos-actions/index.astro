@@ -75,6 +75,10 @@ const [premierParagraphe] = paras(t.actions[0].texte);
   .action-cadre .cadre :global(img) { object-position: var(--pos, center); }
   .action.sans-petite .action-media { padding-bottom: 0; }
 
+  /* Téléphone et tablette (une seule colonne) : titre, puis texte, puis photos */
+  @media (max-width: 1023px) {
+    .action-media { order: 2; }
+  }
   @media (min-width: 1024px) {
     .action { grid-template-columns: 1.05fr 1fr; gap: clamp(4rem, 8vw, 8rem); }
     .action.inverse .action-media { order: 2; }

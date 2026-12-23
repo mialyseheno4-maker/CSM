@@ -42,16 +42,6 @@ photos:
     legende: Interview le jour de l’inauguration
     galerie: true
 
-  - fichier: /photos/therapie-barres.jpg
-    description: Un kinésithérapeute accompagne un garçon qui marche entre les barres parallèles
-    legende: ''
-    galerie: true
-
-  - fichier: /photos/therapie-fauteuil.jpg
-    description: Un thérapeute accroupi travaille les mains d’une jeune femme en fauteuil roulant
-    legende: ''
-    galerie: true
-
   - fichier: /photos/internat-dortoir.jpg
     description: Un garçon souriant assis sur son lit dans le dortoir de l’internat
     legende: ''
@@ -632,18 +622,8 @@ photos:
     legende: Rakotomamonjy Evelyne, marraine 2010
     galerie: false
 
-  - fichier: /photos/ambohidrano-cour.jpg
-    description: Le centre d’Ambohidrano, ses bâtiments en brique de plain-pied autour d’une cour avec pelouse, allées et kiosque au toit de chaume, sous un ciel bleu
-    legende: Le centre d’Ambohidrano
-    galerie: false
-
   - fichier: /photos/temoin-ased.jpg
     description: Photo du témoin de l’ASED
-    legende: ''
-    galerie: false
-
-  - fichier: /photos/temoin-fredy-rajaonera.jpg
-    description: Fredy Rajaonera, Syndicat des Industries de Madagascar
     legende: ''
     galerie: false
 

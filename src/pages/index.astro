@@ -53,10 +53,6 @@ const titreAccueil = { petit, lignes: m3 ? [m3[1], m3[2], m3[3]] : [suite] };
           {titreAccueil.lignes.map((l, i) => <span class:list={['ac-script apparition', i % 2 ? 'clair' : 'soleil']}>{l}</span>)}
         </h1>
         <p class="ac-para apparition">{a.bandeau.texte}</p>
-        <div class="ac-boutons apparition">
-          <a href="/le-csm/" class="ac-btn">{a.bandeau.bouton_1}</a>
-          <a href="/nos-actions/" class="ac-btn">{a.bandeau.bouton_2}</a>
-        </div>
       </div>
     </div>
   </section>
@@ -145,12 +141,7 @@ const titreAccueil = { petit, lignes: m3 ? [m3[1], m3[2], m3[3]] : [suite] };
   .ac-script { font-family: 'Playball', cursive; font-size: clamp(2.4rem, 1.2rem + 3.3vw, 4.7rem); line-height: 1.12; text-shadow: 0 1px 10px rgba(10, 30, 22, 0.28); }
   .ac-script.soleil { color: var(--soleil); }
   .ac-script.clair { color: #fbf8f1; }
-  .ac-para { font-family: var(--serif); font-variation-settings: 'opsz' 24; font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.22rem); line-height: 1.6; color: rgba(251, 248, 241, 0.92); max-width: 42ch; margin-bottom: clamp(2.5rem, 7vh, 4.5rem); }
-
-  .ac-boutons { display: flex; flex-wrap: wrap; gap: clamp(1rem, 2.5vw, 2.25rem); }
-  .ac-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.2rem; min-width: 13rem; padding: 0.85rem 1.8rem; border: 1px solid rgba(235, 220, 178, 0.6); border-radius: 999px; background: rgba(251, 248, 241, 0.1); color: #fbf8f1; font-weight: 600; font-size: 0.98rem; text-decoration: none; transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease); }
-  .ac-btn:hover { background: var(--soleil); border-color: var(--soleil); color: var(--vert-nuit); }
-  .ac-btn:focus-visible { outline: 3px solid var(--soleil); outline-offset: 4px; background: var(--soleil); border-color: var(--soleil); color: var(--vert-nuit); }
+  .ac-para { font-family: var(--serif); font-variation-settings: 'opsz' 24; font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.22rem); line-height: 1.6; color: rgba(251, 248, 241, 0.92); max-width: 42ch; margin-bottom: 0; }
 
   /* Tablette et téléphone : bande d'ovales en haut, texte centré dessous */
   @media (max-width: 1099px) {
@@ -161,10 +152,9 @@ const titreAccueil = { petit, lignes: m3 ? [m3[1], m3[2], m3[3]] : [suite] };
     .o1 { width: 11rem; order: 2; margin-top: 1rem; }
     .o3 { width: 12.5rem; order: 3; margin-top: 2.5rem; }
     .o2 { width: 10rem; order: 4; margin-top: 0; }
-    .ac-contenu { padding: 1rem 1.5rem 5rem; }
+    .ac-contenu { padding: 1rem 1.5rem 4.5rem; }
     .ac-texte { margin: 0 auto; text-align: center; }
     .ac-para { margin-left: auto; margin-right: auto; }
-    .ac-boutons { justify-content: center; }
   }
   @media (max-width: 699px) {
     .ac-ovales { padding-top: 8rem; height: calc(8rem + 15.75rem); gap: 0.9rem; }
@@ -172,10 +162,7 @@ const titreAccueil = { petit, lignes: m3 ? [m3[1], m3[2], m3[3]] : [suite] };
     .o1 { width: 6rem; margin-top: 3rem; }
     .o3 { width: 8.25rem; margin-top: 0.75rem; }
     .o2 { width: 6rem; margin-top: 3.5rem; }
-    .ac-btn { min-width: 0; }
-    .ac-contenu { padding-bottom: 4rem; }
-    .ac-boutons { flex-direction: column; }
-    .ac-btn { width: 100%; }
+    .ac-contenu { padding-bottom: 3.5rem; }
   }
   @media (prefers-reduced-motion: reduce) { .ac-ovale img, .ac-ovale img.visible { transition: none; transform: none; } }
 </style>

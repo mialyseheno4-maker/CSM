@@ -181,12 +181,6 @@ content:
         label: Texte
         type: text
         description: Une ligne vide = un nouveau paragraphe.
-      - name: bouton_1
-        label: Bouton 1
-        type: string
-      - name: bouton_2
-        label: Bouton 2
-        type: string
       - name: mention
         label: Mention
         type: string
@@ -308,55 +302,6 @@ content:
         label: Équipements
         type: text
         description: Une ligne vide = un nouveau paragraphe.
-    - name: temoignages
-      label: Témoignages « Ils l’ont dit »
-      type: object
-      fields:
-      - name: titre
-        label: Titre
-        type: string
-      - name: mot_en_italique
-        label: Mot mis en valeur
-        type: string
-        description: Mot du titre mis en valeur, écrit exactement comme dans le titre.
-      - name: precedent
-        label: Bouton précédent
-        type: string
-      - name: suivant
-        label: Bouton suivant
-        type: string
-      - name: aller_a
-        label: Bouton d’accès à un témoignage
-        type: string
-      - name: liste
-        label: Liste
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: '{index}. {fonction}'
-        fields:
-        - name: texte
-          label: Texte
-          type: text
-          description: Une ligne vide = un nouveau paragraphe.
-        - name: nom
-          label: Nom
-          type: text
-          description: Une ligne vide = un nouveau paragraphe.
-        - name: fonction
-          label: Fonction ou organisation
-          type: string
-        - name: photo
-          label: Photo
-          type: image
-          options:
-            media: photos
-        - name: logo
-          label: L’image est un logo
-          type: boolean
-          description: 'Cocher si l’image est un logo : il est montré en entier sur fond clair.'
-        description: Le nom peut rester vide. Sans photo, les initiales s’affichent en doré dans un rond vert.
   - name: textes-fondatrice
     label: Les mots de la fondatrice
     type: file

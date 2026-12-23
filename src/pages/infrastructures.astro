@@ -12,14 +12,14 @@ const inf = t.infrastructures;
 const photosSites = {
   ambohibao: ['ambohibao-batiment.jpg'],
   analamahitsy: ['analamahitsy-batiment.jpg', 'atelier-couture.jpg'],
-  ambohidrano: ['ambohidrano-cour.jpg', 'activite-plein-air.jpg'],
+  ambohidrano: ['centre-ambohidrano.jpg', 'activite-plein-air.jpg'],
 };
 const raccourcis = inf.sites.map((x) => ({ libelle: s(x.nom), href: `#${x.ancre}` }));
 ---
 <Base titre={s(m.infrastructures)} description={s(inf.introduction)} enteteClair>
   <BandeauTrio
     titre={s(m.infrastructures)}
-    photos={['ambohibao-batiment.jpg', 'analamahitsy-batiment.jpg', 'ambohidrano-cour.jpg']}
+    photos={['ambohibao-batiment.jpg', 'analamahitsy-batiment.jpg', 'centre-ambohidrano.jpg']}
     coins={{ hautGauche: s(t.fondatrice.bandeau_haut_gauche), hautDroite: s(t.fondatrice.bandeau_haut_droite) }}
     raccourcis={raccourcis}
   />
