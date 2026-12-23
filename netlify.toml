@@ -28,3 +28,76 @@
   from = "/nos-actions/services-du-nouveau-centre/*"
   to = "/nos-actions/"
   status = 301
+
+# Pages de l'ancien site csm-mada.mg : les anciens liens (Google, favoris, partages) mènent à la bonne page du nouveau site.
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/a-propos.html"
+  to = "/le-csm/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/a-propos"
+  to = "/le-csm/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/activites.html"
+  to = "/nos-actions/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/activites"
+  to = "/nos-actions/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/actualites.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/marraine.html"
+  to = "/marraines-et-parrains/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/marraine"
+  to = "/marraines-et-parrains/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/nous-soutenir.html"
+  to = "/nous-soutenir/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/photos.html"
+  to = "/galerie/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/photos"
+  to = "/galerie/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact.html"
+  to = "/contact/"
+  status = 301
+  force = true
