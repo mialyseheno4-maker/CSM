@@ -3,14 +3,14 @@ import { Image } from 'astro:assets';
 import logo from '../assets/photos/logo.png';
 import { navigation } from '../lib/navigation.js';
 import { t } from '../lib/contenu.js';
-interface Props { clair?: boolean; pilules?: boolean; }
-const { clair = false, pilules = false } = Astro.props;
+interface Props { clair?: boolean; }
+const { clair = false } = Astro.props;
 const chemin = Astro.url.pathname;
 const actif = (href: string) => (href === '/' ? chemin === '/' : chemin.startsWith(href.split('#')[0]));
 const principaux = navigation.filter((n) => n.href !== '/' && !n.bouton);
 const bouton = navigation.find((n) => n.bouton);
 ---
-<header class:list={['entete', { 'entete-clair': clair, 'entete-pilules': pilules }]} data-entete>
+<header class:list={['entete', { 'entete-clair': clair }]} data-entete>
   <div class="entete-barre conteneur">
     <a href="/" class="marque" aria-label={`${t.site.nom.trim()}, retour à l’accueil`}>
       <Image src={logo} alt="" width={352} height={263} densities={[1, 2]} class="marque-logo" loading="eager" />
@@ -191,14 +191,27 @@ const bouton = navigation.find((n) => n.bouton);
   :global(.menu-ouvert) .bouton-menu-traits span:first-child { top: calc(50% - 0.75px); transform: rotate(45deg); }
   :global(.menu-ouvert) .bouton-menu-traits span:last-child { top: calc(50% - 0.75px); transform: rotate(-45deg); }
 
-  /* Variante « pilules » (facultative) : liens en petites capsules au filet doré tant que la page n'a pas défilé */
-  .entete-pilules:not(.defile) .nav-bureau > ul { gap: 0.5rem; }
-  .entete-pilules:not(.defile) .nav-lien { padding: 0.5rem 1rem; border: 1px solid rgba(217, 185, 122, 0.45); border-radius: 999px; transition: background-color 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease); }
-  .entete-pilules:not(.defile) .nav-lien::after { display: none; }
-  .entete-pilules:not(.defile) .nav-lien:hover, .entete-pilules:not(.defile) .nav-lien:focus-visible, .entete-pilules:not(.defile) .nav-lien.actif { background: var(--soleil); border-color: var(--soleil); color: var(--vert-nuit); }
-  .entete-pilules:not(.defile) .bouton-menu { padding: 0.55rem 1.1rem; border: 1px solid rgba(217, 185, 122, 0.45); border-radius: 999px; }
-  :global(.menu-ouvert) .entete-pilules .bouton-menu { border-color: transparent; }
-  .entete-pilules:not(.defile) .sous-menu { padding-top: 0.5rem; }
+  /* Liens du menu en ovales allongés (pilules), bien visibles sur fond clair comme sur photo sombre */
+  .nav-bureau > ul { gap: 0.5rem; }
+  .nav-lien {
+    padding: 0.55rem 1.05rem;
+    border: 1px solid rgba(20, 51, 38, 0.32);
+    border-radius: 999px;
+    background: rgba(251, 248, 241, 0.72);
+    font-weight: 600;
+    transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
+  }
+  .nav-lien::after { display: none; }
+  .entete-clair:not(.defile) .nav-lien { border-color: rgba(235, 220, 178, 0.6); background: rgba(251, 248, 241, 0.1); color: #fbf8f1; }
+  .nav-lien:hover, .nav-lien:focus-visible, .nav-lien.actif,
+  .entete-clair:not(.defile) .nav-lien:hover, .entete-clair:not(.defile) .nav-lien:focus-visible, .entete-clair:not(.defile) .nav-lien.actif { background: var(--soleil); border-color: var(--soleil); color: var(--vert-nuit); }
+  .nav-lien:focus-visible { outline: 3px solid var(--soleil); outline-offset: 3px; }
+  .sous-menu { padding-top: 0.5rem; }
+
+  /* Bouton Menu (téléphone et tablette) : ovale doré, bien visible sur tous les fonds */
+  .bouton-menu { padding: 0.6rem 1.15rem; border-radius: 999px; background: var(--soleil); color: var(--vert-nuit); box-shadow: 0 8px 20px -12px rgba(20, 51, 38, 0.55); }
+  :global(.menu-ouvert) .bouton-menu { background: var(--beige-clair); color: var(--vert-nuit); }
+  .bouton-menu:focus-visible { outline: 3px solid var(--beige-clair); outline-offset: 3px; }
 
   @media (min-width: 1320px) {
     .nav-bureau { display: flex; }
