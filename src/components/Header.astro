@@ -220,6 +220,20 @@ const bouton = navigation.find((n) => n.bouton);
     .nav-bureau { display: flex; }
     .bouton-menu { display: none; }
   }
+  /* Menu ordinateur un peu plus compact : il reste à droite des bulles de photos de l'accueil
+     (au moins 24 px d'écart), sur une seule ligne, sans déborder de l'écran */
+  @media (min-width: 1320px) {
+    .nav-bureau { gap: 1rem; }
+    .nav-bureau > ul { gap: 0.35rem; }
+    .nav-lien { padding: 0.5rem 0.78rem; font-size: 0.85rem; }
+    .nav-bureau :global(.btn.btn-petit) { padding: 0.65rem 1.1rem; font-size: 0.85rem; }
+  }
+  @media (min-width: 1320px) and (max-width: 1439px) {
+    .nav-bureau { gap: 0.9rem; }
+    .nav-bureau > ul { gap: 0.3rem; }
+    .nav-lien { padding: 0.45rem 0.7rem; font-size: 0.8rem; }
+    .nav-bureau :global(.btn.btn-petit) { min-height: 2.5rem; padding: 0.6rem 1rem; font-size: 0.8rem; }
+  }
 
   /* Menu plein écran sur téléphone et tablette */
   .menu-mobile { position: fixed; inset: 0; z-index: 90; color: var(--beige-clair); }
