@@ -10,7 +10,7 @@ const actif = (href: string) => (href === '/' ? chemin === '/' : chemin.startsWi
 const principaux = navigation.filter((n) => n.href !== '/' && !n.bouton);
 const bouton = navigation.find((n) => n.bouton);
 ---
-<header class:list={['entete', { 'entete-clair': clair }]} data-entete>
+<header class:list={['entete', { 'entete-clair': clair, 'entete-accueil': chemin === '/' }]} data-entete>
   <div class="entete-barre conteneur">
     <a href="/" class="marque" aria-label={`${t.site.nom.trim()}, retour à l’accueil`}>
       <Image src={logo} alt="" width={352} height={263} densities={[1, 2]} class="marque-logo" loading="eager" />
@@ -219,6 +219,14 @@ const bouton = navigation.find((n) => n.bouton);
   @media (min-width: 1320px) {
     .nav-bureau { display: flex; }
     .bouton-menu { display: none; }
+  }
+  /* Accueil sur ordinateur : le logo s'aligne sur la colonne de la bulle de gauche et le menu sur le texte à droite,
+     pour que ni le logo ni le menu ne touchent les bulles de photos (qui ne bougent pas) */
+  @media (min-width: 1100px) {
+    .entete-accueil .entete-barre { max-width: none; padding-left: 4.5vw; padding-right: 5vw; }
+  }
+  @media (min-width: 1100px) and (max-width: 1279px) {
+    .entete-accueil:not(.defile) .marque-logo { width: 9rem; }
   }
   /* Menu ordinateur un peu plus compact : il reste à droite des bulles de photos de l'accueil
      (au moins 24 px d'écart), sur une seule ligne, sans déborder de l'écran */
