@@ -1,0 +1,239 @@
+# Photos écartées de la galerie (rafales : même prise de vue).
+# Elles ne sont pas utilisées par le site.
+# Pour en remettre une : replacer le fichier .jpg dans src/assets/photos/
+# et recopier son bloc ci-dessous dans contenu/photos.yaml.
+
+photos:
+  # Série : Rires en classe (carte de Madagascar, pot de perles)
+  - fichier: /photos/rires-classe-6.jpg
+    description: Deux jeunes femmes rient ensemble dans une salle de classe décorée d’une carte de Madagascar
+    legende: Éclats de rire en classe
+    galerie: true
+
+  # Série : Rires en classe (carte de Madagascar, pot de perles)
+  - fichier: /photos/rires-classe-5.jpg
+    description: Deux jeunes femmes rient ensemble dans une salle de classe décorée d’une carte de Madagascar
+    legende: Éclats de rire en classe
+    galerie: true
+
+  # Série : Rires en classe (carte de Madagascar, pot de perles)
+  - fichier: /photos/rires-classe-4.jpg
+    description: Deux jeunes femmes rient ensemble dans une salle de classe décorée d’une carte de Madagascar
+    legende: Éclats de rire en classe
+    galerie: true
+
+  # Série : Rires en classe (carte de Madagascar, pot de perles)
+  - fichier: /photos/rires-classe-3.jpg
+    description: Deux jeunes femmes rient ensemble dans une salle de classe décorée d’une carte de Madagascar
+    legende: Éclats de rire en classe
+    galerie: true
+
+  # Série : Rires en classe (carte de Madagascar, pot de perles)
+  - fichier: /photos/rires-classe-2.jpg
+    description: Deux jeunes femmes rient ensemble dans une salle de classe décorée d’une carte de Madagascar
+    legende: Éclats de rire en classe
+    galerie: true
+
+  # Série : Jeunes en ligne devant le bâtiment en briques
+  - fichier: /photos/jeu-mains-4.jpg
+    description: Des jeunes se tiennent par la main pour un jeu dans la cour du centre d’Ambohidrano
+    legende: Jeu de mains dans la cour
+    galerie: true
+
+  # Série : Jeunes en ligne devant le bâtiment en briques
+  - fichier: /photos/jeu-mains-2.jpg
+    description: Des jeunes se tiennent par la main pour un jeu dans la cour du centre d’Ambohidrano
+    legende: Jeu de mains dans la cour
+    galerie: true
+
+  # Série : Jeu en cercle dans la cour
+  - fichier: /photos/jeu-cercle-6.jpg
+    description: Jeunes et éducatrices forment un grand cercle et jouent ensemble dans la cour du centre d’Ambohidrano
+    legende: Jeu en cercle dans la cour
+    galerie: true
+
+  # Série : Jeu en cercle dans la cour
+  - fichier: /photos/jeu-cercle-5.jpg
+    description: Jeunes et éducatrices forment un grand cercle et jouent ensemble dans la cour du centre d’Ambohidrano
+    legende: Jeu en cercle dans la cour
+    galerie: true
+
+  # Série : Jeu en cercle dans la cour
+  - fichier: /photos/jeu-cercle-4.jpg
+    description: Jeunes et éducatrices forment un grand cercle et jouent ensemble dans la cour du centre d’Ambohidrano
+    legende: Jeu en cercle dans la cour
+    galerie: true
+
+  # Série : Jeu en cercle dans la cour
+  - fichier: /photos/jeu-cercle-3.jpg
+    description: Jeunes et éducatrices forment un grand cercle et jouent ensemble dans la cour du centre d’Ambohidrano
+    legende: Jeu en cercle dans la cour
+    galerie: true
+
+  # Série : Jeu en cercle dans la cour
+  - fichier: /photos/jeux-ballon-4.jpg
+    description: Jeunes et éducatrices jouent au ballon dans la cour du centre d’Ambohidrano, devant les bâtiments en brique
+    legende: Jeux de ballon dans la cour
+    galerie: true
+
+  # Série : Ballon rouge, éducatrices et fauteuil roulant
+  - fichier: /photos/jeux-ballon-7.jpg
+    description: Jeunes et éducatrices jouent au ballon dans la cour du centre d’Ambohidrano, devant les bâtiments en brique
+    legende: Jeux de ballon dans la cour
+    galerie: true
+
+  # Série : Garçon qui rit avec le ballon rouge
+  - fichier: /photos/jeux-ballon-2.jpg
+    description: Jeunes et éducatrices jouent au ballon dans la cour du centre d’Ambohidrano, devant les bâtiments en brique
+    legende: Jeux de ballon dans la cour
+    galerie: true
+
+  # Série : Marche entre les barres parallèles
+  - fichier: /photos/kine-barres-2.jpg
+    description: Un garçon avance entre des barres parallèles, accompagné par un kinésithérapeute
+    legende: Marcher entre les barres parallèles
+    galerie: true
+
+  # Série : Groupe dans la grande salle
+  - fichier: /photos/cercle-grande-salle.jpg
+    description: Jeunes et éducatrices réunis en cercle dans une grande salle, l’un d’eux en fauteuil roulant
+    legende: Un moment ensemble dans la grande salle
+    galerie: true
+
+  # Série : Boulier et jetons (pull bleu, table bleue)
+  - fichier: /photos/compter-jetons-9.jpg
+    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
+    legende: Apprendre à compter avec une éducatrice
+    galerie: true
+
+  # Série : Boulier et jetons (pull bleu, table bleue)
+  - fichier: /photos/compter-jetons-8.jpg
+    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
+    legende: Apprendre à compter avec une éducatrice
+    galerie: true
+
+  # Série : Boulier et jetons (pull bleu, table bleue)
+  - fichier: /photos/compter-jetons-7.jpg
+    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
+    legende: Apprendre à compter avec une éducatrice
+    galerie: true
+
+  # Série : Boulier et jetons (pull bleu, table bleue)
+  - fichier: /photos/compter-jetons-5.jpg
+    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
+    legende: Apprendre à compter avec une éducatrice
+    galerie: true
+
+  # Série : Boulier et jetons (pull bleu, table bleue)
+  - fichier: /photos/compter-jetons-4.jpg
+    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
+    legende: Apprendre à compter avec une éducatrice
+    galerie: true
+
+  # Série : Boulier et jetons (pull bleu, table bleue)
+  - fichier: /photos/compter-jetons-3.jpg
+    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
+    legende: Apprendre à compter avec une éducatrice
+    galerie: true
+
+  # Série : Boulier et jetons (pull bleu, table bleue)
+  - fichier: /photos/compter-jetons-2.jpg
+    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
+    legende: Apprendre à compter avec une éducatrice
+    galerie: true
+
+  # Série : Boulier et jetons (pull bleu, table bleue)
+  - fichier: /photos/compter-jetons-1.jpg
+    description: Une éducatrice accompagne une jeune fille qui manipule des jetons à côté d’un boulier
+    legende: Apprendre à compter avec une éducatrice
+    galerie: true
+
+  # Série : Jeu d encastrement devant la carte
+  - fichier: /photos/jeu-encastrement-3.jpg
+    description: Une jeune fille place des pièces colorées sur un plateau, aidée par une éducatrice, devant une carte de Madagascar
+    legende: Jeu d’encastrement avec une éducatrice
+    galerie: true
+
+  # Série : Jeu d encastrement devant la carte
+  - fichier: /photos/jeu-encastrement-2.jpg
+    description: Une jeune fille place des pièces colorées sur un plateau, aidée par une éducatrice, devant une carte de Madagascar
+    legende: Jeu d’encastrement avec une éducatrice
+    galerie: true
+
+  # Série : Écriture à la table verte
+  - fichier: /photos/ecriture-table-verte.jpg
+    description: Une éducatrice accompagne un jeune homme qui écrit à une table verte
+    legende: Exercice d’écriture
+    galerie: true
+
+  # Série : Mur de papillons et chenille 1-2-3-4
+  - fichier: /photos/manipuler-apprendre-3.jpg
+    description: Une éducatrice en blouse blanche guide un enfant dans une activité de manipulation, devant une frise de chiffres
+    legende: Manipuler pour apprendre
+    galerie: true
+
+  # Série : Mur de papillons et chenille 1-2-3-4
+  - fichier: /photos/manipuler-apprendre-2.jpg
+    description: Une éducatrice en blouse blanche guide un enfant dans une activité de manipulation, devant une frise de chiffres
+    legende: Manipuler pour apprendre
+    galerie: true
+
+  # Série : Garçon qui sourit à la table jaune
+  - fichier: /photos/classe-jeux-3.jpg
+    description: Un garçon souriant assis devant des jeux éducatifs colorés sur une table de classe
+    legende: Jeux éducatifs en classe
+    galerie: true
+
+  # Série : Garçon qui sourit à la table jaune
+  - fichier: /photos/classe-jeux-2.jpg
+    description: Un garçon souriant assis devant des jeux éducatifs colorés sur une table de classe
+    legende: Jeux éducatifs en classe
+    galerie: true
+
+  # Série : Garçon qui sourit à la table jaune
+  - fichier: /photos/classe-jeux-1.jpg
+    description: Un garçon souriant assis devant des jeux éducatifs colorés sur une table de classe
+    legende: Jeux éducatifs en classe
+    galerie: true
+
+  # Série : Soins, jeune allongé sous couverture rayée
+  - fichier: /photos/kine-table-3.jpg
+    description: Un jeune allongé sur une table de rééducation, entouré de l’équipe et d’un proche
+    legende: Séance sur la table de rééducation
+    galerie: true
+
+  # Série : Soins, jeune allongé sous couverture rayée
+  - fichier: /photos/kine-table-1.jpg
+    description: Un jeune allongé sur une table de rééducation, entouré de l’équipe et d’un proche
+    legende: Séance sur la table de rééducation
+    galerie: true
+
+  # Série : Échange à la table (flacon, boîte rouge)
+  - fichier: /photos/echange-classe.jpg
+    description: Deux jeunes assis côte à côte à une table de la salle de classe, face à un membre de l’équipe
+    legende: Moment d’échange en salle de classe
+    galerie: true
+
+  # Série : Thérapeute accroupi devant le fauteuil roulant
+  - fichier: /photos/kine-mains-1.jpg
+    description: Un kinésithérapeute accroupi fait travailler les mains d’une jeune femme en fauteuil roulant, sous le regard d’un collègue
+    legende: Rééducation des mains
+    galerie: true
+
+  # Série : Rendez-vous au bureau
+  - fichier: /photos/accueil-bureau.jpg
+    description: Un membre de l’équipe en blouse blanche reçoit deux personnes assises face à son bureau
+    legende: Un rendez-vous avec l’équipe
+    galerie: true
+
+  # Série : Ballon rouge, éducatrices et fauteuil roulant
+  - fichier: /photos/jeux-ballon-6.jpg
+    description: Jeunes et éducatrices jouent au ballon dans la cour du centre d’Ambohidrano, devant les bâtiments en brique
+    legende: Jeux de ballon dans la cour
+    galerie: true
+
+  # Série : Jeu au ballon bleu dans la cour
+  - fichier: /photos/jeux-ballon-8.jpg
+    description: Jeunes et éducatrices jouent au ballon dans la cour du centre d’Ambohidrano, devant les bâtiments en brique
+    legende: Jeux de ballon dans la cour
+    galerie: true

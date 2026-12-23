@@ -120,12 +120,38 @@ const onglets = [{ nom: ongletPhotos, nb: photos.length }, { nom: ongletVideos, 
   const placer = () => {
     if (!grilleM) return;
     grilleM.classList.add('maconnerie');
-    const ecart = parseFloat(getComputedStyle(grilleM).columnGap) || 0;
-    items.forEach((it) => {
-      if (it.hidden) return;
-      const h = (it.firstElementChild as HTMLElement).getBoundingClientRect().height;
-      it.style.setProperty('--rangs', String(Math.ceil((h + ecart) / RANG)));
-    });
+    const styles = getComputedStyle(grilleM);
+    const ecart = parseFloat(styles.columnGap) || 0;
+    const nbCol = styles.gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+    // Chaque photo, dans l'ordre (la plus récente d'abord), va dans la colonne la moins haute :
+    // les colonnes restent équilibrées et sans trous.
+    const liste = items.filter((it) => !it.hidden).map((it) => ({
+      it,
+      rangs: Math.ceil(((it.firstElementChild as HTMLElement).getBoundingClientRect().height + ecart) / RANG),
+    }));
+    const hauteurs = new Array(nbCol).fill(1);
+    const poser = (e: { it: HTMLElement; rangs: number }, col: number) => {
+      e.it.style.gridColumn = String(col + 1);
+      e.it.style.gridRow = `${hauteurs[col]} / span ${e.rangs}`;
+      hauteurs[col] += e.rangs;
+    };
+    // Les dernières photos sont réparties de façon à ce que les colonnes finissent au même niveau
+    const fin = nbCol > 1 ? Math.min(liste.length, 7) : 0;
+    liste.slice(0, liste.length - fin).forEach((e) => poser(e, hauteurs.indexOf(Math.min(...hauteurs))));
+    if (fin) {
+      const reste = liste.slice(liste.length - fin);
+      let meilleur: number[] = [], ecartMin = Infinity;
+      const essai = (k: number, choix: number[], h: number[]) => {
+        if (k === reste.length) {
+          const e = Math.max(...h) - Math.min(...h);
+          if (e < ecartMin) { ecartMin = e; meilleur = choix.slice(); }
+          return;
+        }
+        for (let c = 0; c < nbCol; c++) { h[c] += reste[k].rangs; choix.push(c); essai(k + 1, choix, h); choix.pop(); h[c] -= reste[k].rangs; }
+      };
+      essai(0, [], hauteurs.slice());
+      reste.forEach((e, k) => poser(e, meilleur[k]));
+    }
   };
   let attentePlacer = 0;
   const demanderPlacer = () => { cancelAnimationFrame(attentePlacer); attentePlacer = requestAnimationFrame(placer); };
@@ -225,7 +251,7 @@ const onglets = [{ nom: ongletPhotos, nb: photos.length }, { nom: ongletVideos, 
   @media (min-width: 1000px) { .ga-item { margin-bottom: 1.4rem; } }
   /* Mosaïque remplie ligne par ligne (activée par le script) */
   .ga-grille.maconnerie { columns: auto; display: grid; grid-template-columns: 1fr; grid-auto-rows: 4px; row-gap: 0; align-items: start; }
-  .ga-grille.maconnerie .ga-item { margin-bottom: 0; grid-row-end: span var(--rangs, 60); }
+  .ga-grille.maconnerie .ga-item { margin-bottom: 0; }
   @media (min-width: 600px) { .ga-grille.maconnerie { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1000px) { .ga-grille.maconnerie { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .ga-item[hidden] { display: none; }
